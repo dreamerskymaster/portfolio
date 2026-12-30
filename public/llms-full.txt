@@ -10,7 +10,7 @@
 
 ## 1. Professional Identity & Core Specializations
 
-Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.90), and built 13 production AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work. Outside work he builds personal AI agent tooling: a supervisor that hands tasks to free AI agents and checks what they deliver, a phone-to-agent gateway with approval gates, and a guarded job-search pipeline.
+Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.90), and built 13 production AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work.
 
 ### Core Competencies:
 - **Supply Chain & Planning**: Demand forecasting, spare parts inventory planning, supplier lead-time analysis, Lean A3 problem solving, ERP (Acumatica) and inventory optimizer (NetStock) data.
