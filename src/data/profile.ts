@@ -103,7 +103,7 @@ export interface Profile {
 
 export const profile: Profile = {
   "name": "Ajith Srikanth",
-  "title": "Advanced Manufacturing Engineer | AI Innovation & IoT Strategy Specialist",
+  "title": "Industrial engineer who builds AI tools for operations | Inventory Forecast Analyst at Van Dyk Recycling Solutions",
   "email": "ajithsrikanth.f@northeastern.edu",
   "socials": {},
   "location": "Norwalk, CT | Chennai, India",

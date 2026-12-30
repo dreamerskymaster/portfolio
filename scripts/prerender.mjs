@@ -45,9 +45,9 @@ const experience = jsonSlice('experience');
 
 const NAME = 'Ajith Srikanth';
 const routes = [
-  { path: '/', title: `${NAME} | Manufacturing Engineer & Applied AI`, desc: 'Inventory Forecast Analyst at Van Dyk Recycling Solutions. Manufacturing engineering, spare parts forecasting and applied AI on the shop floor.' },
+  { path: '/', title: `${NAME} | Industrial Engineer Building AI Tools for Operations`, desc: 'Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions; previously manufacturing engineering at Hero MotoCorp; M.S. in Advanced and Intelligent Manufacturing, Northeastern University.' },
   { path: '/about', title: `About ${NAME}`, desc: 'Background, experience and work authorization for Ajith Srikanth, manufacturing engineer working on inventory analytics and applied AI.' },
-  { path: '/projects', title: `Projects | ${NAME}`, desc: `${projects.length} engineering and applied-AI projects spanning inventory analytics, computer vision, PLC automation and manufacturing systems.` },
+  { path: '/projects', title: `Projects | ${NAME}`, desc: `${projects.length} engineering and applied-AI projects spanning inventory analytics, AI agents and automation, computer vision, PLC control and manufacturing systems.` },
   { path: '/writings', title: `Writings | ${NAME}`, desc: 'Field notes on applied AI in manufacturing operations, maintenance and spare parts.' },
   { path: '/certifications', title: `Certifications | ${NAME}`, desc: 'Professional certifications in manufacturing, lean, automation and applied AI.' },
   { path: '/career-artifacts', title: `Career Artifacts | ${NAME}`, desc: 'Reports, recommendations and documentation from manufacturing and AI engineering work.' },
