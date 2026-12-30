@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import DotGridBackground from './DotGridBackground';
+import { supportsWebGL } from '../utils/webgl';
 
 /**
  * Heavy, animated backgrounds are lazy-loaded so their chunks (notably
@@ -75,14 +76,19 @@ const Background = () => {
     const idleReady = useIdleReady();
 
     const renderBackground = () => {
+        // Projects & Resume: Matrix Rain (2D canvas, works without WebGL)
+        if (pathname.startsWith('/projects') || pathname === '/resume') {
+            return <MatrixRain />;
+        }
+
+        // The rest are three.js scenes: keep only the dot grid without WebGL.
+        if (!supportsWebGL()) {
+            return null;
+        }
+
         // Home Page: Globe
         if (pathname === '/') {
             return <Globe3D />;
-        }
-
-        // Projects & Resume: Matrix Rain
-        if (pathname.startsWith('/projects') || pathname === '/resume') {
-            return <MatrixRain />;
         }
 
         // Hobbies & Contact: Bokeh
