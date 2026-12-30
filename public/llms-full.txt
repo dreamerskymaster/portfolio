@@ -78,7 +78,7 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 2. **VDRS Exchange (2025)**
    - A corporate file exchange platform ensuring secure, compliant, and efficient transfer of large engineering files and sensitive data.
 3. **CostIQ (2025)**
-   - AI-powered CostIQ Pricing Tool that streamlines complex quoting processes for custom recycling equipment.
+   - Pricing estimation tool that turns equipment specifications and past quote data into price estimates for custom recycling equipment.
 4. **Van Dyk Tools: Internal Productivity Suite (2025)**
    - A web hub that brings the co-op's internal tools (Data Extractor, BlobCheck, CostIQ) into one access point for operations, data management and pricing.
 5. **VDRS 360 (2025)**
