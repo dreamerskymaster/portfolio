@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
+const MotionLink = motion.create(Link);
+
 /**
  * Props for the Button component
  */
@@ -77,16 +79,17 @@ const Button: React.FC<ButtonProps> = ({
         </span>
       );
     }
+    // Animate the link itself: a motion.div wrapper with whileTap becomes an
+    // extra, unnamed tab stop in front of every internal button.
     return (
-      <motion.div
+      <MotionLink
+        to={to}
+        className={classes}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className="inline-block"
       >
-        <Link to={to} className={classes}>
-          {content}
-        </Link>
-      </motion.div>
+        {content}
+      </MotionLink>
     );
   }
 
