@@ -33,11 +33,14 @@ const CustomCursor: React.FC = () => {
     const handleMouseLeave = useCallback(() => setIsVisible(false), []);
 
     useEffect(() => {
-        // Check if device is touch-enabled or coarse pointer
-        const isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-        setIsMobile(isTouch);
+        // Only for a precise pointer and visitors who have not asked for reduced
+        // motion. Touch devices and reduced-motion users get nothing extra.
+        const enabled =
+            window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches &&
+            !('ontouchstart' in window);
+        setIsMobile(!enabled);
 
-        if (isTouch) return;
+        if (!enabled) return;
 
         window.addEventListener('mousemove', onMouseMove);
         window.addEventListener('mousedown', onMouseDown);
@@ -61,8 +64,7 @@ const CustomCursor: React.FC = () => {
 
         window.addEventListener('mouseover', handleHover);
 
-        // Hide default cursor on desktop
-        document.body.style.cursor = 'none';
+        // The native cursor stays visible: the trailing ring is decoration only.
 
         return () => {
             window.removeEventListener('mousemove', onMouseMove);
@@ -71,7 +73,6 @@ const CustomCursor: React.FC = () => {
             document.body.removeEventListener('mouseenter', handleMouseEnter);
             document.body.removeEventListener('mouseleave', handleMouseLeave);
             window.removeEventListener('mouseover', handleHover);
-            document.body.style.cursor = 'auto';
         };
     }, [isMobile, onMouseMove, onMouseDown, onMouseUp, handleMouseEnter, handleMouseLeave]);
 

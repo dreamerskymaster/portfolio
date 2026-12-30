@@ -2,16 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ajith Srikanth - Advanced Manufacturing Engineer & AI Innovation Specialist. Bridging smart manufacturing, supply chain optimization, and AI-driven automation for Industry 4.0 transformation." />
     <meta name="keywords" content="Ajith Srikanth, Inventory Forecast Analyst, Advanced Manufacturing Engineer, AI Innovation, Van Dyk Recycling Solutions, Smart Manufacturing, Supply Chain Optimization, Predictive Maintenance, Industry 4.0, Northeastern University, Applied AI, Spare Parts Forecasting" />
     <meta name="author" content="Ajith Srikanth" />
     <meta name="robots" content="index, follow" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Summary" />
-    <meta name="google-site-verification" content="googled2da2ffa5502e466" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -19,14 +20,19 @@
     <meta property="og:title" content="ManuFX - Ajith Srikanth | Advanced Manufacturing Engineer & AI Innovation Specialist" />
     <meta property="og:description" content="Bridging smart manufacturing, supply chain optimization, and AI-driven automation for Industry 4.0 transformation." />
     <meta property="og:image" content="https://manufx.vercel.app/logo/ManuFX.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="ManuFX logo" />
     <meta property="og:site_name" content="ManuFX Portfolio" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://manufx.vercel.app/" />
-    <meta property="twitter:title" content="ManuFX - Ajith Srikanth | Advanced Manufacturing Engineer & AI Innovation Specialist" />
-    <meta property="twitter:description" content="Bridging smart manufacturing, supply chain optimization, and AI-driven automation for Industry 4.0 transformation." />
-    <meta property="twitter:image" content="https://manufx.vercel.app/logo/ManuFX.jpg" />
+    <!-- Square logo, so "summary" (a large-image card would crop it to 1.91:1) -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://manufx.vercel.app/" />
+    <meta name="twitter:title" content="ManuFX - Ajith Srikanth | Advanced Manufacturing Engineer & AI Innovation Specialist" />
+    <meta name="twitter:description" content="Bridging smart manufacturing, supply chain optimization, and AI-driven automation for Industry 4.0 transformation." />
+    <meta name="twitter:image" content="https://manufx.vercel.app/logo/ManuFX.jpg" />
+    <meta name="twitter:image:alt" content="ManuFX logo" />
     
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -77,15 +83,14 @@
     }
     </script>
 
-    <!-- Preload crucial assets -->
-    <link rel="preload" href="/logo/ManuFX.jpg" as="image" />
-
-    <!-- Preconnect to external domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Fonts: only the two web fonts the site uses (body text is the system
+         stack). Loaded without blocking first paint; display=swap shows
+         fallback text immediately. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
     
     <title>Ajith Srikanth - Advanced Manufacturing Engineer & AI Innovation Specialist</title>
   </head>

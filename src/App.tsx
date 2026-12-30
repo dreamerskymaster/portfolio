@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from "@vercel/analytics/react";
 
@@ -9,7 +9,6 @@ import { Analytics } from "@vercel/analytics/react";
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Background from './components/Background';
-import PreLoader from './components/PreLoader';
 import ScrollProgress from './components/ScrollProgress';
 import ScrollToTop from './components/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -40,6 +39,8 @@ function App() {
 
   return (
     <ThemeProvider>
+      {/* Framer Motion honours the OS "reduce motion" setting app-wide. */}
+      <MotionConfig reducedMotion="user">
       <ErrorBoundary>
         <HelmetProvider>
           <Router>
@@ -49,7 +50,6 @@ function App() {
             >
               Skip to content
             </a>
-            <PreLoader />
             <ScrollToTop />
             <StructuredData />
             <Background />
@@ -69,6 +69,7 @@ function App() {
           </Router>
         </HelmetProvider >
       </ErrorBoundary >
+      </MotionConfig>
     </ThemeProvider>
   );
 }

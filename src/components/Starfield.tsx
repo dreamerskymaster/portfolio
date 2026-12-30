@@ -21,11 +21,17 @@ const Starfield = () => {
     camera.position.z = 1;
     camera.rotation.x = Math.PI / 2;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      antialias: true,
-      alpha: true // Enable transparency for CSS background
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvasRef.current,
+        antialias: true,
+        alpha: true // Enable transparency for CSS background
+      });
+    } catch {
+      // No WebGL context: leave the CSS background rather than crash the page.
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 

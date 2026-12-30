@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
 import { Home, ArrowLeft } from 'lucide-react';
 
 import PageTransition from '../components/PageTransition';
@@ -8,6 +9,11 @@ import Button from '../components/ui/Button';
 const NotFound: React.FC = () => {
   return (
     <PageTransition>
+      {/* Soft-404 guard: the SPA answers 200 for unknown URLs. */}
+      <Helmet>
+        <title>Page not found | Ajith Srikanth</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <div className="min-h-screen bg-bg flex items-center justify-center">
         <div className="text-center">
           <motion.div

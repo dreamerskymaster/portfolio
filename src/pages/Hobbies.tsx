@@ -369,11 +369,10 @@ const Hobbies: React.FC = () => {
                   <div className="relative">
                     <div className={`h-64 bg-gradient-to-r ${selectedHobby.color} relative overflow-hidden`}>
                       <div className="absolute top-4 right-4 z-20">
-                        <button onClick={() => setSelectedHobby(null)} className="p-2 bg-black/20 hover:bg-black/40 rounded-full text-white backdrop-blur-md">
-                          <Cpu className="w-6 h-6" />
+                        <button type="button" aria-label="Close" onClick={() => setSelectedHobby(null)} className="p-2 bg-black/20 hover:bg-black/40 rounded-full text-white backdrop-blur-md">
+                          <Cpu className="w-6 h-6" aria-hidden="true" />
                         </button>
                       </div>
-                      <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
                       <div className="absolute bottom-8 left-8 flex items-end gap-6">
                         <div className="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl">
                           {getHobbyIcon(selectedHobby.id)}

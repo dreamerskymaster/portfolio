@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, TrendingUp, Clock, Target, Lightbulb, Rocket, Users, Settings, Database, Cloud, Zap, CheckCircle, AlertTriangle, Award, BarChart3, GitBranch, Layout, Camera } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import PageTransition from '../components/PageTransition';
 
 const Presentation = () => {
@@ -2779,6 +2780,11 @@ const Presentation = () => {
 
   return (
     <PageTransition>
+      {/* Unlisted internship deck: not in the sitemap, keep it out of search. */}
+      <Helmet>
+        <title>VDRS internship presentation | Ajith Srikanth</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 flex flex-col">
         <div className="flex-1 bg-white shadow-2xl m-4 rounded-2xl overflow-hidden">
           {currentSlideData.type === 'title' ? (
