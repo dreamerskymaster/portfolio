@@ -15,8 +15,6 @@ export default defineConfig({
       '@': resolve(import.meta.dirname, './src'),
     },
   },
-  // Handle markdown files as assets
-  assetsInclude: ['**/*.md'],
   build: {
     target: 'esnext',
     minify: 'oxc',
@@ -25,14 +23,16 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
+        // Only the always-needed runtime is pinned into named chunks. There is
+        // deliberately no catch-all: everything else (three.js, the markdown
+        // pipeline, icons) is split by importer, so it loads only on the pages
+        // that use it instead of being modulepreloaded on every route.
         manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react')) return 'vendor';
-            if (id.includes('three')) return 'three';
-            if (id.includes('framer-motion')) return 'animations';
-            if (id.includes('lucide-react')) return 'ui';
-            return 'libs';
-          }
+          if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|react-helmet-async)\//.test(id)) return 'vendor';
+          if (/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return 'animations';
+          if (/node_modules\/three\//.test(id)) return 'three';
+          // One small icon chunk instead of dozens of sub-kilobyte requests.
+          if (/node_modules\/lucide-react\//.test(id)) return 'icons';
         },
       },
       // Cache settings should be handled by Rolldown automatically or via specific cache plugins if needed
@@ -54,7 +54,6 @@ export default defineConfig({
       'remark-rehype',
       'rehype-slug',
       'rehype-stringify',
-      'gray-matter',
       '@vercel/analytics/react'
     ],
   },
