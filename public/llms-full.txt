@@ -97,7 +97,7 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 1. **Read-Only OBD-II Diagnostic Tool (2026)**
    - A standard-library Python tool that talks to a 2013 VW Passat through a Wi-Fi ELM327-type adapter: read-only scans, live data and drive logging, a scan of the car's control modules, and a local dashboard that turns readings into a cheapest-first checklist. Every frame passes an allow-list before it is sent, so the tool cannot clear codes, code modules or flash anything.
 2. **Costco Price-Match Watcher (2026)**
-   - A nightly pipeline on a home PC that turns warehouse-club receipts into line items, checks every item for 30 days against five independent price sources, and emails only new, claimable drops with the claim-by date. Credit receipts from the membership desk close the matching alerts automatically.
+   - A nightly pipeline on a home PC that turns warehouse-club receipts into line items, checks every item for 30 days against four price sources plus an AI look-alike check, and emails only new, claimable drops with the claim-by date. Credit receipts from the membership desk close the matching alerts automatically.
 3. **Maya: Personal Agent Gateway (2026)**
    - A personal assistant gateway: messages sent from a phone over Telegram, or spoken to Alexa, are routed by Claude Code to a reply, a reminder, a file read, or a job for the home-PC agents. Anything outward-facing waits for a one-tap approval, and an offline replay suite of 70 scripted messages, including the real failures, guards the router.
 4. **Home-PC Agent Supervisor (2026)**
@@ -133,7 +133,7 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 ### Coursework, research and publications
 
 1. **DecisionTrail: AI-Assisted Decision Capture (2026)**
-   - A web tool that lets a field project coordinator with no project management training log an engineering decision in plain language and get back a classified, searchable record. I led the AI and testing work: a three-tier classifier (Groq, Gemini, offline fallback) that scored 81.0% on a 28-decision labeled test set.
+   - A web tool that lets a field project coordinator with no project management training log an engineering decision in plain language and get back a classified, searchable record. I led the AI and testing work: a three-tier classifier (Groq, Gemini, offline fallback) whose primary Groq engine matched 79.8% of labels on a 28-decision gold set, just under the 80% target.
 2. **IE 4531 Cyber-Physical Manufacturing Labs (2026)**
    - Interactive, slide-based laboratory materials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.
 3. **IE 7374 MLOps Laboratory Work (2026)**
@@ -147,10 +147,12 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 7. **Streamlining Airport Operations with Lean Management (2025)**
    - Team case study for Lean Concepts and Applications (Spring 2025) analyzing how Lean and DMAIC were applied to baggage handling, security and gate turnaround at Frankfurt Airport, built from published reports.
 8. **Manufacturing Line Optimization (Simio) (2024)**
-   - Team course project (IE 6300, Fall 2024) that modeled a seven-station connecting-rod machining line in Simio and used Little's Law, VUT and CONWIP analysis to size buffers and test a predictive-maintenance scenario. Simulated results: 15-20% shorter cycle time, 8-10% higher machine availability, and total buffer size resized from 7,800 to 9,800 rods.
-9. **EDM Controllers Study - MATLAB Simulation Analysis (2022)**
-   - Final-year team project (first author, IJRASET 2022) comparing Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining, using a MATLAB/Simulink process model and a tabletop dry-EDM prototype. In simulation LQR held the gap at the lowest control voltage (22.5 V vs 48.5 V PID and 70 V Bang-Bang) but took longest to reach it.
-10. **PLC Elevator Control Simulation (2022)**
+   - Team course project (IE 6300, Fall 2024). I built the team's Simio model of a seven-station connecting-rod machining line, and we used Little's Law, VUT and CONWIP analysis to size buffers and test a predictive-maintenance scenario. Simulated results: 15-20% shorter cycle time and 8-10% higher machine availability.
+9. **Python STL Slicer and G-code Generator (2024)**
+   - Wrote a small slicer in Python for IE 5360 Digital Manufacturing that reads an STL mesh, cuts it into layers by intersecting every triangle with horizontal planes, and writes continuous-Z (vase mode) G-code for an Ender-3. Also wrote a parametric spirograph generator that emits pen-plotter G-code.
+10. **EDM Controllers Study - MATLAB Simulation Analysis (2022)**
+   - Final-year team project (first author, IJRASET 2022) comparing Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining, using a MATLAB/Simulink process model and a dry-EDM prototype. In simulation LQR sparked at the lowest gap voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang) but took longest to reach the sparking distance.
+11. **PLC Elevator Control Simulation (2022)**
    - Designed and simulated a three-floor elevator controller in Siemens TIA Portal (ladder logic and function blocks), tested with PLCSIM and a WinCC HMI, including door open/close and obstacle reopen logic. Published in IRJET (June 2022), first author of two.
 
 ### Earlier projects and internships
@@ -168,7 +170,7 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 
 ## 4. Academic Publications & Research
 
-- **"Comparison between Bang Bang, PID and LQR Controller for Electrical Discharge Machining Process"**: Published in IJRASET Vol 10 Issue VII (July 2022). Compares Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining using a MATLAB/Simulink model and a tabletop dry-EDM prototype. In simulation LQR held the spark gap at the lowest voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang).
+- **"Comparison between Bang Bang, PID and LQR Controller for Electrical Discharge Machining Process"**: Published in IJRASET Vol 10 Issue VII (July 2022). Compares Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining using a MATLAB/Simulink model and a dry-EDM prototype. In simulation LQR sparked at the lowest gap voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang).
 - **"Simulation and Modelling of 3-Floor Elevator System using PLC"**: Published in IRJET Vol 9 Issue 6 (June 2022). Design and simulation of a three-floor elevator controller in Siemens TIA Portal with PLCSIM and a WinCC HMI, covering motor travel, floor sensing and door obstacle logic.
 
 ---

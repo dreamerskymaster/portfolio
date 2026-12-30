@@ -49,7 +49,7 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 - [Maya: Personal Agent Gateway](https://manufx.vercel.app/projects/maya-agent-gateway): A Telegram and Alexa front door to a home agent stack, with approvals and a replay eval
 - [Home-PC Agent Supervisor](https://manufx.vercel.app/projects/home-agent-supervisor): Handing real work to free AI agents, and measuring whether they delivered
 - [Job Hunter History: An Encrypted Static Dashboard](https://manufx.vercel.app/projects/job-hunter-history): Publishing a private dataset on a public CDN without exposing it
-- [Readiness Check: Evidence-Grounded Practice Interviews](https://manufx.vercel.app/projects/readiness-check-chatbot): An LLM-graded practice bot where every piece of feedback must quote the student
+- [Readiness Check: Evidence-Grounded Practice Interviews](https://manufx.vercel.app/projects/readiness-check-chatbot): An LLM-graded practice bot that can only quote what the student actually said
 - [Fuel Price & Rewards Notifier](https://manufx.vercel.app/projects/fuel-rewards-notifier): Forecasting pipelines that publish their own track record, and hide any model that does not beat its baseline
 - [Vanna Reverie: Art Portfolio](https://manufx.vercel.app/projects/vanna-reverie-art-portfolio): A gallery site whose owner publishes by dropping files in Google Drive
 - [Consulting Practice Website](https://manufx.vercel.app/projects/srikanth-consulting-site): Marketing site for a campus-to-corporate and HR advisory practice
@@ -74,7 +74,8 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 - [ManoAI - Manufacturing AI Agent](https://manufx.vercel.app/projects/mano-ai): Secure, Local & Intelligent Troubleshooting for Manufacturing
 - [Streamlining Airport Operations with Lean Management](https://manufx.vercel.app/projects/airport-operations-lean): Case-study analysis of Lean at Frankfurt Airport
 - [Manufacturing Line Optimization (Simio)](https://manufx.vercel.app/projects/connecting-rod-assembly): Simio and Factory Physics study of a connecting-rod machining line
-- [EDM Controllers Study - MATLAB Simulation Analysis](https://manufx.vercel.app/projects/edm-controllers-study): Bang-Bang, PID and LQR control of the EDM spark gap, in Simulink and on a tabletop prototype (IJRASET, 2022)
+- [Python STL Slicer and G-code Generator](https://manufx.vercel.app/projects/python-stl-slicer-gcode): Digital Manufacturing (IE 5360) coursework: from a mesh to G-code in my own code
+- [EDM Controllers Study - MATLAB Simulation Analysis](https://manufx.vercel.app/projects/edm-controllers-study): Bang-Bang, PID and LQR control of the EDM spark gap, in Simulink and on a dry-EDM prototype (IJRASET, 2022)
 - [PLC Elevator Control Simulation](https://manufx.vercel.app/projects/plc-elevator-simulation): Three-floor elevator controller in Siemens TIA Portal, tested with PLCSIM and a WinCC HMI (IRJET, 2022)
 
 ### Earlier projects and internships

@@ -109,7 +109,7 @@ const About: React.FC = () => {
       focus: "Master of Science in Advanced and Intelligent Manufacturing (GPA 3.90)",
       achievements: [
         "Master of Science in Advanced and Intelligent Manufacturing at Northeastern University (GPA: 3.90/4.0)",
-        "Manufacturing Line Optimization (Simio): team model of a seven-station connecting-rod line; simulated 15-20% shorter cycle time and buffers resized from 7,800 to 9,800 rods",
+        "Manufacturing Line Optimization (Simio): built the team's Simio model of a seven-station connecting-rod line; simulated 15-20% shorter cycle time and 8-10% higher machine availability",
         "Course Assistant & TA for IE 7215 Simulation Analysis (Simio) and the IE 4530/4531 Manufacturing Systems & Techniques lab",
         "LEAD360 Teaching Assistant for leadership development across engineering cohorts",
         "Specialization in scale-up to controlled production, SPC, and digital manufacturing systems"

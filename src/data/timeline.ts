@@ -89,7 +89,7 @@ export const timeline: TimelineItem[] = [
     achievements: [
       'GPA: 3.90/4.0',
       'Specialized in scale-up to controlled production, SPC, and digital manufacturing',
-      'Manufacturing Line Optimization (Simio): team model of a seven-station connecting-rod line; simulated 15-20% shorter cycle time and buffers resized from 7,800 to 9,800 rods',
+      'Manufacturing Line Optimization (Simio): built the Simio model of a seven-station connecting-rod line for a team of 4; simulated 15-20% shorter cycle time and 8-10% higher machine availability',
       'Teaching Assistant and Course Assistant for core engineering courses'
     ]
   },
