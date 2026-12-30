@@ -28,20 +28,33 @@ const Marquee: React.FC<MarqueeProps> = ({
                 }}
             >
                 {/* We duplicate the images to create the infinite loop effect */
-                    [...images, ...images].map((src, index) => (
-                        <div
-                            key={index}
-                            className="relative flex-shrink-0 w-80 h-48 rounded-2xl overflow-hidden cursor-pointer border border-border/50 hover:border-primary/50 transition-colors"
-                            onClick={() => onImageClick?.(index % images.length)}
-                        >
-                            <img
-                                src={src}
-                                alt={`Marquee item ${index}`}
-                                className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                                loading="lazy"
-                            />
-                        </div>
-                    ))}
+                    [...images, ...images].map((src, index) => {
+                        // The second copy only exists for the visual loop: hide it
+                        // from screen readers and the tab order.
+                        const isDuplicate = index >= images.length;
+                        const n = (index % images.length) + 1;
+                        return (
+                            <button
+                                type="button"
+                                key={index}
+                                className="relative flex-shrink-0 w-80 h-48 rounded-2xl overflow-hidden cursor-pointer border border-border/50 hover:border-primary/50 transition-colors p-0"
+                                onClick={() => onImageClick?.(index % images.length)}
+                                aria-hidden={isDuplicate || undefined}
+                                tabIndex={isDuplicate ? -1 : undefined}
+                                aria-label={isDuplicate ? undefined : `Photo ${n} of ${images.length}`}
+                            >
+                                <img
+                                    src={src}
+                                    alt={isDuplicate ? '' : `Project photo ${n}`}
+                                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                                    loading="lazy"
+                                    decoding="async"
+                                    width={320}
+                                    height={192}
+                                />
+                            </button>
+                        );
+                    })}
             </div>
         </div>
     );
