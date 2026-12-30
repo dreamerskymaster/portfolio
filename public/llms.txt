@@ -1,23 +1,23 @@
 # Ajith Srikanth — Portfolio Summary for LLMs & AI Answer Engines
 
-> Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions (Norwalk, CT) since July 2026. Work authorized on F-1 OPT through July 2027, and eligible for the 24-month STEM OPT extension after that.
+> Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions (Norwalk, CT) since July 2026. Work authorized on F-1 OPT through July 2027, and eligible to apply for the 24-month STEM OPT extension after that (with an E-Verify employer).
 
 ## Professional Summary
 
-Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.90), and built 13 production AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work.
+Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.95), and built 13 AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work.
 
 ## Core Metrics & Verified Achievements
 
-- **Production Systems Deployed**: 13 software and AI tools shipped during the Van Dyk Recycling Solutions co-op, including DykScribe, the RAG knowledge system and CDMS (container document management).
-- **Breakdown Reduction**: Weld-shop breakdowns cut 82.4% and laser-marking breakdowns cut 75.7% at Hero MotoCorp through root cause analysis and redesigned preventive maintenance.
-- **Cross-Functional Leadership**: Led cross-functional teams of 25+ operators and engineers at Hero MotoCorp.
+- **Co-op Tools**: 13 software and AI tools built during the Van Dyk Recycling Solutions co-op, including DykScribe, the RAG knowledge system and CDMS (container document management).
+- **Breakdown Reduction**: Weld-shop breakdowns cut 82.4% and laser-marking breakdowns cut 75.7% at Hero MotoCorp.
+- **Team Leadership**: Led about 30 direct reports across CNC, PLC and robotic welding lines at Hero MotoCorp.
 
 ## Current Employment & Affiliations
 
-- **Current Full-Time Role**: Inventory Forecast Analyst at **Van Dyk Recycling Solutions** (July 2026 – Present), Norwalk, CT. Plans spare parts inventory, forecasts demand, and builds Python, SQL and Claude Code automations around the ERP (Acumatica) and the inventory optimizer (NetStock).
-- **Previous Co-op**: Manufacturing Engineering Co-op at Van Dyk Recycling Solutions (May 2025 – Dec 2025). Shipped 13 production tools and AI systems still in use; featured by [Northeastern University News](https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/).
-- **Previous Industrial Experience**: Team Manager — Manufacturing Excellence at **Hero MotoCorp Ltd.** (Haridwar & Tirupati, Jul 2022 – Aug 2024). Led Vida EV NPI launch to 85% OEE in 6 weeks, raised OEE 38.9% on a connecting-rod line, cut weld-shop breakdowns 82.4%, worked on the team that put Cognex/Keyence vision inspection on assembly lines (defects from 5% to 2%), and received the TPM Special Award.
-- **Academic Roles**: Teaching Assistant for IE 4530/4531 and IE 7215 at Northeastern University; Off-Campus Ambassador (concluded April 2026).
+- **Current Full-Time Role**: Inventory Forecast Analyst at **Van Dyk Recycling Solutions** (July 2026 – Present), Norwalk, CT. Plans spare parts inventory, forecasts demand, and builds Python, SQL and Claude Code automations around the ERP and the inventory optimizer.
+- **Previous Co-op**: Engineering Co-op at Van Dyk Recycling Solutions (May 2025 – Dec 2025). Built 13 software and AI tools; featured by [Northeastern Global News](https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/).
+- **Previous Industrial Experience**: Team Manager at **Hero MotoCorp Ltd.** (Haridwar & Tirupati, Jul 2022 – Aug 2024). Led the Vida EV NPI at Tirupati to 85% OEE within 6 weeks of line installation, raised OEE 38.9% on a connecting-rod line, cut weld-shop breakdowns 82.4%, worked on the team that deployed Cognex/Keyence vision inspection on assembly lines, and received the TPM Special Award.
+- **Academic Roles**: Teaching Assistant at Northeastern University for IE 7215 (Jan–Apr 2025) and IE 4530/4531 (Jan–Apr 2026); Off-Campus Ambassador (concluded April 2026).
 
 ## Projects
 
@@ -25,10 +25,10 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 
 ### Full-time work at Van Dyk Recycling Solutions (2026)
 
-- [Measuring Real Supplier Lead Times](https://manufx.vercel.app/projects/lead-time-measurement): Replacing assumed lead times with values derived from receipt history
-- [Deterministic BOM Extraction from Engineering Drawings](https://manufx.vercel.app/projects/drawing-bom-extraction): Reading parts tables out of CAD drawings geometrically, and deliberately not using AI
+- [Measuring Real Supplier Lead Times](https://manufx.vercel.app/projects/lead-time-measurement): Validating supplier lead times against receipt history
+- [Deterministic BOM Extraction from Engineering Drawings](https://manufx.vercel.app/projects/drawing-bom-extraction): Reading parts tables out of CAD drawings geometrically first, with local OCR and a guarded model only for what geometry cannot read
 - [Spare Parts Criticality Classification](https://manufx.vercel.app/projects/parts-classification-engine): Seven iterations to learn that demand data cannot identify a critical part
-- [Spare Parts Inventory Data Quality](https://manufx.vercel.app/projects/spare-parts-data-quality): An A3 study of why replenishment recommendations could not be trusted
+- [Spare Parts Inventory Data Quality](https://manufx.vercel.app/projects/spare-parts-data-quality): An A3 study of the data behind replenishment recommendations
 
 ### Co-op at Van Dyk Recycling Solutions (2025)
 
@@ -62,7 +62,7 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 
 ### Manufacturing engineering at Hero MotoCorp (2022 to 2024)
 
-- [Hero MotoCorp: Manufacturing Excellence Projects](https://manufx.vercel.app/projects/hero-motocorp-transformation): Comprehensive Plant Optimization Across Engine, Weld & EV Shops
+- [Hero MotoCorp: Plant Improvement Projects](https://manufx.vercel.app/projects/hero-motocorp-transformation): PLC upgrades, machine reliability, EV tooling and SAP planning at the Haridwar and Tirupati plants
 
 ### Coursework, research and publications
 
@@ -87,8 +87,8 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 
 ## Education
 
-- **Master of Science (MS) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA (GPA: 3.90 / 4.0, 2024–2026).
-- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India (GPA: 3.68 / 4.0, 2018–2022).
+- **Master of Science (MS) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA (GPA: 3.95 / 4.0, 2024–2026).
+- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India (CGPA: 9.18 / 10, 2018–2022).
 
 ## Key Links & Authoritative Sources
 

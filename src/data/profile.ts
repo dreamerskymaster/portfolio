@@ -106,7 +106,7 @@ export const profile: Profile = {
   "title": "Industrial engineer who builds AI tools for operations | Inventory Forecast Analyst at Van Dyk Recycling Solutions",
   "email": "ajithsrikanth.f@northeastern.edu",
   "socials": {},
-  "location": "Norwalk, CT | Chennai, India",
+  "location": "Norwalk, CT",
   "linkedin": "https://linkedin.com/in/as31",
   "github": "https://github.com/dreamerskymaster",
   "skills": {
@@ -160,7 +160,7 @@ export const profile: Profile = {
     "TPM Special Award",
     "Digital Manufacturing & Design Technology Specialization",
     "Prompt Engineering for ChatGPT",
-    "AWS IoT Core Certification",
+    "AWS IoT Introduction",
     "Siemens TIA Portal Advanced PLC Programming",
     "AI in the Workplace",
     "Microcontroller Programming & PCB Design",
@@ -172,7 +172,7 @@ export const profile: Profile = {
       "institution": "Northeastern University",
       "location": "Boston, MA",
       "period": "Aug 2024 – June 2026",
-      "gpa": "3.90 / 4.0",
+      "gpa": "3.95 / 4.0",
       "courses": [
         "Manufacturing Methods and Processes",
         "Digital Manufacturing",
@@ -182,8 +182,8 @@ export const profile: Profile = {
         "MLOps"
       ],
       "highlights": [
-        "Specialization in scale-up to controlled production, SPC, and digital manufacturing",
-        "Course Assistant and Teaching Assistant for core engineering and simulation courses"
+        "Concentration in AI-enabled manufacturing and human factors",
+        "Teaching Assistant for IE 7215 (Simulation Analysis) and the IE 4530/4531 lab"
       ]
     },
     {
@@ -191,13 +191,13 @@ export const profile: Profile = {
       "institution": "SRM Institute of Science and Technology",
       "location": "Chennai, India",
       "period": "2018 – 2022",
-      "gpa": "3.68 / 4.0",
+      "gpa": "9.18 / 10 (CGPA)",
       "courses": [
         "Control Systems",
-        "Manufacturing Methods",
-        "Industrial IoT",
+        "Manufacturing Processes",
+        "Automation and Intelligent Systems",
         "Embedded Systems",
-        "Robotics & Automation"
+        "Fundamentals of Robotics"
       ],
       "highlights": [
         "Merit-based scholarship recipient for academic excellence",
@@ -214,12 +214,12 @@ export const profile: Profile = {
       "end": "Present",
       "bullets": [
         "# Inventory Forecast Analyst",
-        "Full-time role at Van Dyk Recycling Solutions leading spare parts inventory optimization and demand forecasting for North America's premier recycling equipment systems.",
+        "Full-time role at Van Dyk Recycling Solutions, planning spare parts inventory and forecasting demand for recycling and sorting equipment.",
         "## Key Responsibilities & Achievements",
-        "*   **Demand Forecasting**: Forecast demand and plan inventory for service and spare parts on recycling and sorting equipment, linking stocking decisions to field failure modes and wear rather than only sales history.",
-        "*   **Intermittent Demand Modeling**: Testing quantitative forecasting models for intermittent, lumpy demand where traditional moving averages and normal-distribution safety stocks break down.",
-        "*   **Python & SQL Analytics**: Developed production Python and SQL analytics pipelines directly integrated with Acumatica ERP and NetStock to automate operational replenishment recommendations.",
-        "*   **Lean A3 Data Quality Audit**: Conducted an A3 root-cause investigation across the ERP system of record and inventory optimizer, mapping data lineage field-by-field and eliminating stockout risks."
+        "*   **Demand Forecasting**: Forecast demand and plan inventory for service and spare parts on recycling and sorting equipment, setting part criticality from OEM per-machine spares recommendations and service-team field checks, not only sales history.",
+        "*   **Supplier Lead Times**: Validated measured supplier lead times against receipt history and kept measured, planned and quoted lead times separate.",
+        "*   **Python & SQL Analytics**: Built Python and SQL analytics on ERP and inventory-optimizer data that produce a weekday purchasing action list.",
+        "*   **Lean A3 Data Quality Audit**: Conducted an A3 root-cause investigation across the ERP system of record and inventory optimizer, mapping data lineage field by field and documenting which inputs needed correction."
       ]
     },
     {
@@ -230,11 +230,11 @@ export const profile: Profile = {
       "end": "Apr 2026",
       "bullets": [
         "# Off-Campus Northeastern Ambassador",
-        "Serving as a primary contact for off-campus students, facilitating community engagement and providing resources for successful navigation of university life.",
+        "Served as a primary contact for off-campus students, facilitating community engagement and providing resources for navigating university life.",
         "## Key Responsibilities",
-        "*   **Student Advocacy**: Representing off-campus student interests and concerns to university administration.",
-        "*   **Resource Distribution**: Providing guidance on housing, commuting, and local services.",
-        "*   **Community Building**: Organizing events to foster a sense of belonging among the off-campus student population."
+        "*   **Student Advocacy**: Represented off-campus student interests and concerns to university administration.",
+        "*   **Resource Distribution**: Provided guidance on housing, commuting, and local services.",
+        "*   **Community Building**: Organized events to foster a sense of belonging among the off-campus student population."
       ]
     },
     {
@@ -245,11 +245,11 @@ export const profile: Profile = {
       "end": "Apr 2026",
       "bullets": [
         "# Teaching Assistant - IE 4530/4531",
-        "Supporting undergraduate students in Industrial Engineering courses, focusing on core engineering principles and practical applications.",
+        "Supported undergraduate students in Industrial Engineering courses, focusing on core engineering principles and practical applications.",
         "## Key Responsibilities",
-        "*   **Academic Mentorship**: Providing hands-on guidance during laboratory sessions and office hours.",
-        "*   **Grading & Feedback**: Evaluating student assignments and projects with a focus on constructive technical feedback.",
-        "*   **Course Coordination**: Assisting faculty in course material preparation and student performance tracking."
+        "*   **Academic Mentorship**: Provided hands-on guidance during laboratory sessions and office hours.",
+        "*   **Grading & Feedback**: Evaluated student assignments and projects with a focus on constructive technical feedback.",
+        "*   **Course Coordination**: Assisted faculty in course material preparation and student performance tracking."
       ]
     },
     {
@@ -270,17 +270,17 @@ export const profile: Profile = {
     },
     {
       "company": "Van Dyk Recycling Solutions",
-      "role": "Manufacturing Engineering Co-op",
+      "role": "Engineering Co-op",
       "location": "Norwalk, CT",
       "start": "May 2025",
       "end": "Dec 2025",
       "bullets": [
-        "# Manufacturing Engineering Co-op",
-        "At Van Dyk Recycling Solutions, operated at the intersection of manufacturing engineering, digital operations, and artificial intelligence to eliminate operational bottlenecks and automate mission-critical workflows.",
+        "# Engineering Co-op",
+        "At Van Dyk Recycling Solutions, worked across manufacturing engineering, digital operations and AI, automating manual workflows.",
         "## Key Achievements",
-        "*   **13 Production Systems Deployed**: Architected and launched 13 distinct software and AI tools still active in daily production (including DykScribe, Azure RAG Knowledge System, and CDMS).",
-        "*   **AI Data-Extraction Pipeline**: Built an AI data-extraction pipeline using Python, Computer Vision, GPT-4 Vision, LayoutParser, and OpenCV achieving 91.5% accuracy, cutting manual data entry by 76% across 1,000+ technical PDF documents.",
-        "*   **Equipment Management Suite**: Engineered web-based equipment management suite (Flask, SQL Server, Streamlit) with real-time tracking dashboards for 500+ equipment records across 8+ dynamic filters, boosting stakeholder decision efficiency by 32.6%.",
+        "*   **13 AI and Data Tools**: Built 13 software and AI tools during the co-op, including DykScribe, an Azure RAG knowledge system and CDMS.",
+        "*   **AI Data-Extraction Pipeline**: Built an AI document-extraction pipeline (Python, computer vision, GPT-4 Vision, LayoutParser, OpenCV) that reads technical PDF documents into structured tables.",
+        "*   **Equipment Management Suite**: Built a web-based equipment management suite (Flask, SQL Server, Streamlit) with tracking dashboards for project status, inventory visibility and resource planning.",
         "*   **Automated Data QA (BlobCheck)**: Developed automated validation tools verifying cloud-database consistency between Azure Blob Storage and SQL Server records."
       ]
     },
@@ -313,33 +313,30 @@ export const profile: Profile = {
     },
     {
       "company": "Hero MotoCorp Ltd.",
-      "role": "Team Manager — Manufacturing Excellence",
+      "role": "Team Manager",
       "location": "Haridwar & Tirupati, India",
       "start": "Jul 2022",
       "end": "Aug 2024",
       "bullets": [
-        "# Team Manager — Manufacturing Excellence",
-        "As Team Manager at Hero MotoCorp's largest manufacturing plants (Haridwar & Tirupati), led cross-functional teams of 25+ operators and engineers driving operational excellence across Engine, Weld, and EV shops on high-volume CNC, PLC and robotic welding lines.",
+        "# Team Manager",
+        "As Team Manager at Hero MotoCorp's Haridwar and Tirupati plants, led about 30 direct reports across the machine shop, weld shop and EV tooling, on high-volume CNC, PLC and robotic welding lines.",
         "## High-Impact Systems & Automations",
-        "* **Vida EV NPI Launch**: Led New Product Introduction (NPI) for the Vida EV production launch across two plants, designing fixtures, jigs, and automation programs in SolidWorks and AutoCAD; reached 85% OEE within 6 weeks.",
+        "* **Vida EV NPI Launch**: Led New Product Introduction (NPI) for the Vida EV production launch at Tirupati (with Haridwar support), managing fixtures, jigs and tooling; the line reached 85% OEE within 6 weeks of installation.",
         "* **Downtime & OEE Optimization**: Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%, working across CNC, PLC-controlled, and robotic welding lines with predictive maintenance routines and Kaizen.",
-        "* **Defect Reduction & Computer Vision**: Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%.",
-        "* **Structured Root Cause Analysis**: Ran structured 5-Why, Fishbone, and Pareto root-cause analyses that permanently eliminated 12 recurring failure modes, reducing laser-marking breakdowns by 75.7%.",
+        "* **Vision Inspection**: Worked on the team that deployed Cognex and Keyence vision inspection on assembly lines.",
+        "* **Breakdown Reduction**: Cut laser-marking breakdowns 75.7%, and ran 5-Why, Fishbone and Pareto root-cause analyses that eliminated 12 recurring failure modes.",
         "* **Daily Management Systems (DMS)**: Built Excel and SAP-based analytical DMS dashboards consolidating breakdown logs, MTTR/MTBF metrics, and PM schedules, achieving 97% PM adherence.",
-        "* **TPM Special Award**: Honored with corporate TPM Special Award for data-driven excellence in Predictive Maintenance and Zero-Breakdown initiatives."
+        "* **TPM Special Award**: Received the TPM Special Award for excellence in Predictive Maintenance, 5S and Zero Breakdowns."
       ]
     },
     {
       "company": "Techsnap",
-      "role": "Python Blogger / Software Development Intern",
+      "role": "Python Blogger",
       "location": "Remote",
-      "start": "Jun 2021",
+      "start": "Aug 2021",
       "end": "Aug 2021",
       "bullets": [
-        "Developing and debugging Python scripts to automate data processing tasks.",
-        "Utilizing Python's built-in functions for efficient data input/output operations.",
-        "Implementing type casting techniques to ensure data integrity.",
-        "Collaborating with team members to design and implement Python modules."
+        "Wrote six articles on Python fundamentals for an online learning platform."
       ]
     },
     {
@@ -350,13 +347,13 @@ export const profile: Profile = {
       "end": "Aug 2021",
       "bullets": [
         "Contributed to the digital transformation of Schneider Electric's supply chain by exploring solutions to enhance safety, quality, and productivity.",
-        "Developed and proposed strategies for integrating digital supply chain technologies, including AI, predictive analytics, and digital control towers.",
+        "Proposed a blockchain-based idea to improve Schneider Electric's digital supply chain (virtual program).",
         "Aimed to replace manual data entry and eliminate paper-based processes for real-time visibility."
       ]
     },
     {
       "company": "Bosch Rexroth",
-      "role": "Engineering Trainee",
+      "role": "Internship Trainee",
       "location": "Sanand, Gujarat, India",
       "start": "May 2019",
       "end": "Jun 2019",
@@ -370,7 +367,7 @@ export const profile: Profile = {
   "volunteering": [
     {
       "id": "vol-1",
-      "role": "Level 5 Local Guide",
+      "role": "Level 6 Local Guide",
       "organization": "Google Local Guides",
       "start": "Jun 2012",
       "end": "Present",
@@ -386,19 +383,19 @@ export const profile: Profile = {
     },
     {
       "id": "vol-3",
-      "role": "Committed Head / Committee Member",
+      "role": "Volunteer & Committee Member",
       "organization": "Aaruush",
-      "start": "Jul 2018",
-      "end": "Aug 2020",
-      "description": "Served multiple roles including Volunteer, Committee Member, and Committed Head over several years for the national-level techno-management fest."
+      "start": "2018",
+      "end": "2019",
+      "description": "Volunteer and committee member for Aaruush, the national-level techno-management fest."
     },
     {
       "id": "vol-4",
       "role": "Committee Member",
       "organization": "SRMMUN & SRMIEC",
-      "start": "Jan 2019",
-      "end": "Feb 2020",
-      "description": "Active organizing member for the SRM Model United Nations and the Engineering Congress."
+      "start": "2018",
+      "end": "2020",
+      "description": "Organizing committee member for the SRM Model United Nations (2018 to 2020) and the Engineering Congress (2018 to 2019)."
     },
     {
       "id": "vol-5",
@@ -412,7 +409,7 @@ export const profile: Profile = {
   "projects": [
     {
       "id": "spare-parts-data-quality",
-      "date": "2026-06-19",
+      "date": "2026",
       "title": "Spare Parts Inventory Data Quality",
       "subtitle": "An A3 study of the data behind replenishment recommendations",
       "category": "Van Dyk Recycling Solutions",
@@ -420,10 +417,10 @@ export const profile: Profile = {
       "teamSize": "Solo Analyst",
       "status": "Ongoing",
       "summary": "A Lean A3 investigation into a two-system spare parts planning stack (an ERP as the system of record and an inventory optimizer producing the ordering recommendations), establishing which numbers came from the ERP, which the optimizer computed, and which inputs needed correcting.",
-      "content": "# Spare Parts Inventory Data Quality\n\n## The question\nSpare parts planning ran across two systems: Acumatica as the ERP and system of record, and NetStock as the optimization layer that turns that data into reorder points and order quantities. The symptoms to explain were uneven fill rates and reorder points that fired later than needed.\n\nThe open question was whether those symptoms came from *planning policy* or from *the data moving between the two systems*. Until that was settled, tuning the policy would have been guesswork.\n\n## Approach\nI ran this as an A3, because the discipline matters more than the format: state the current condition with evidence before proposing a countermeasure.\n\n- **Mapped the data lineage field by field**: which values are inherited from the ERP (minimums, order multiples, costs) and which are computed by the optimizer's own policy engine (forecast, safety stock, reorder point). This distinction turned out to be the crux: several fields that looked ERP-driven were in fact model outputs.\n- **Worked at the individual item level** rather than through catalog-wide averages, because averages hide exactly the cases that cause backorders.\n- **Adopted a standing rule that raw exports are not evidence on their own**: every critical figure is checked against the live system before it informs a decision. This caught a difference between an export's demand signal and what the optimizer was actually planning against.\n\n## What it found\nTwo distinct and opposite stocking patterns that look alike in summary reports:\n\n1. **Order-size overstock**: items holding extra supply because of large fixed minimum order quantities, not because of generous safety stock. The driver was the lot size, not the buffer.\n2. **Thin-buffer exposure**: fast-moving items on long lead times carrying only the minimum allowed safety cushion, where a single delayed shipment could cause a stockout.\n\nThese need opposite countermeasures, which is why separating them mattered.\n\n## Why this is engineering, not administration\nThe instinct with a planning system that behaves unexpectedly is to adjust its settings. The useful move was to establish what the system was actually reading first, and to be willing to report that the initial hypothesis was wrong.",
+      "content": "# Spare Parts Inventory Data Quality\n\n## The question\nSpare parts planning ran across two systems: the ERP as the system of record, and an inventory optimizer as the layer that turns that data into reorder points and order quantities. The symptoms to explain were uneven fill rates and reorder points that fired later than needed.\n\nThe open question was whether those symptoms came from *planning policy* or from *the data moving between the two systems*. Until that was settled, tuning the policy would have been guesswork.\n\n## Approach\nI ran this as an A3, because the discipline matters more than the format: state the current condition with evidence before proposing a countermeasure.\n\n- **Mapped the data lineage field by field**: which values are inherited from the ERP (minimums, order multiples, costs) and which are computed by the optimizer's own policy engine (forecast, safety stock, reorder point). This distinction turned out to be the crux: several fields that looked ERP-driven were in fact model outputs.\n- **Worked at the individual item level** rather than through catalog-wide averages, because averages hide exactly the cases that cause backorders.\n- **Adopted a standing rule that raw exports are not evidence on their own**: every critical figure is checked against the live system before it informs a decision. This caught a difference between an export's demand signal and what the optimizer was actually planning against.\n\n## What it found\nTwo distinct and opposite stocking patterns that look alike in summary reports:\n\n1. **Order-size overstock**: items holding extra supply because of large fixed minimum order quantities, not because of generous safety stock. The driver was the lot size, not the buffer.\n2. **Thin-buffer exposure**: fast-moving items on long lead times carrying only the minimum allowed safety cushion, where a single delayed shipment could cause a stockout.\n\nThese need opposite countermeasures, which is why separating them mattered.\n\n## Why this is engineering, not administration\nThe instinct with a planning system that behaves unexpectedly is to adjust its settings. The useful move was to establish what the system was actually reading first, and to be willing to report that the initial hypothesis was wrong.",
       "technologies": [
-        "Acumatica ERP",
-        "NetStock",
+        "ERP data",
+        "Inventory optimization software",
         "SQL",
         "Excel",
         "A3 Problem Solving",
@@ -448,23 +445,23 @@ export const profile: Profile = {
       "id": "lead-time-measurement",
       "date": "2026-08-20",
       "title": "Measuring Real Supplier Lead Times",
-      "subtitle": "Replacing assumed lead times with values derived from receipt history",
+      "subtitle": "Validating supplier lead times against receipt history",
       "category": "Van Dyk Recycling Solutions",
       "timeline": "2026",
       "teamSize": "Solo Analyst",
       "status": "In Production Use",
       "summary": "Derived supplier lead times from purchase receipt history instead of relying on ERP defaults. Measured lead times differed from the defaults in both directions: some suppliers took longer than planned, others delivered faster.",
-      "content": "# Measuring Real Supplier Lead Times\n\n## Three numbers, all called \"lead time\"\nThe first useful contribution was terminological, and it changed how the team talked about the problem:\n\n- **Measured**: computed from purchase receipt history, order date to receipt date. What actually happened.\n- **Planned**: the parameter the optimizer uses when it decides when to reorder. What the model *assumes*.\n- **Quoted**: what the supplier states. In practice, not yet captured in either system.\n\nWhen these are treated as one number, a reorder point can fire late every cycle: if the planned lead time is shorter than the measured one, the trigger is structurally too late, and safety stock tuning alone does not fix the root cause.\n\n## Method\n- Computed measured lead time per part from receipt-line history.\n- Filtered for data integrity: expedited receipts, and records whose dates were out of order.\n- Cross-checked measured against planned across every part where both existed. In aggregate the two agreed closely; **the differences were concentrated in a small set of outliers**, which is why averages did not show them.\n- Routed parts whose planned and measured values diverged beyond a threshold to manual verification, rather than overwriting the model automatically.\n\n## A result worth keeping\nMeasured lead times differed from the ERP defaults in *both* directions. For some suppliers the measured time was longer than the default, which showed up downstream as backorders. Others consistently delivered ahead of their defaults. Supplier performance conversations changed once they were anchored to receipt history rather than to default values.\n\n## Checking an outlier rule\nThe planning system is configured to exclude statistical outliers from its lead-time calculation, and the expectation was that emergency receipts were being trimmed automatically.\n\nThe math works out differently on sparse history. With a small number of receipts, a single extreme value inflates the standard deviation it is being measured against, so its own outlier score is mathematically capped: the exclusion rule could not trigger on parts with sparse history.\n\nThat mattered for planning: on those parts, extreme receipts stay in the calculation unless they are reviewed separately.",
+      "content": "# Measuring Real Supplier Lead Times\n\n## Three numbers, all called \"lead time\"\nThe first useful contribution was terminological, and it changed how the team talked about the problem:\n\n- **Measured**: computed from purchase receipt history, order date to receipt date. What actually happened.\n- **Planned**: the parameter the optimizer uses when it decides when to reorder. What the model *assumes*.\n- **Quoted**: what the supplier states. In practice, not yet captured in either system.\n\nWhen these are treated as one number, a reorder point can fire late every cycle: if the planned lead time is shorter than the measured one, the trigger is structurally too late, and safety stock tuning alone does not fix the root cause.\n\n## Method\n- Computed measured lead time per part from receipt-line history.\n- Filtered for data integrity: expedited receipts, and records whose dates were out of order.\n- Cross-checked measured against planned across every part where both existed. In aggregate the two agreed closely; **the differences were concentrated in a small set of outliers**, which is why averages did not show them.\n- Routed parts whose planned and measured values diverged beyond a threshold to manual verification, rather than overwriting the model automatically.\n\n## A result worth keeping\nMeasured lead times differed from the ERP defaults in *both* directions. For some suppliers the measured time was longer than the default, which showed up downstream as backorders. Others consistently delivered ahead of their defaults.\n\n## Checking an outlier rule\nThe planning system is configured to exclude statistical outliers from its lead-time calculation, and the expectation was that emergency receipts were being trimmed automatically.\n\nThe math works out differently on sparse history. With a small number of receipts, a single extreme value inflates the standard deviation it is being measured against, so its own outlier score is mathematically capped: the exclusion rule could not trigger on parts with sparse history.\n\nThat mattered for planning: on those parts, extreme receipts stay in the calculation unless they are reviewed separately.",
       "technologies": [
         "SQL",
-        "Acumatica ERP",
-        "NetStock",
+        "ERP data",
+        "Inventory optimization software",
         "Python",
         "Excel",
         "Statistical Analysis"
       ],
       "impact": [
-        "Replaced assumed supplier lead times with values measured from receipt history",
+        "Validated measured supplier lead times against receipt history and separated measured, planned and quoted lead times",
         "Identified suppliers whose measured lead times differed from ERP defaults, in both directions",
         "Showed that the outlier-exclusion rule could not trigger on parts with sparse receipt history"
       ],
@@ -488,12 +485,12 @@ export const profile: Profile = {
       "teamSize": "Solo Analyst",
       "status": "In Production Use",
       "summary": "An iteratively rebuilt classification engine segmenting the spare parts catalog by criticality and demand pattern, where each discarded version taught something the next one depended on, and the decisive insight inverted the original approach.",
-      "content": "# Spare Parts Criticality Classification\n\n## Why seven versions\nClassifying a spare parts catalog into stocking tiers looks like a data exercise. It is actually a domain-knowledge exercise wearing a data exercise's clothes, and I only learned that by getting it wrong repeatedly.\n\nThe versions, and what each one cost:\n\n- **v1** mapped legacy codes by guessing from how often each appeared. Deleted. *Never map a code before its meaning is confirmed.*\n- **v2** mapped the optimizer's value classes onto stocking tiers. Deleted: the mapping was exactly backwards and would have de-stocked some of the most important parts. *A plausible mapping can be inverted; test it against reality before trusting it.*\n- **v3** used the documented internal policy once the code semantics were actually confirmed. *The same letters had meant different things in different eras of the business.*\n- **v4** brought in full demand history, including decades-old legacy system exports, after discovering the optimizer's activity measure used a rolling recent window, so parts that had sold just outside it looked inactive.\n- **v5** added line-by-line reverification with a plain-English reason recorded per part. This caught a misread order type that would have wrongly demoted hundreds of routine items.\n- **v6** was the inversion. Ground-truth testing against a domain expert's manual list agreed with my demand-driven output less than half the time, and misclassified a substantial set of genuinely critical parts.\n- **v7** joined per-machine OEM recommendations to the active installed base: the structure the problem had needed from the start.\n\n## The insight that reframed the project\n**Demand evidence can never identify a critical part.** Insurance spares are stocked precisely so they are *not* consumed; a part that has never sold is indistinguishable, in demand data alone, from a part whose absence would stop a customer's machine.\n\nCriticality has to come first, from engineering knowledge of what the machine cannot run without. Demand data is excellent at the next question (how *much* to hold, and how to split the non-critical remainder), but it cannot answer the first one. Every version before v6 had the dependency backwards.\n\n## Method\n- Reconciled legacy classification codes across multiple system eras before using them.\n- Integrated demand history well beyond the optimizer's default window.\n- Recorded a human-readable justification per part, which is what made reverification possible at all.\n- Validated against an independent expert-labelled sample, and treated disagreement as a signal the model was wrong rather than the expert.\n- Kept unresolved parts in an explicit hold state for review rather than forcing a classification.\n\n## Outcome\nThe classification drives an automated daily pre-flagging routine, and unresolved cases are worked through recurring review sessions with the service team rather than decided unilaterally.",
+      "content": "# Spare Parts Criticality Classification\n\n## Why seven versions\nClassifying a spare parts catalog into stocking tiers looks like a data exercise. It is actually a domain-knowledge exercise wearing a data exercise's clothes, and I only learned that by getting it wrong repeatedly.\n\nThe versions, and what each one cost:\n\n- **v1** mapped legacy codes by guessing from how often each appeared. Deleted. *Never map a code before its meaning is confirmed.*\n- **v2** mapped the optimizer's value classes onto stocking tiers. Deleted: the mapping was exactly backwards and would have de-stocked some of the most important parts. *A plausible mapping can be inverted; test it against reality before trusting it.*\n- **v3** used the documented internal policy once the code semantics were actually confirmed. *The same letters had meant different things in different eras of the business.*\n- **v4** brought in full demand history, including decades-old legacy system exports, after discovering the optimizer's activity measure used a rolling recent window, so parts that had sold just outside it looked inactive.\n- **v5** added line-by-line reverification with a plain-English reason recorded per part. This caught a misread order type that would have wrongly demoted many routine items.\n- **v6** was the inversion. Ground-truth testing against a domain expert's manual list agreed poorly with my demand-driven output, and misclassified a substantial set of genuinely critical parts.\n- **v7** joined per-machine OEM recommendations to the active installed base: the structure the problem had needed from the start.\n\n## The insight that reframed the project\n**Demand evidence can never identify a critical part.** Insurance spares are stocked precisely so they are *not* consumed; a part that has never sold is indistinguishable, in demand data alone, from a part whose absence would stop a customer's machine.\n\nCriticality has to come first, from engineering knowledge of what the machine cannot run without. Demand data is excellent at the next question (how *much* to hold, and how to split the non-critical remainder), but it cannot answer the first one. Every version before v6 had the dependency backwards.\n\n## Method\n- Reconciled legacy classification codes across multiple system eras before using them.\n- Integrated demand history well beyond the optimizer's default window.\n- Recorded a human-readable justification per part, which is what made reverification possible at all.\n- Validated against an independent expert-labelled sample, and treated disagreement as a signal the model was wrong rather than the expert.\n- Kept unresolved parts in an explicit hold state for review rather than forcing a classification.\n\n## Outcome\nThe classification drives an automated daily pre-flagging routine, and unresolved cases are worked through recurring review sessions with the service team rather than decided unilaterally.",
       "technologies": [
         "SQL",
         "Python",
-        "Acumatica ERP",
-        "NetStock",
+        "ERP data",
+        "Inventory optimization software",
         "Excel",
         "ABC Analysis"
       ],
@@ -754,7 +751,7 @@ export const profile: Profile = {
         "Streamlined document exchange"
       ],
       "links": {},
-      "businessContext": "Managing shipping documents for 500+ containers across 20+ projects was a manual, error-prone process using Excel and email, leading to compliance risks and delays.",
+      "businessContext": "Managing shipping documents for many containers across several projects at once was a manual, error-prone process using Excel and email, leading to compliance risks and delays.",
       "challenge": "Build a centralized, secure platform to manage shipping documentation, track container status in real-time, and ensure compliance with international trade regulations.",
       "scope": [
         "Role-Based Access Control (RBAC)",
@@ -1103,21 +1100,20 @@ export const profile: Profile = {
     },
     {
       "id": "hero-motocorp-transformation",
-      "title": "Hero MotoCorp — Manufacturing Excellence Projects",
-      "subtitle": "Comprehensive Plant Optimization Across Engine, Weld & EV Shops",
+      "title": "Hero MotoCorp — Plant Improvement Projects",
+      "subtitle": "PLC upgrades, machine reliability, EV tooling and SAP planning at the Haridwar and Tirupati plants",
       "category": "Hero MotoCorp",
       "timeline": "2022-2024",
-      "teamSize": "25 operators + cross-functional teams",
+      "teamSize": "Team Manager, about 30 direct reports",
       "status": "Completed",
-      "summary": "Portfolio of 7 manufacturing optimization projects executed across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production, SAP automation, CAPEX optimization, and material flow redesign.",
-      "content": "# Hero MotoCorp — Manufacturing Excellence Projects\n\n## Overview\nAt Hero MotoCorp, India's largest two-wheeler manufacturer, I led a comprehensive portfolio of manufacturing optimization projects across multiple plants. These spanned PLC modernization, machine reliability, EV assembly, SAP automation, capital expenditure optimization, and material flow redesign.\n\n## Sub-Projects\n\n### 1. Weld Shop PLC Upgrades & IoT Dashboard\nUpgraded 7 robotic welding lines (70 machines total) from legacy PLCs to Mitsubishi FX5U controllers. This transformation integrated real-time IoT dashboard capabilities using GX Works, enabling data-driven decision-making and reducing welding defects by 15% through precision pulse control.\n\n### 2. Honing Machine Reliability Upgrade\nModernized high-precision Honing machines by replacing legacy HDD-based industrial PCs with high-speed SSD systems and Siemens controllers. This migration extended machine service life from 2 to 5 years and eliminated critical data corruption issues associated with shop-floor vibrations.\n\n### 3. EV Vida Line — Battery Fixture & Tooling Improvement\nSpearheaded the redesign of battery assembly fixtures and specialized tooling for the Vida Electric Vehicle line. This optimization improved ergonomic safety for operators and increased the fixture load capacity, contributing to a 23% boost in EV production throughput.\n\n### 4. SAP-Based Tool & Parts Inventory Optimization\nLed the digital categorization and structured inventory management of critical machine spares and cutting tools within the SAP ERP system. This initiative reduced 'part-out' scenarios and decreased average search time for maintenance teams by 40%.\n\n### 5. SAP Scripting for PM Planning Automation\nDeveloped custom SAP scripts and VBA macros to automate the generation of Preventive Maintenance (PM) schedules. This reduced the monthly planning workload from 30 hours to just 2 hours, ensuring 100% compliance with condition-based maintenance protocols via automated email alerts.\n\n### 6. CAPEX Projects — EV Plant Vendor Negotiations\nManaged capital expenditure (CAPEX) procurement for the new EV plant extension. Successfully negotiated technical specifications and commercial terms with international vendors, achieving ₹5 Lakh in direct cost savings while ensuring compliance with stringent safety standards.\n\n### 7. Machine Shop Material Flow Redesign (AGV)\nTransformed the machine shop logistics by replacing manual trolley-based material movement with Automated Guided Vehicle (AGV) routes. This redesign achieved a 65% Net Resource Reduction (NRR) and saved 2 manpower roles, while significantly reducing material handling damage.\n\n## Methodologies\n*   **TPM (Total Productive Maintenance)**: Implemented Autonomous and Planned Maintenance pillars.\n*   **Six Sigma**: Utilized DMAIC methodology for process improvement.\n*   **Digital Transformation**: Integrated IoT sensors and SCADA systems for real-time monitoring.\n\n\n## Iterations & Challenges Overcome\n\n### PLC Migration: Convincing Stakeholders & Solving Integration Issues\nThe FX5U PLC upgrade was technically sound but faced procurement pushback due to high initial cost. I had to build a business case proving the IoT dashboard ROI justified the investment. During implementation, sensor inputs for the dashboard required precise wiring to match the existing system; any mismatch caused false readings. I created formal Change Documents, SOPs, and One-Point Lessons (OPLs) for every upgrade. The HMI interfaces were designed with large buttons and bilingual support (Hindi/English) so operators with varying technical literacy could use them confidently. A protocol mismatch between the PLCs and the dashboard server was resolved by changing IP configurations and upgrading network ports at minimal cost. All upgrades were scheduled during NPD Sundays to avoid production impact.\n\n### EV Vida Battery Fixtures: In-House Redesign Under Budget Constraints\nThe initial battery fixture design required multiple redesign cycles. The project manager refused additional budget, so all manufacturing of pallets and jigs had to be done in-house. The original material choice failed under stress testing, forcing me to source alternative vendors who could supply different materials at the same price point, with localized supply chains for faster turnaround. The jigs also had to be redesigned for a multimodal production line, a requirement that was identified and incorporated before manufacturing began.\n\n### SAP Scripting: Self-Taught Integration From Scratch\nThe SAP automation scripts initially didn't work at all. I had to teach myself SAP scripting through StackOverflow, YouTube tutorials, and documentation, then work closely with SAP engineers to understand the integration points. The existing inventory data in Excel required significant cleanup before migration. The maintenance team initially resisted the automated PM scheduling, preferring their manual process, but once they experienced the reduction from 30 hours to 2 hours per month, adoption followed naturally.",
+      "summary": "Manufacturing improvement projects across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production tooling, SAP-based planning, CAPEX procurement and material flow.",
+      "content": "# Hero MotoCorp — Plant Improvement Projects\n\n## Overview\nAt Hero MotoCorp I worked on a set of manufacturing improvement projects across the Haridwar and Tirupati plants. They spanned PLC modernization, machine reliability, EV assembly, SAP automation, capital expenditure and material flow.\n\n## Sub-Projects\n\n### 1. Weld Shop PLC Upgrades & IoT Dashboard\nWe upgraded robotic welding lines from legacy PLCs to Mitsubishi FX5U controllers and added real-time IoT dashboard capabilities programmed in GX Works, so decisions on the line could be made from live data. This was a team project.\n\n### 2. Honing Machine Reliability Upgrade\nModernized high-precision Honing machines by replacing legacy HDD-based industrial PCs with SSD systems and Siemens controllers. The change extended machine service life and stopped the data corruption that shop-floor vibration caused on the old drives.\n\n### 3. EV Vida Line — Battery Fixture & Tooling Improvement\nSpearheaded the redesign of battery assembly fixtures and specialized tooling for the Vida Electric Vehicle line. The redesign improved ergonomic safety for operators and increased the fixture load capacity, contributing to a 23% increase in EV production throughput.\n\n### 4. SAP-Based Tool & Parts Inventory Optimization\nLed the digital categorization and structured inventory management of critical machine spares and cutting tools within the SAP ERP system. This reduced 'part-out' scenarios and made spares faster for maintenance teams to find.\n\n### 5. SAP Scripting for PM Planning Automation\nDeveloped custom SAP scripts and VBA macros to automate the generation of Preventive Maintenance (PM) schedules, with automated email alerts for condition-based maintenance. This cut the monthly planning workload.\n\n### 6. CAPEX Projects — EV Plant Vendor Negotiations\nManaged capital expenditure (CAPEX) procurement for the new EV plant extension, negotiating technical specifications and commercial terms with international vendors while meeting the plant's safety standards.\n\n### 7. Machine Shop Material Flow Redesign (AGV)\nReplaced manual trolley-based material movement in the machine shop with Automated Guided Vehicle (AGV) routes, reducing manual handling and material damage.\n\n## Methodologies\n*   **TPM (Total Productive Maintenance)**: Implemented Autonomous and Planned Maintenance pillars.\n*   **Six Sigma**: Utilized DMAIC methodology for process improvement.\n*   **Digital Transformation**: Integrated IoT sensors and dashboards for real-time monitoring.\n\n\n## Iterations & Challenges Overcome\n\n### PLC Migration: Convincing Stakeholders & Solving Integration Issues\nThe FX5U PLC upgrade was technically sound but faced procurement pushback due to high initial cost. I had to build a business case proving the IoT dashboard ROI justified the investment. During implementation, sensor inputs for the dashboard required precise wiring to match the existing system; any mismatch caused false readings. I created formal Change Documents, SOPs, and One-Point Lessons (OPLs) for every upgrade. The HMI interfaces were designed with large buttons and bilingual support (Hindi/English) so operators with varying technical literacy could use them confidently. A protocol mismatch between the PLCs and the dashboard server was resolved by changing IP configurations and upgrading network ports at minimal cost. All upgrades were scheduled during NPD Sundays to avoid production impact.\n\n### EV Vida Battery Fixtures: In-House Redesign Under Budget Constraints\nThe initial battery fixture design required multiple redesign cycles. The project manager refused additional budget, so all manufacturing of pallets and jigs had to be done in-house. The original material choice failed under stress testing, forcing me to source alternative vendors who could supply different materials at the same price point, with localized supply chains for faster turnaround. The jigs also had to be redesigned for a multimodal production line, a requirement that was identified and incorporated before manufacturing began.\n\n### SAP Scripting: Self-Taught Integration From Scratch\nThe SAP automation scripts initially didn't work at all. I had to teach myself SAP scripting through StackOverflow, YouTube tutorials, and documentation, then work closely with SAP engineers to understand the integration points. The existing inventory data in Excel required significant cleanup before migration. The maintenance team initially resisted the automated PM scheduling, preferring their manual process, but once they saw how much planning time it saved, adoption followed.",
       "technologies": [
         "GX Works",
         "Mitsubishi FX5U PLC",
         "Siemens HMI",
         "SAP ERP",
         "SAP Scripting",
-        "SCADA",
         "IoT Dashboards",
         "AGV Systems",
         "TPM",
@@ -1125,11 +1121,11 @@ export const profile: Profile = {
       ],
       "impact": [
         "Weld-shop breakdowns cut 82.4%",
-        "PM planning reduced from 30hrs to 2hrs/month via SAP automation",
-        "70 machines upgraded to FX5U PLCs with IoT dashboards",
-        "Machine life extended from 2 to 5 years (Honing upgrade)",
-        "2 manpower saved with 65% NRR through AGV material flow",
-        "₹5L cost savings through CAPEX vendor negotiations"
+        "+23% EV production throughput from the battery-assembly fixture redesign",
+        "Robotic welding lines moved to Mitsubishi FX5U PLCs with IoT dashboards (team project)",
+        "Honing machines moved from HDD to SSD industrial PCs, ending vibration-related data corruption",
+        "PM schedule generation automated with SAP scripting and VBA",
+        "Manual trolley routes replaced with AGV material flow"
       ],
       "businessContext": "Hero MotoCorp needed to modernize aging manufacturing infrastructure while maintaining production targets for both traditional vehicles and new Vida Electric Vehicle line.",
       "challenge": "Legacy equipment with frequent breakdowns, manual maintenance scheduling, limited real-time visibility, and resistance to technology adoption.",
@@ -1140,31 +1136,26 @@ export const profile: Profile = {
       ],
       "technicalSolution": {
         "hardware": [
-          "Mitsubishi FX5U PLC upgrades for 70 machines across 7 welding lines",
+          "Mitsubishi FX5U PLC upgrades across robotic welding lines (team project)",
           "HDD to SSD migration on Honing machines (Siemens controllers)",
           "Battery fixture & tooling redesign for Vida EV line",
           "AGV deployment replacing manual trolley routes"
         ],
         "software": [
           "GX Works programming for IoT dashboard capabilities",
-          "SAP scripting/VBA automation for PM planning (30hrs → 2hrs/month)",
-          "SAP MRP optimization for tool & parts inventory",
-          "SCADA integration and Limble CMMS implementation"
+          "SAP scripting/VBA automation for PM planning",
+          "SAP MRP optimization for tool & parts inventory"
         ],
         "processes": [
           "TPM methodology implementation",
-          "CAPEX vendor negotiations saving ₹5L",
-          "Material flow redesign achieving 65% NRR",
+          "CAPEX procurement and vendor negotiations",
+          "Material flow redesign with AGVs",
           "A3 problem-solving deployment"
         ]
       },
       "quantifiedResults": {
         "Breakdowns": "Weld-shop breakdowns cut 82.4%",
-        "PLC Upgrade": "70 machines across 7 lines to FX5U",
-        "Machine Life": "2 years → 5 years (Honing SSD upgrade)",
-        "PM Automation": "30 hrs/month → 2 hrs/month via SAP scripting",
-        "Material Flow": "65% NRR, 2 manpower saved with AGV",
-        "CAPEX Savings": "₹5L through vendor negotiations"
+        "EV Throughput": "+23% from the battery fixture redesign"
       },
       "images": [
         "/projects/hero-motocorp.webp",
@@ -2363,8 +2354,8 @@ export const profile: Profile = {
   ],
   "writings": [
     {
-      "title": "How This Northeastern Co-op Built 13 AI Projects for a Recycling Company",
-      "summary": "Featured article on Northeastern University News about Ajith Srikanth's co-op experience at Van Dyk Recycling Solutions. During a 7-month internship, Ajith developed 13 AI-powered systems that transformed manufacturing operations at a recycling equipment company. The article covers his journey from manufacturing engineering to AI systems development.",
+      "title": "He tinkered with toys as a child, now he’s revolutionizing manufacturing with AI",
+      "summary": "Featured article on Northeastern Global News about Ajith Srikanth's co-op at Van Dyk Recycling Solutions, where he spent eight months building AI tools for a recycling equipment company. The article covers his path from manufacturing engineering to AI systems development.",
       "url": "https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/",
       "tags": ["AI", "Manufacturing", "Co-op", "Northeastern", "Van Dyk", "Featured Article"],
       "date": "2025-12-08"
@@ -2382,7 +2373,7 @@ export const profile: Profile = {
         "Manufacturing Precision",
         "Comparative Study"
       ],
-      "date": "2022-01-01"
+      "date": "2022-07-01"
     },
     {
       "title": "Simulation and Modelling of 3-Floor Elevator System using PLC",
@@ -2396,7 +2387,7 @@ export const profile: Profile = {
         "Safety Systems",
         "Research Paper"
       ],
-      "date": "2022-01-01"
+      "date": "2022-06-01"
     }
   ]
 };

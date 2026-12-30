@@ -3,21 +3,21 @@
 **Canonical URL**: https://manufx.vercel.app  
 **Subject**: Ajith Srikanth  
 **Title**: Industrial engineer who builds AI tools for operations; Inventory Forecast Analyst at Van Dyk Recycling Solutions  
-**Work Authorization**: F-1 OPT valid through July 2027; eligible for the 24-month STEM OPT extension after that.  
+**Work Authorization**: F-1 OPT valid through July 2027; eligible to apply for the 24-month STEM OPT extension after that (with an E-Verify employer).  
 **Contact**: ajithsrikanth.f@northeastern.edu | LinkedIn: https://linkedin.com/in/as31 | GitHub: https://github.com/dreamerskymaster
 
 ---
 
 ## 1. Professional Identity & Core Specializations
 
-Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.90), and built 13 production AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work.
+Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.95), and built 13 AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work.
 
 ### Core Competencies:
-- **Supply Chain & Planning**: Demand forecasting, spare parts inventory planning, supplier lead-time analysis, Lean A3 problem solving, ERP (Acumatica) and inventory optimizer (NetStock) data.
-- **Operations & Manufacturing**: Total Productive Maintenance (TPM), Kaizen, Lean Six Sigma, Root Cause Analysis (5-Why, Fishbone), FMEA, OEE Optimization, Value Stream Mapping, 5S Methodology.
-- **AI & Data Science**: Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), Computer Vision (YOLO, OpenCV), Intermittent Demand Forecasting, Predictive Maintenance (PdM), Python (pandas, numpy, scikit-learn, PyTorch).
+- **Supply Chain & Planning**: Demand forecasting, spare parts inventory planning, supplier lead-time analysis, Lean A3 problem solving, ERP and inventory optimizer data.
+- **Operations & Manufacturing**: Total Productive Maintenance (TPM), Kaizen, Lean Six Sigma, Root Cause Analysis (5-Why, Fishbone), FMEA, OEE Optimization, 5S Methodology.
+- **AI & Data Science**: Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), Computer Vision (OpenCV), Predictive Maintenance (PdM), Python (pandas, numpy, scikit-learn, PyTorch).
 - **AI Agents & Automation**: Claude Code, Claude Code skills, delegating work to several AI agents with checked results, LLM tools behind human approval gates.
-- **Automation & Engineering Systems**: PLC (Siemens, Allen-Bradley), SCADA, IIoT Sensors, MATLAB/Simulink, SolidWorks CAD, Microcontroller Architectures (Raspberry Pi, Arduino).
+- **Automation & Engineering Systems**: PLC (Siemens, Mitsubishi), IIoT Sensors, MATLAB/Simulink, SolidWorks CAD, Microcontroller Architectures (Raspberry Pi, Arduino).
 - **Software & Cloud**: React, TypeScript, Node.js, SQL Server, Azure Files, Git, CI/CD, Vite.
 
 ---
@@ -28,12 +28,12 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 **Role**: Inventory Forecast Analyst  
 **Period**: July 2026 – Present (Full-Time)  
 - Plans spare parts inventory and forecasts demand for recycling and sorting equipment service parts.
-- Ran a Lean A3 study of data lineage between the ERP (Acumatica) and the inventory optimizer (NetStock), and measured supplier lead times from receipt history.
+- Ran a Lean A3 study of data lineage between the ERP and the inventory optimizer, and measured supplier lead times from receipt history.
 - Builds Python, SQL and Claude Code automations around the planning work.
 
 ### Northeastern University | Boston, MA
-**Role**: Teaching Assistant, IE 4530/4531 & IE 7215  
-**Period**: January 2025 – April 2026  
+**Role**: Teaching Assistant, IE 7215 and IE 4530/4531  
+**Period**: January–April 2025 (IE 7215) and January–April 2026 (IE 4530/4531)  
 - Supported IE 7215 Simulation Analysis (Simio) and the IE 4530/4531 Manufacturing Systems & Techniques lab.
 - Graded weekly lab assignments and built browsable web versions of the lab materials for use at the machines.
 
@@ -42,19 +42,19 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 - Advocated for student housing, transit, and community resources across Greater Boston.
 
 ### Van Dyk Recycling Solutions | Norwalk, CT
-**Role**: Manufacturing Engineering Co-op  
+**Role**: Engineering Co-op  
 **Period**: May 2025 – December 2025  
 - Architected and launched 13 distinct digital and AI systems across field service, engineering drawings, and administrative workflows.
-- Featured by Northeastern University News: "How an AI Co-op Transformed Recycling Operations" (December 8, 2025).
+- Featured by Northeastern Global News: "He tinkered with toys as a child, now he’s revolutionizing manufacturing with AI" (December 8, 2025).
 
 ### Hero MotoCorp Ltd. | Haridwar & Tirupati, India
-**Role**: Team Manager — Manufacturing Excellence  
+**Role**: Team Manager  
 **Period**: July 2022 – August 2024  
-- Directed 25+ member cross-functional manufacturing teams across high-volume CNC, PLC and robotic welding lines.
-- Led NPI for Vida Electric Vehicle (EV) assembly across two plants, reaching 85% OEE within 6 weeks.
+- Led about 30 direct reports across high-volume CNC, PLC and robotic welding lines.
+- Led NPI for Vida Electric Vehicle (EV) assembly at Tirupati (with Haridwar support), reaching 85% OEE within 6 weeks of line installation.
 - Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%.
-- Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%.
-- Received the corporate TPM Special Award; instituted Daily Management Systems with 97% PM adherence.
+- Worked on the team that deployed Cognex and Keyence vision inspection on assembly lines.
+- Received the TPM Special Award; instituted Daily Management Systems with 97% PM adherence.
 
 ---
 
@@ -65,7 +65,7 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 1. **Measuring Real Supplier Lead Times (2026)**
    - Derived true supplier lead times from purchase receipt history rather than trusting ERP defaults, and proved the defaults were wrong in both directions, some suppliers far slower than assumed, others considerably faster.
 2. **Deterministic BOM Extraction from Engineering Drawings (2026)**
-   - A pipeline that extracts the spare-parts table from a large archive of CAD-produced engineering drawings into searchable workbooks, using text coordinate geometry rather than OCR or a language model, so transcription error is not a possible failure mode.
+   - A pipeline that extracts the spare-parts table from a large archive of CAD-produced engineering drawings into searchable workbooks. It reads the text coordinate geometry first; local OCR and a guarded model handle only the leftover drawings, at a lower-confidence tier.
 3. **Spare Parts Criticality Classification (2026)**
    - An iteratively rebuilt classification engine segmenting the spare parts catalog by criticality and demand pattern, where each discarded version taught something the next one depended on, and the decisive insight inverted the original approach.
 4. **Spare Parts Inventory Data Quality (2026)**
@@ -80,15 +80,15 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 3. **CostIQ (2025)**
    - AI-powered CostIQ Pricing Tool that streamlines complex quoting processes for custom recycling equipment.
 4. **Van Dyk Tools: Internal Productivity Suite (2025)**
-   - A comprehensive suite of internal tools (Data Extractor, BlobCheck, CostIQ) designed to streamline operations, data management, and pricing, saving 1000+ hours annually.
+   - A web hub that brings the co-op's internal tools (Data Extractor, BlobCheck, CostIQ) into one access point for operations, data management and pricing.
 5. **VDRS 360 (2025)**
    - A sophisticated equipment management system bridging Excel workflows with SQL databases, acting as an 'AWS-style' AMI for asset tracking.
 6. **DykScribe: AI-Powered Knowledge Capture (2025)**
-   - An AI-powered Q&A system using OpenAI Whisper and GPT-4 that reduced documentation time by 87% and captured tribal knowledge from retiring technicians.
+   - An AI-assisted Q&A capture tool (OpenAI Whisper and GPT-4) that turns technicians' spoken troubleshooting sessions into structured, searchable knowledge, built as a prototype during the co-op.
 7. **Van Dyk Recycling Solutions Website Revamp (2025)**
    - Complete overhaul of the corporate website using React 18, TypeScript, and Framer Motion for a high-performance, modern user experience.
 8. **RAG AI Knowledge System (2025)**
-   - A Retrieval-Augmented Generation system combining vector search and SQL queries to provide instant answers from 1000+ technical manuals.
+   - A retrieval-augmented generation system that combines vector search and SQL queries to answer technicians' questions from the company's technical manuals.
 9. **CDMS - Container Management System (2025)**
    - A full-stack shipping document management system built with React, Node.js, and SQL Server to streamline international logistics.
 
@@ -127,8 +127,8 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 
 ### Manufacturing engineering at Hero MotoCorp (2022 to 2024)
 
-1. **Hero MotoCorp: Manufacturing Excellence Projects (2024)**
-   - Portfolio of 7 manufacturing optimization projects executed across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production, SAP automation, CAPEX optimization, and material flow redesign.
+1. **Hero MotoCorp: Plant Improvement Projects (2024)**
+   - Manufacturing improvement projects across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production tooling, SAP-based planning, CAPEX procurement and material flow.
 
 ### Coursework, research and publications
 
@@ -177,6 +177,6 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 
 ## 5. Education Credentials
 
-- **Master of Science (M.S.) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA. GPA: 3.90 / 4.0.
-- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India. GPA: 3.68 / 4.0.
+- **Master of Science (M.S.) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA. GPA: 3.95 / 4.0.
+- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India. CGPA: 9.18 / 10.
 
