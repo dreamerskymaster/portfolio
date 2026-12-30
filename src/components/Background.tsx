@@ -44,9 +44,35 @@ const useLightweightBackground = (): boolean => {
     return lightweight;
 };
 
+/**
+ * Becomes true once the browser is idle after first paint, so the effect
+ * chunks (three.js is ~128 KB gzip) never compete with the page's own
+ * content for bandwidth or main-thread time.
+ */
+const useIdleReady = (): boolean => {
+    const [ready, setReady] = useState(false);
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const w = window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+            cancelIdleCallback?: (id: number) => void;
+        };
+        if (w.requestIdleCallback) {
+            const id = w.requestIdleCallback(() => setReady(true), { timeout: 2500 });
+            return () => w.cancelIdleCallback?.(id);
+        }
+        const id = window.setTimeout(() => setReady(true), 1200);
+        return () => window.clearTimeout(id);
+    }, []);
+
+    return ready;
+};
+
 const Background = () => {
     const { pathname } = useLocation();
     const lightweight = useLightweightBackground();
+    const idleReady = useIdleReady();
 
     const renderBackground = () => {
         // Home Page: Globe
@@ -71,7 +97,7 @@ const Background = () => {
     return (
         <>
             <DotGridBackground />
-            {!lightweight && (
+            {!lightweight && idleReady && (
                 <Suspense fallback={null}>
                     {renderBackground()}
                 </Suspense>

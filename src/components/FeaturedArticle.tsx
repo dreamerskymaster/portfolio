@@ -13,9 +13,6 @@ const FeaturedArticle: React.FC = () => {
           transition={{ duration: 0.5 }}
           className="relative bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 rounded-3xl p-8 md:p-12 overflow-hidden shadow-2xl border border-white/10"
         >
-            {/* Background Texture */}
-            <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-overlay"></div>
-            
             <div className="flex flex-col md:flex-row items-center gap-10 relative z-10">
                 <div className="flex-1 space-y-6">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 rounded-full text-sm font-semibold">
@@ -48,7 +45,17 @@ const FeaturedArticle: React.FC = () => {
                 <div className="flex-1 flex justify-center items-center">
                     <div className="relative w-full max-w-sm aspect-video bg-black/40 rounded-xl border border-white/10 backdrop-blur-sm flex items-center justify-center overflow-hidden group hover:border-white/30 transition-all">
                         <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 group-hover:opacity-100 transition-opacity opacity-0"></div>
-                        <img src="https://news.northeastern.edu/wp-content/uploads/2025/11/Ajith-Srikanth_1400_1.jpg" alt="Ajith Srikanth Featured by Northeastern" className="w-full h-full object-cover" />
+                        {/* Local 800 px WebP (~60 KB) of the Northeastern story photo; the
+                            hot-linked 1400 px JPEG was 1.6 MB, most of the mobile page weight. */}
+                        <img
+                          src="/press/northeastern-2025.webp"
+                          alt="Ajith Srikanth on a recycling-plant walkway, photographed for the Northeastern story"
+                          width={800}
+                          height={533}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
                     </div>
                 </div>
             </div>

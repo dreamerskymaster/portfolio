@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 import { useTheme } from '../context/ThemeContext';
@@ -73,9 +73,10 @@ const Globe3D = () => {
     const globeRadius = 10;
     const textureLoader = new THREE.TextureLoader();
 
-    // Use reliable texture URLs (or local if available, but these are standard)
-    const earthMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
-    const earthBump = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png');
+    // Self-hosted WebP copies of the three-globe example textures (NASA Blue
+    // Marble). The unpkg originals were ~2.5 MB hot-linked from a third party.
+    const earthMap = textureLoader.load('/globe/earth-blue-marble.webp');
+    const earthBump = textureLoader.load('/globe/earth-topology.webp');
 
     // Stars
     const starCount = 5000; // Increased from 3000
@@ -140,7 +141,7 @@ const Globe3D = () => {
     const moonGroup = new THREE.Group();
     const moonRadius = 2.5;
     const moonGeom = new THREE.SphereGeometry(moonRadius, 32, 32);
-    const moonMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-night.jpg'); // Moonlight map
+    const moonMap = textureLoader.load('/globe/earth-night.webp'); // Moonlight map
     const moonMat = new THREE.MeshStandardMaterial({
       map: isDark ? moonMap : null,
       color: isDark ? 0xffffff : 0x2A2825,
@@ -192,8 +193,6 @@ const Globe3D = () => {
     // Markers
     const markers = new THREE.Group();
     earth.add(markers);
-
-    const citySprites: THREE.Sprite[] = [];
 
     Object.values(CITIES).forEach((city) => {
       const pos = latLonToVector3(city.lat, city.lon, globeRadius);
@@ -287,37 +286,8 @@ const Globe3D = () => {
       monumentGroup.userData.halo = halo;
       markers.add(halo);
 
-      // Label
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        canvas.width = 256;
-        canvas.height = 64;
-        ctx.font = 'Bold 40px Inter, sans-serif';
-        ctx.fillStyle = isDark ? 'white' : '#181614';
-        ctx.textAlign = 'center';
-        if (isDark) {
-          ctx.shadowColor = 'black';
-          ctx.shadowBlur = 8;
-        }
-        ctx.fillText(city.label, 128, 48);
-
-        const texture = new THREE.CanvasTexture(canvas);
-        const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
-        const sprite = new THREE.Sprite(spriteMat);
-        const labelPos = pos.clone().multiplyScalar(1.08);
-        if (city.labelOffset) {
-          // Calculate local axis for offset (simple approximation using lon/lat)
-          // We'll just shift it world-space Y slightly for now, which works well for these specific pairs
-          labelPos.y += city.labelOffset.y * 3;
-          labelPos.x += city.labelOffset.x * 3;
-        }
-        sprite.position.copy(labelPos);
-        sprite.scale.set(1.5, 0.4, 1);
-        sprite.userData = { city: city.label, pos: pos.clone(), baseScale: { x: 1.5, y: 0.4 } };
-        citySprites.push(sprite);
-        markers.add(sprite);
-      }
+      // City name labels (text sprites) were removed: they drifted across the
+      // hero copy ("Delhi" over the status line, "Mumbai" over the tagline).
     });
 
     // Aircraft
@@ -437,9 +407,6 @@ const Globe3D = () => {
     const vehiclePos = new THREE.Vector3();
     const dirToTarget = new THREE.Vector3();
     const up = new THREE.Vector3();
-    const worldPos = new THREE.Vector3();
-    const normalizedPos = new THREE.Vector3();
-    const normalizedCameraPos = new THREE.Vector3();
 
 
     const animate = (time: number) => {
@@ -577,29 +544,6 @@ const Globe3D = () => {
       mars.position.x += Math.sin(time * 0.0001) * 0.1;
       mars.position.z += Math.cos(time * 0.0001) * 0.1;
 
-      citySprites.forEach((sprite) => {
-        sprite.getWorldPosition(worldPos);
-        normalizedPos.copy(worldPos).normalize();
-        normalizedCameraPos.copy(camera.position).normalize();
-
-        // Dot product to check if label is on the camera-facing hemisphere
-        const dot = normalizedPos.dot(normalizedCameraPos);
-
-        // Only show if it's on the front side (dot > 0.2 provides a nice fade/buffer)
-        if (dot > 0.15) {
-          sprite.visible = true;
-          sprite.material.opacity = THREE.MathUtils.smoothstep(dot, 0.15, 0.4);
-
-          // Distance scale: make it slightly larger when camera is far, smaller when camera is close to avoid clutter
-          const dist = camera.position.distanceTo(worldPos);
-          const scaleFactor = THREE.MathUtils.clamp(dist / 40, 0.6, 1.2);
-          const base = sprite.userData.baseScale || { x: 1.5, y: 0.4 };
-          sprite.scale.set(base.x * scaleFactor, base.y * scaleFactor, 1);
-        } else {
-          sprite.visible = false;
-        }
-      });
-
       renderer.render(scene, camera);
     };
 
@@ -629,10 +573,16 @@ const Globe3D = () => {
   }, [isDark]); // Re-run when theme changes to update star colors
 
   return (
-    <div ref={containerRef} className={`fixed inset-0 -z-10 w-full h-full ${isDark ? 'bg-[#020617]' : 'bg-bg'} pointer-events-none transition-colors duration-500`}>
-      {/* Dark overlay to make content readable, Light overlay subtle tint */}
-      <div className={`absolute inset-0 bg-gradient-to-b ${isDark ? 'from-[#020617]/80 via-[#020617]/40 to-[#020617]/80' : 'from-bg/60 via-transparent to-bg/90'} z-0`}></div>
-      <canvas ref={canvasRef} className="w-full h-full opacity-60" />
+    <div className="fixed inset-0 -z-10 w-full h-full bg-bg pointer-events-none transition-colors duration-500" aria-hidden="true">
+      {/* The globe sits in the right-hand part of the viewport, beside the hero
+          copy rather than behind it. */}
+      <div ref={containerRef} className="absolute inset-y-0 right-0 w-full lg:w-[62%]">
+        <canvas ref={canvasRef} className="w-full h-full opacity-60" />
+      </div>
+      {/* Fade top and bottom into the page background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-bg/70 via-transparent to-bg/90" />
+      {/* Scrim under the left-aligned hero copy so text never sits on the globe */}
+      <div className="absolute inset-0 bg-gradient-to-r from-bg from-30% via-bg/70 via-50% to-transparent to-75%" />
     </div>
   );
 };
