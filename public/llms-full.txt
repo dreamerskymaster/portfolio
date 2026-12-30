@@ -123,7 +123,7 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 14. **Car Deal Hunter (2026)**
    - A scheduled used-car monitor that collects listings through pluggable marketplace adapters, remembers every car and its price history, decodes the VIN, identifies the engine, scores each listing out of 100 and alerts only when one crosses the buyer's bar. It moved from a laptop to Google Cloud Run jobs to a home PC without changing the pipeline.
 15. **WageGate: H1B Prevailing Wage Checker (2026)**
-   - A Chrome extension that checks H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see where the salary falls on the H1B wage scale using official BLS OES data.
+   - A Chrome extension that estimates H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see roughly where the salary falls on a Level 1 to 4 scale built from BLS OES wage percentiles (an approximation, not the official DOL OFLC levels).
 
 ### Manufacturing engineering at Hero MotoCorp (2022 to 2024)
 
@@ -135,11 +135,11 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 1. **DecisionTrail: AI-Assisted Decision Capture (2026)**
    - A web tool that lets a field project coordinator with no project management training log an engineering decision in plain language and get back a classified, searchable record. I led the AI and testing work: a three-tier classifier (Groq, Gemini, offline fallback) whose primary Groq engine matched 79.8% of labels on a 28-decision gold set, just under the 80% target.
 2. **IE 4531 Cyber-Physical Manufacturing Labs (2026)**
-   - Interactive, slide-based laboratory materials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.
+   - Interactive, slide-based web versions of the lab tutorials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.
 3. **IE 7374 MLOps Laboratory Work (2026)**
    - Laboratory assignments for IE 7374 Machine Learning Operations at Northeastern, covering Python development, infrastructure automation, interface design and machine learning integration across the production ML lifecycle.
 4. **F1 Race Strategy Predictor: MLOps Pipeline (2026)**
-   - Building an end-to-end MLOps pipeline for predicting Formula 1 race strategies based on driver profiles, historical performance data, and race conditions. Deployed on Google Cloud Platform with Vertex AI for model training and serving.
+   - Team course project for IE 7374 MLOps (Spring 2026): an end-to-end pipeline for predicting Formula 1 race strategy from driver profiles, historical results and race conditions. Training ran as a Vertex AI pipeline (custom jobs in Kubeflow) and predictions were served by a FastAPI service on Cloud Run.
 5. **Vigilance Decrement in Visual Inspection (2026)**
    - Team study for IE 6500 Human Performance (Spring 2026) testing whether AI cues help or hurt human visual inspection over a sustained task. I built the web experiment platform, wrote the methods and ran the analysis. Preliminary results (N = 30): unassisted inspectors detected defects more sensitively than AI-assisted ones (d' 3.65 vs 2.79, p = .004).
 6. **ManoAI - Manufacturing AI Agent (2025)**

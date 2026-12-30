@@ -58,7 +58,7 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 - [Mail Data Cleaner](https://manufx.vercel.app/projects/mail-data-cleaner): A Claude Code skill for cleaning every inbox, with a reversible path at each step
 - [Half Marathon Pace Simulator](https://manufx.vercel.app/projects/half-marathon-pace-simulator): Is the weekly pace improvement a training plan needs actually safe?
 - [Car Deal Hunter](https://manufx.vercel.app/projects/car-deal-hunter): A listing monitor that stays silent until a car crosses the bar
-- [WageGate: H1B Prevailing Wage Checker](https://manufx.vercel.app/projects/wagegate-h1b-wage-checker): Chrome extension putting official BLS wage levels on any job posting
+- [WageGate: H1B Prevailing Wage Checker](https://manufx.vercel.app/projects/wagegate-h1b-wage-checker): Chrome extension estimating H1B wage levels from BLS wage data on any job posting
 
 ### Manufacturing engineering at Hero MotoCorp (2022 to 2024)
 

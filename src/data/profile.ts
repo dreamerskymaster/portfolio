@@ -1252,49 +1252,49 @@ export const profile: Profile = {
       "subtitle": "End-to-End ML Pipeline for Formula 1 Race Strategy Prediction",
       "category": "Northeastern — IE 7374 MLOps",
       "timeline": "Spring 2026",
-      "summary": "Building an end-to-end MLOps pipeline for predicting Formula 1 race strategies based on driver profiles, historical performance data, and race conditions. Deployed on Google Cloud Platform with Vertex AI for model training and serving.",
-      "content": "# F1 Race Strategy Predictor\n\n## Overview\nThis MLOps class project builds a complete machine learning pipeline for predicting F1 race strategies. The system ingests historical race data, driver profiles, and real-time race conditions to recommend optimal pit stop timing, tire compound selection, and defensive/offensive strategies.\n\n## Current Status\nCurrently in the ML modeling phase, building and training prediction models on GCP Vertex AI.\n\n## Technical Architecture\n- **Data Pipeline**: Ingestion of historical F1 data (Ergast API, FastF1)\n- **Feature Engineering**: Driver profiles, track characteristics, weather conditions\n- **Model Training**: Vertex AI managed training with hyperparameter tuning\n- **Deployment**: GCP-hosted prediction endpoints\n- **Monitoring**: Model performance tracking and drift detection",
+      "teamSize": "Team project",
+      "summary": "Team course project for IE 7374 MLOps (Spring 2026): an end-to-end pipeline for predicting Formula 1 race strategy from driver profiles, historical results and race conditions. Training ran as a Vertex AI pipeline (custom jobs in Kubeflow) and predictions were served by a FastAPI service on Cloud Run.",
+      "content": "# F1 Race Strategy Predictor\n\n## Overview\nThis MLOps team project built a machine learning pipeline for F1 race strategy. It uses historical race data and driver profiles to recommend pit-stop timing, tyre choice and race strategy.\n\n## Status\nCompleted as a course project in Spring 2026.\n\n## Technical Architecture\n- **Data**: Jolpica (Ergast-compatible) API and FastF1 telemetry, ingested by parallel Cloud Run jobs\n- **Feature Engineering**: Driver profiles, track characteristics, weather conditions\n- **Model Training**: Vertex AI custom jobs in a Kubeflow pipeline\n- **Models**: an XGBoost and LightGBM ensemble for strategy and an LSTM for pit-stop timing\n- **Serving**: FastAPI prediction service on Cloud Run\n- **CI/CD**: GitHub Actions and Cloud Build",
       "technologies": [
         "Python",
         "Google Cloud Platform",
         "Vertex AI",
+        "Kubeflow Pipelines",
+        "FastAPI",
+        "Cloud Run",
         "MLOps",
-        "Machine Learning",
         "Docker",
         "CI/CD"
       ],
       "impact": [
-        "End-to-end ML pipeline from data ingestion to model serving",
+        "End-to-end team pipeline from data ingestion to a served prediction API",
         "Driver profile-based strategy prediction",
-        "GCP Vertex AI deployment",
-        "Currently in ML modeling phase"
+        "Training pipeline on Vertex AI (custom jobs in Kubeflow)",
+        "FastAPI prediction service on Cloud Run"
       ],
       "links": {},
       "businessContext": "F1 teams make split-second strategy decisions worth millions. ML-driven predictions can provide data-backed recommendations faster than human analysis.",
-      "challenge": "Build a production-grade MLOps pipeline that can ingest real-time race data, train models, and serve predictions with low latency.",
+      "challenge": "Build an MLOps pipeline that can ingest race data, train models, and serve predictions with low latency.",
       "scope": [
         "Historical data pipeline",
         "Feature engineering",
         "Model training on Vertex AI",
-        "API deployment",
-        "Monitoring dashboard"
+        "API deployment on Cloud Run"
       ],
       "technicalSolution": {
         "pipeline": [
-          "GCP Vertex AI Pipelines",
+          "Vertex AI custom jobs in a Kubeflow pipeline",
           "Docker containerized training",
-          "Automated retraining"
+          "GitHub Actions and Cloud Build"
         ],
         "modeling": [
-          "Gradient Boosted Trees",
-          "Neural Networks",
-          "Ensemble Methods"
+          "XGBoost and LightGBM ensemble (strategy)",
+          "LSTM (pit-stop timing)"
         ]
       },
       "quantifiedResults": {
-        "Status": "ML Modeling Phase",
-        "Team": "6 members",
-        "Platform": "GCP Vertex AI"
+        "Status": "Completed (course project)",
+        "Platform": "Vertex AI and Cloud Run"
       },
       "images": [
         "/projects/f1-strategy.webp"
@@ -1311,7 +1311,7 @@ export const profile: Profile = {
       "teamSize": "Team of 3",
       "status": "Completed",
       "summary": "Team study for IE 6500 Human Performance (Spring 2026) testing whether AI cues help or hurt human visual inspection over a sustained task. I built the web experiment platform, wrote the methods and ran the analysis. Preliminary results (N = 30): unassisted inspectors detected defects more sensitively than AI-assisted ones (d' 3.65 vs 2.79, p = .004).",
-      "content": "# Vigilance Decrement in Visual Inspection\n\n## Overview\nA team study for IE 6500 Human Performance (Spring 2026). Inspectors lose detection performance during long, repetitive inspection. We asked whether an AI cue helps people keep their accuracy over a sustained task or quietly makes them worse.\n\n## Design\n- **2 x 3 mixed design:** AI-assisted vs unassisted (between subjects) across early, middle and late time blocks (within subjects).\n- **Task:** binary defect / no-defect judgments on steel surface images from the NEU Surface Defect Database.\n- **AI condition:** a simulated assistant that draws a bounding box and a confidence score, deliberately calibrated to 85% accuracy so it is helpful but not perfect.\n- **Measures:** Signal Detection Theory (d' sensitivity, criterion), response time, NASA-TLX workload and the Karolinska Sleepiness Scale.\n- **Power:** a priori G*Power analysis gave a minimum of 44 participants; target 50.\n\n## My role\nI built the web experiment platform (Next.js 14 on Vercel with a Supabase database), wrote the research methods, and ran the data analysis and figures, which I also presented.\n\n## Preliminary results (N = 30)\n- Unassisted participants were more sensitive than AI-assisted ones: d' 3.65 vs 2.79 (p = .004, Cohen's d = -1.15).\n- Accuracy did not differ significantly (96.4% vs 92.5%, p = .119).\n- AI-assisted participants answered 302 ms slower on average (not significant).\n- No significant difference in NASA-TLX workload.\n\n## What it suggests\nThe AI cue did not help as hypothesized. It added processing time and may have pulled people toward over-reliance on a tool they knew was imperfect. These results are preliminary and below the target sample size.",
+      "content": "# Vigilance Decrement in Visual Inspection\n\n## Overview\nA team study for IE 6500 Human Performance (Spring 2026). Inspectors lose detection performance during long, repetitive inspection. We asked whether an AI cue helps people keep their accuracy over a sustained task or quietly makes them worse.\n\n## Design\n- **2 x 3 mixed design:** AI-assisted vs unassisted (between subjects) across early, middle and late time blocks (within subjects).\n- **Task:** binary defect / no-defect judgments on steel surface images from the NEU Surface Defect Database.\n- **AI condition:** a simulated assistant that draws a bounding box and a confidence score, deliberately calibrated to 85% accuracy so it is helpful but not perfect.\n- **Measures:** Signal Detection Theory (d' sensitivity, criterion), response time, NASA-TLX workload and the Karolinska Sleepiness Scale.\n- **Power:** a priori G*Power analysis gave a minimum of 44 participants; target 50.\n\n## My role\nI built the web experiment platform (Next.js 14 on Vercel with a Supabase database), wrote the research methods, and ran the data analysis and figures, which I also presented.\n\n## Preliminary results (N = 30)\n- Unassisted participants were more sensitive than AI-assisted ones: d' 3.65 vs 2.79 (p = .004, Cohen's d = -1.15).\n- Accuracy did not differ significantly (96.4% vs 92.5%, p = .119).\n- AI-assisted participants answered more slowly on average (not significant, p = .171).\n- No significant difference in NASA-TLX workload.\n\n## What it suggests\nThe AI cue did not help as hypothesized. It added processing time and may have pulled people toward over-reliance on a tool they knew was imperfect. These results are preliminary and below the target sample size.",
       "technologies": [
         "Experimental Design (2x3 mixed)",
         "Signal Detection Theory",
@@ -1325,7 +1325,7 @@ export const profile: Profile = {
       "impact": [
         "Built the web experiment platform used to collect all participant data",
         "Preliminary (N = 30): manual d' 3.65 vs AI-assisted 2.79, p = .004",
-        "AI-assisted participants answered 302 ms slower on average (n.s.)",
+        "AI-assisted participants answered more slowly on average (n.s., p = .171)",
         "Evidence that an imperfect AI cue can reduce inspector sensitivity"
       ],
       "links": {},
@@ -1352,7 +1352,7 @@ export const profile: Profile = {
         "Participants (preliminary)": "30 of 50 target",
         "Sensitivity d' (manual vs AI)": "3.65 vs 2.79, p = .004",
         "Accuracy (manual vs AI)": "96.4% vs 92.5%, n.s.",
-        "Response time": "AI-assisted 302 ms slower, n.s."
+        "Response time": "AI-assisted slower, n.s. (p = .171)"
       },
       "images": [
         "/projects/vigilance-research.webp"
@@ -1420,7 +1420,7 @@ export const profile: Profile = {
     {
       "id": "plc-elevator-simulation",
       "title": "PLC Elevator Control Simulation",
-      "subtitle": "Real-Time Safety & Multi-Floor Scheduling via Ladder Logic",
+      "subtitle": "Door interlocks and direction-first call handling in ladder logic",
       "category": "Research",
       "timeline": "2021-2022",
       "teamSize": "Team of 2 (first author)",
@@ -1444,11 +1444,11 @@ export const profile: Profile = {
         "papers": "https://www.academia.edu/88042738/Simulation_and_Modelling_of_3_Floor_Elevator_System_using_PLC"
       },
       "businessContext": "PLC-based elevator controllers are compact and easy to reprogram, maintain and document compared with fixed-logic control.",
-      "challenge": "Design a PLC-based elevator control system that improves upon traditional relay logic in terms of response time, reliability, and safety.",
+      "challenge": "Design and simulate a PLC elevator controller that is easy to reprogram and maintain.",
       "scope": [
         "PLC ladder logic design",
         "Safety interlock implementation",
-        "Multi-floor scheduling algorithm",
+        "Direction-first call handling",
         "Simulation and validation"
       ],
       "technicalSolution": {
@@ -1618,7 +1618,7 @@ export const profile: Profile = {
       "status": "Running in Production",
       "date": "2026-10-22",
       "summary": "A multi-pipeline automation suite that tracks fuel prices on a US commute corridor and in an Indian city, tracks USD-INR transfer costs, picks the best card and station perk for each fill, and emails short digests. Every forecast is printed beside its own walk-forward record, and a forecast that cannot beat its baseline is not shown at all.",
-      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nTracks fuel prices on a US commute corridor and in an Indian city, tracks USD to INR transfer costs, works out the net price of each fill after station loyalty perks and the best card's reward rate, and sends short, phone-friendly digests.\n\n## Honest models\n**Every outlook is printed beside its own out-of-sample record, and a model that does not beat its baseline is hidden.** A December 2026 review re-scored everything walk-forward (a forecast only sees data from before its outcome):\n* The **weekly** gas direction model was right **77.0%** of the time over 986 weeks against a 56.2% baseline, so it stays.\n* The **daily** gas direction call scored 33.3% against 41.7% for \"always flat\", worse than doing nothing, so it was removed. Tomorrow's price is now today's price with a range sized from recent daily moves, which covers 79.2% of outcomes against an 80% target.\n* USD-INR two-week direction (59.4%) did not beat the majority baseline (64.1%), so no direction is shown, only a calibrated range.\n\nThat discipline is the same one that matters in demand forecasting: a forecast with no published accuracy is an opinion.\n\n## How it runs\n* GitHub Actions does the modelling, history, email and Sheet logging on free, key-less data sources.\n* One price-fetch step runs on a home machine every 30 minutes and pushes a snapshot; a daily watchdog fails loudly if the snapshot goes stale.\n* Prices older than 12 hours are dropped rather than shown.\n* Fuel logs are written to both a Google Sheet and Supabase Postgres.\n* A small Cloudflare page shows the latest digest.\n\n## Design constraints\n* **No paid services.** Every data source is free.\n* **Readable on a phone**, because that is where a fuel decision gets made.",
+      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nTracks fuel prices on a US commute corridor and in an Indian city, tracks USD to INR transfer costs, works out the net price of each fill after station loyalty perks and the best card's reward rate, and sends short, phone-friendly digests.\n\n## Honest models\n**Every outlook is printed beside its own out-of-sample record, and a model that does not beat its baseline is hidden.** A December 2026 review re-scored everything walk-forward (a forecast only sees data from before its outcome):\n* The **weekly** gas direction model was right **77.0%** of the time over 986 weeks against a 56.2% baseline, so it stays.\n* The **daily** gas direction call scored 33.3% against 41.7% for \"always flat\", worse than doing nothing, so it was removed. Tomorrow's price is now today's price with a range sized from recent daily moves, which covers 79.2% of outcomes against an 80% target.\n* USD-INR two-week direction (59.4%) did not beat the majority baseline (64.1%), so no direction is shown, only a calibrated range.\n\nThat discipline is the same one that matters in demand forecasting: a forecast with no published accuracy is an opinion.\n\n## How it runs\n* GitHub Actions does the modelling, history, email and Sheet logging on free, key-less data sources.\n* A price-fetch step on a home machine checks every 30 minutes, refreshes prices when the last snapshot is about three hours old and pushes it; a daily watchdog fails loudly if the snapshot goes stale.\n* Prices older than 12 hours are dropped rather than shown.\n* Fuel logs are written to both a Google Sheet and Supabase Postgres.\n* A small Cloudflare page shows the latest digest.\n\n## Design constraints\n* **No paid services.** Every data source is free.\n* **Readable on a phone**, because that is where a fuel decision gets made.",
       "technologies": [
         "Python",
         "GitHub Actions",
@@ -1725,14 +1725,14 @@ export const profile: Profile = {
     {
       "id": "wagegate-h1b-wage-checker",
       "title": "WageGate: H1B Prevailing Wage Checker",
-      "subtitle": "Chrome extension putting official BLS wage levels on any job posting",
+      "subtitle": "Chrome extension estimating H1B wage levels from BLS wage data on any job posting",
       "category": "Job Search Tooling",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Released",
       "date": "2026-03-16",
-      "summary": "A Chrome extension that checks H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see where the salary falls on the H1B wage scale using official BLS OES data.",
-      "content": "# WageGate\n\nA Chrome extension that checks H1B prevailing wage levels for any job title on **any** website: LinkedIn, Indeed, Glassdoor, ZipRecruiter, a company careers page, anywhere.\n\nHighlight a job title, right-click, and see where a salary falls on the Level 1 to 4 scale using official **BLS OES** data.\n\n## Why build it\nFor anyone who needs sponsorship, the prevailing wage level is one of the most consequential numbers in a posting, and it is almost never shown. The data is public but awkward to query mid-search.\n\n## Approach\n* **Works from selected text**, not from scraping specific job boards, so it does not break when a site changes its markup.\n* **Fuzzy title matching** maps messy selections such as \"Sr. Data Scientist (Remote) - NYC\" to the right SOC occupation code.\n* **A companion web app** shows the Level 1 to 4 thresholds at state and metro-area level, with geocoding and a fallback to state-adjusted national estimates when the BLS API rate-limits.",
+      "summary": "A Chrome extension that estimates H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see roughly where the salary falls on a Level 1 to 4 scale built from BLS OES wage percentiles (an approximation, not the official DOL OFLC levels).",
+      "content": "# WageGate\n\nA Chrome extension that estimates H1B prevailing wage levels for any job title on **any** website: LinkedIn, Indeed, Glassdoor, ZipRecruiter, a company careers page, anywhere.\n\nHighlight a job title, right-click, and estimate where a salary falls on a Level 1 to 4 scale built from **BLS OES** wage percentiles. It is an approximation, not the official DOL OFLC levels that H1B filings use.\n\n## Why build it\nFor anyone who needs sponsorship, the prevailing wage level is one of the most consequential numbers in a posting, and it is almost never shown. The data is public but awkward to query mid-search.\n\n## Approach\n* **Works from selected text**, not from scraping specific job boards, so it does not break when a site changes its markup.\n* **Fuzzy title matching** maps messy selections such as \"Sr. Data Scientist (Remote) - NYC\" to the right SOC occupation code.\n* **A companion web app** shows the estimated Level 1 to 4 thresholds at state and metro-area level, with geocoding and a fallback to state-adjusted national estimates when the BLS API rate-limits.",
       "technologies": [
         "JavaScript",
         "Chrome Extension APIs",
@@ -1753,7 +1753,7 @@ export const profile: Profile = {
       "scope": [
         "Right-click lookup from selected text on any page",
         "Fuzzy title to SOC code matching",
-        "BLS OES Level 1 to 4 thresholds by state and metro area",
+        "Estimated Level 1 to 4 thresholds from BLS OES percentiles, by state and metro area",
         "Companion web app with rate-limit fallback"
       ]
     },
@@ -1967,7 +1967,7 @@ export const profile: Profile = {
       "teamSize": "Solo",
       "status": "In use",
       "summary": "A personal customization of career-ops, the open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq (MIT). Added on top: ATS form pre-fill run in stage-and-review mode so a person makes the final submit, a prevailing-wage-level gate, a daily ATS scan that feeds an agent triage lane, and a timed outreach sender with address checks and hard send guards.",
-      "content": "# career-ops, customized\n\n**Credit first.** [career-ops](https://github.com/career-ops-hq/career-ops) is an open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq with 700+ contributors (MIT). Its evaluation modes, tracker and scanners are upstream work. This card covers only the layer added on top for one person's search.\n\n## What was added\n* **Pre-fill, a person submits.** Scripts fill Greenhouse, Lever, Ashby and Workday forms from the user-layer profile, read one-time email codes, and probe forms for screening questions. They answer only what the profile states truthfully and refuse to submit a form with any unanswered required question. By rule they run in stage-and-review mode: fill, upload, leave the tab open, and a person presses Submit.\n* **Wage-level gate.** A small tool maps a job title to an SOC code, looks up the DOL OFLC Level II wage for that occupation and worksite area (hourly x 2,080), and passes a posting only when the top of its posted range reaches it. Missing pay is a skip, not a guess. The wage file is refreshed each July.\n* **Daily discovery.** A scan of recent Greenhouse, Ashby and Lever postings exports mid-level candidates to a queue on a home PC, where agents triage fit against a single facts file.\n* **History in one database.** Past applications from several sources were rebuilt into SQLite history tables, each event traced to a source message, and cross-checked against the live tracker.\n* **A guarded sender.** Outreach emails sit in a JSON queue with absolute send times. A launchd job sends only when the laptop is fully awake, never retries before checking Sent Items and the Outbox for an existing copy, marks anything more than six hours late as missed, and holds any body that contains a phrase from a retired-claims list.\n* **Address checks.** Before a batch is armed, a verifier flags addresses that already bounced, second guesses at a domain that already bounced, and domains with no mail server. An SMTP RCPT probe checks a mailbox without sending mail. A lint checks length, claims against the facts file, banned phrasing and sameness across a batch.\n\n## What was hard\nNot losing or duplicating mail. Sends that fired during a lid-closed dark wake sat in the Outbox and one went out twice; a relative queue path made the launchd job fail to spawn without logging anything. Each incident became a guard and a written rule.\n\n## What it taught\nAutomation that writes to other people needs more brakes than automation that reads. A human on the final click was the right default.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "content": "# career-ops, customized\n\n**Credit first.** [career-ops](https://github.com/career-ops-hq/career-ops) is an open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq, with 700+ contributors per its README (MIT). Its evaluation modes, tracker and scanners are upstream work. This card covers only the layer added on top for one person's search.\n\n## What was added\n* **Pre-fill, a person submits.** Scripts fill Greenhouse, Lever, Ashby and Workday forms from the user-layer profile, read one-time email codes, and probe forms for screening questions. They answer only what the profile states truthfully and refuse to submit a form with any unanswered required question. By rule they run in stage-and-review mode: fill, upload, leave the tab open, and a person presses Submit.\n* **Wage-level gate.** A small tool maps a job title to an SOC code, looks up the DOL OFLC Level II wage for that occupation and worksite area (hourly x 2,080), and passes a posting only when the top of its posted range reaches it. Missing pay is a skip, not a guess. The wage file is refreshed each July.\n* **Daily discovery.** A scan of recent Greenhouse, Ashby and Lever postings exports mid-level candidates to a queue on a home PC, where agents triage fit against a single facts file.\n* **History in one database.** Past applications from several sources were rebuilt into SQLite history tables, each event traced to a source message, and cross-checked against the live tracker.\n* **A guarded sender.** Outreach emails sit in a JSON queue with absolute send times. A launchd job sends only when the laptop is fully awake, never retries before checking Sent Items and the Outbox for an existing copy, marks anything more than six hours late as missed, and holds any body that contains a phrase from a retired-claims list.\n* **Address checks.** Before a batch is armed, a verifier flags addresses that already bounced, second guesses at a domain that already bounced, and domains with no mail server. An SMTP RCPT probe checks a mailbox without sending mail. A lint checks length, claims against the facts file, banned phrasing and sameness across a batch.\n\n## What was hard\nNot losing or duplicating mail. Sends that fired during a lid-closed dark wake sat in the Outbox and one went out twice; a relative queue path made the launchd job fail to spawn without logging anything. Each incident became a guard and a written rule.\n\n## What it taught\nAutomation that writes to other people needs more brakes than automation that reads. A human on the final click was the right default.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
       "technologies": [
         "career-ops (open source)",
         "Node.js",
@@ -2224,7 +2224,7 @@ export const profile: Profile = {
       "teamSize": "Solo",
       "status": "Completed",
       "summary": "Wrote a small slicer in Python for IE 5360 Digital Manufacturing that reads an STL mesh, cuts it into layers by intersecting every triangle with horizontal planes, and writes continuous-Z (vase mode) G-code for an Ender-3. Also wrote a parametric spirograph generator that emits pen-plotter G-code.",
-      "content": "# Python STL Slicer and G-code Generator\n\n## Why build a slicer\nMost people meet G-code through a slicer they never look inside. In the IE 5360 Digital Manufacturing labs (Fall 2024) we wrote the toolpath ourselves, which forces you to understand what a slicer is actually deciding: where each layer is, how far the nozzle travels, and how much filament to push per millimeter.\n\n## How it works\n1. **Load the mesh.** The STL is read with numpy-stl as a list of triangles.\n2. **Slice.** For each layer height (0.2 mm), every triangle edge that crosses the plane is linearly interpolated to find the two points where the triangle cuts the layer. Triangles that do not cross the plane are skipped.\n3. **Place the part.** The contour points are shifted so the part is centered on the 220 x 220 mm bed of a Creality Ender-3 with no negative coordinates.\n4. **Write the toolpath.** The script emits G-code in vase mode: Z rises continuously while the nozzle follows the perimeter, so there is no layer seam. Extrusion is accumulated from the distance between points times an extrusion multiplier, with set print and extrusion feed rates.\n5. **Output.** For a twisted-vase test part (scaled to half size), the script wrote about 115,000 lines of G-code.\n\n## Limits\nThe script finds the right intersection points but writes them in triangle order instead of joining them into one ordered contour, so the path doubles back on itself. The vase printed in the lab was sliced in Cura. Ordering the segments into a closed loop is the next step.\n\n## Spirograph to G-code\nA second lab turned the hypotrochoid equation into toolpaths. The script computes enough revolutions (from the least common multiple of the two radii) for the curve to close, then writes pen-plotter G-code that lowers a pen onto paper and traces the pattern.\n\n## What I took from it\nScaling the part down meant retuning the toolpath by hand: the extrusion multiplier went from 0.05 to 0.02, and print and extrusion feed rates were raised to cut print time. Small constants in a toolpath turn into very physical differences on the bed.",
+      "content": "# Python STL Slicer and G-code Generator\n\n## Why build a slicer\nMost people meet G-code through a slicer they never look inside. In the IE 5360 Digital Manufacturing labs (Fall 2024) we wrote the toolpath ourselves, which forces you to understand what a slicer is actually deciding: where each layer is, how far the nozzle travels, and how much filament to push per millimeter.\n\n## How it works\n1. **Load the mesh.** The STL is read with numpy-stl as a list of triangles.\n2. **Slice.** For each layer height (0.2 mm), every triangle edge that crosses the plane is linearly interpolated to find the two points where the triangle cuts the layer. Triangles that do not cross the plane are skipped.\n3. **Place the part.** The contour points are shifted so the part is centered on the 220 x 220 mm bed of a Creality Ender-3 with no negative coordinates.\n4. **Write the toolpath.** The script emits G-code in vase mode: Z rises continuously while the nozzle follows the perimeter, so there is no layer seam. Extrusion is accumulated from the distance between points times an extrusion multiplier, with set print and extrusion feed rates.\n5. **Output.** For a twisted-vase test part (scaled to half size), the script wrote about 115,000 lines of G-code.\n\n## Limits\nThe script finds the right intersection points but writes them in triangle order instead of joining them into one ordered contour, so the path doubles back on itself. Ordering the segments into a closed loop is the next step.\n\n## Spirograph to G-code\nA second lab turned the hypotrochoid equation into toolpaths. The script computes enough revolutions (from the least common multiple of the two radii) for the curve to close, then writes pen-plotter G-code that lowers a pen onto paper and traces the pattern.\n\n## What I took from it\nScaling the part down meant retuning the toolpath by hand: the extrusion multiplier went from 0.05 to 0.02, and print and extrusion feed rates were raised to cut print time. Small constants in a toolpath turn into very physical differences on the bed.",
       "technologies": [
         "Python",
         "numpy-stl",
@@ -2297,10 +2297,10 @@ export const profile: Profile = {
       "category": "Northeastern University",
       "timeline": "Spring 2026",
       "teamSize": "Teaching Assistant",
-      "status": "In Use",
+      "status": "Completed",
       "date": "2026-05-04",
-      "summary": "Interactive, slide-based laboratory materials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.",
-      "content": "# IE 4531: Cyber-Physical & Advanced Manufacturing Labs\n\nInteractive, slide-based laboratory materials for **IE 4531: Lab for Manufacturing Systems & Techniques** at Northeastern University's Mechanical & Industrial Engineering department, built while serving as the teaching assistant for the lab.\n\n## Contents\nA navigation hub plus per-lab modules covering cyber-physical manufacturing and Industry 4.0, subtractive manufacturing and CNC milling, and the automated assembly and robotics equipment used in the lab.\n\n## Why build it this way\nLab instruction normally lives in slide decks that students cannot revisit at the machine. Delivering it as browsable, self-contained web pages means a student can pull up the exact procedure while standing at the equipment, which is when it is actually needed.\n\nThe lab runs on a Festo CP Factory cell, an Emco Concept Mill 105 for CNC milling, a Stratasys F170 for additive work and a GravoTech LS900 laser, plus offline and online robot programming. As the lab's teaching assistant I graded the weekly lab assignments, from technical drawing through 2D CNC milling and turning.",
+      "summary": "Interactive, slide-based web versions of the lab tutorials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.",
+      "content": "# IE 4531: Cyber-Physical & Advanced Manufacturing Labs\n\nInteractive, slide-based web versions of the lab tutorials for **IE 4531: Lab for Manufacturing Systems & Techniques** at Northeastern University's Mechanical & Industrial Engineering department, built while serving as the teaching assistant for the lab.\n\n## Contents\nA navigation hub plus per-lab modules covering cyber-physical manufacturing and Industry 4.0, subtractive manufacturing and CNC milling, and the automated assembly and robotics equipment used in the lab.\n\n## Why build it this way\nLab instruction normally lives in slide decks that students cannot revisit at the machine. Delivering it as browsable, self-contained web pages means a student can pull up the exact procedure while standing at the equipment, which is when it is actually needed.\n\nThe lab runs on a Festo CP Factory cell, an Emco Concept Mill 105 for CNC milling, a Stratasys F170 for additive work and a GravoTech LS900 laser, plus offline and online robot programming. As the lab's teaching assistant I graded the weekly lab assignments, from technical drawing through 2D CNC milling and turning.",
       "technologies": [
         "HTML",
         "CSS",
@@ -2309,7 +2309,7 @@ export const profile: Profile = {
         "Instructional Design"
       ],
       "impact": [
-        "Used for hands-on lab instruction in Northeastern's MIE department",
+        "Built for the Spring 2026 lab in Northeastern's MIE department",
         "Browsable at the machine rather than locked in a slide deck",
         "Self-contained and publicly hosted for student reference"
       ],
