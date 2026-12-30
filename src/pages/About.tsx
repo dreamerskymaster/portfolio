@@ -39,8 +39,7 @@ const About: React.FC = () => {
   const professionalStatus = {
     workAuthorization: "F-1 OPT, work authorized through July 2027, with 24-month STEM OPT extension eligibility",
     availability: "Currently working full-time at VAN DYK Recycling Solutions",
-    location: "Boston, MA with relocation flexibility nationwide",
-    clearanceEligible: "Eligible for security clearance processes if required"
+    location: "Norwalk, CT, with relocation flexibility nationwide"
   };
 
   const currentWork = {
@@ -48,14 +47,14 @@ const About: React.FC = () => {
       title: "Inventory Forecast Analyst",
       company: "VAN DYK Recycling Solutions",
       location: "Norwalk, Connecticut",
-      period: "June 2026 - Present",
+      period: "July 2026 - Present",
       focus: "Spare parts inventory optimization, intermittent demand forecasting, and ERP-integrated analytics",
       icon: Building
     },
     academic: {
-      title: "Teaching Assistant - IE4350/4351 & IE7215",
+      title: "Teaching Assistant - IE 4530/4531 & IE 7215",
       company: "Northeastern University",
-      course: "Capstone & Simulation Analysis (Simio)",
+      course: "Manufacturing Systems Lab & Simulation Analysis (Simio)",
       period: "January 2025 - Present",
       focus: "Mentoring engineers on discrete-event simulation, manufacturing systems, and scale-up design",
       icon: GraduationCap
@@ -93,7 +92,7 @@ const About: React.FC = () => {
         "Led 25+ member cross-functional engineering and operator teams at Hero's high-volume plants (Haridwar & Tirupati)",
         "Led NPI for Vida EV launch across two plants, reaching 85% OEE in 6 weeks with custom fixtures & tooling",
         <TechnicalTooltip key="oee" term="OEE (Overall Equipment Effectiveness)" definition="Standard metric measuring manufacturing productivity by multiplying Availability, Performance, and Quality." example="A plant running at 85% OEE is considered world-class benchmark." industry="Manufacturing" icon="wrench">
-          Raised OEE by 38.9% and cut unplanned equipment downtime by 82.4% across CNC and robotic welding lines
+          Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%
         </TechnicalTooltip>,
         "Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%",
         <TechnicalTooltip key="tpm" term="TPM (Total Productive Maintenance)" definition="A systematic approach to equipment maintenance that aims to maximize equipment effectiveness and eliminate breakdowns." example="Root cause analysis and redesigned preventive maintenance cut weld-shop breakdowns 82.4% and laser-marking breakdowns 75.7%." industry="Manufacturing" icon="wrench">
@@ -110,8 +109,8 @@ const About: React.FC = () => {
       focus: "Master of Science in Advanced and Intelligent Manufacturing (GPA 3.90)",
       achievements: [
         "Master of Science in Advanced and Intelligent Manufacturing at Northeastern University (GPA: 3.90/4.0)",
-        "Manufacturing Line Optimization (Simio): Cut cycle time by 18.4% and raised throughput from 7,800 to 9,800 units",
-        "Course Assistant & TA for IE7215 Simulation Analysis (Simio) and IE4350/4351 Industrial Engineering Capstone",
+        "Manufacturing Line Optimization (Simio): team model of a seven-station connecting-rod line; simulated 15-20% shorter cycle time and buffers resized from 7,800 to 9,800 rods",
+        "Course Assistant & TA for IE 7215 Simulation Analysis (Simio) and the IE 4530/4531 Manufacturing Systems & Techniques lab",
         "LEAD360 Teaching Assistant for leadership development across engineering cohorts",
         "Specialization in scale-up to controlled production, SPC, and digital manufacturing systems"
       ],
@@ -184,7 +183,7 @@ const About: React.FC = () => {
             >
               <div className="flex items-center gap-2 text-muted-foreground">
                 <MapPin className="w-5 h-5" />
-                Boston, MA
+                Norwalk, CT
               </div>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <Linkedin className="w-5 h-5" />
@@ -370,10 +369,6 @@ const About: React.FC = () => {
                     <CheckCircle className="w-4 h-4 text-accent-1" />
                     <span>Eligible for the 24-month STEM OPT extension after July 2027</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-accent-1" />
-                    <span>Security clearance eligible if required</span>
-                  </div>
                 </div>
               </div>
               <div className="bg-card border border-border rounded-xl p-6">
@@ -385,7 +380,7 @@ const About: React.FC = () => {
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-primary" />
-                    <span>Boston, MA with nationwide relocation flexibility</span>
+                    <span>Norwalk, CT, with nationwide relocation flexibility</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-accent-2" />

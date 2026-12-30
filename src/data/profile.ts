@@ -106,7 +106,7 @@ export const profile: Profile = {
   "title": "Advanced Manufacturing Engineer | AI Innovation & IoT Strategy Specialist",
   "email": "ajithsrikanth.f@northeastern.edu",
   "socials": {},
-  "location": "Boston, MA | Chennai, India",
+  "location": "Norwalk, CT | Chennai, India",
   "linkedin": "https://linkedin.com/in/as31",
   "github": "https://github.com/dreamerskymaster",
   "skills": {
@@ -210,7 +210,7 @@ export const profile: Profile = {
       "company": "Van Dyk Recycling Solutions",
       "role": "Inventory Forecast Analyst",
       "location": "Norwalk, CT",
-      "start": "Jun 2026",
+      "start": "Jul 2026",
       "end": "Present",
       "bullets": [
         "# Inventory Forecast Analyst",
@@ -324,7 +324,7 @@ export const profile: Profile = {
         "* **Vida EV NPI Launch**: Led New Product Introduction (NPI) for the Vida EV production launch across two plants, designing fixtures, jigs, and automation programs in SolidWorks and AutoCAD; reached 85% OEE within 6 weeks.",
         "* **Downtime & OEE Optimization**: Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%, working across CNC, PLC-controlled, and robotic welding lines with predictive maintenance routines and Kaizen.",
         "* **Defect Reduction & Computer Vision**: Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%.",
-        "* **Structured Root Cause Analysis**: Ran structured 5-Why, Fishbone, and Pareto root-cause analyses that permanently eliminated 12 recurring failure modes, reducing breakdowns by 75.7%.",
+        "* **Structured Root Cause Analysis**: Ran structured 5-Why, Fishbone, and Pareto root-cause analyses that permanently eliminated 12 recurring failure modes, reducing laser-marking breakdowns by 75.7%.",
         "* **Daily Management Systems (DMS)**: Built Excel and SAP-based analytical DMS dashboards consolidating breakdown logs, MTTR/MTBF metrics, and PM schedules, achieving 97% PM adherence.",
         "* **TPM Special Award**: Honored with corporate TPM Special Award for data-driven excellence in Predictive Maintenance and Zero-Breakdown initiatives."
       ]
@@ -1159,7 +1159,7 @@ export const profile: Profile = {
         ]
       },
       "quantifiedResults": {
-        "Downtime": "Weld-shop breakdowns cut 82.4%",
+        "Breakdowns": "Weld-shop breakdowns cut 82.4%",
         "PLC Upgrade": "70 machines across 7 lines to FX5U",
         "Machine Life": "2 years → 5 years (Honing SSD upgrade)",
         "PM Automation": "30 hrs/month → 2 hrs/month via SAP scripting",

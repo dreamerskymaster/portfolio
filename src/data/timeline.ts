@@ -17,7 +17,7 @@ export const timeline: TimelineItem[] = [
     title: 'Inventory Forecast Analyst',
     organization: 'Van Dyk Recycling Solutions',
     location: 'Norwalk, CT',
-    period: 'June 2026 - Present',
+    period: 'July 2026 - Present',
     type: 'work',
     description: 'Leading spare parts inventory optimization and demand forecasting for North America\'s premier recycling equipment systems. Building Python/SQL analytics integrated with Acumatica ERP and NetStock.',
     skills: ['Inventory Optimization', 'Demand Forecasting', 'Acumatica ERP', 'NetStock', 'Python', 'SQL', 'A3 Problem Solving', 'Lean'],
@@ -89,7 +89,7 @@ export const timeline: TimelineItem[] = [
     achievements: [
       'GPA: 3.90/4.0',
       'Specialized in scale-up to controlled production, SPC, and digital manufacturing',
-      'Manufacturing Line Optimization: Cut cycle time by 18.4% and raised throughput from 7,800 to 9,800 units',
+      'Manufacturing Line Optimization (Simio): team model of a seven-station connecting-rod line; simulated 15-20% shorter cycle time and buffers resized from 7,800 to 9,800 rods',
       'Teaching Assistant and Course Assistant for core engineering courses'
     ]
   },
@@ -105,9 +105,9 @@ export const timeline: TimelineItem[] = [
     skills: ['SolidWorks', 'AutoCAD', 'Cognex Vision', 'Keyence', 'Mitsubishi PLC', 'SAP ERP', 'TPM', 'Six Sigma', 'Kaizen'],
     achievements: [
       'Led NPI for Vida EV production launch across two plants, reaching 85% OEE within 6 weeks',
-      'Raised OEE by 38.9% and cut unplanned downtime by 82.4% across CNC and robotic welding lines',
+      'Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%',
       'Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%',
-      'Eliminated 12 recurring failure modes through structured 5-Why and Pareto analyses, reducing breakdowns by 75.7%',
+      'Eliminated 12 recurring failure modes through structured 5-Why and Pareto analyses, reducing laser-marking breakdowns by 75.7%',
       'Built Daily Management Systems (DMS) achieving 97% PM adherence',
       'Honored with corporate TPM Special Award for data-driven predictive maintenance excellence'
     ]
