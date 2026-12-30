@@ -1697,6 +1697,390 @@ export const profile: Profile = {
       ]
     },
     {
+      "id": "home-agent-supervisor",
+      "date": "2026-12-02",
+      "title": "Home-PC Agent Supervisor",
+      "subtitle": "Handing real work to free AI agents, and measuring whether they delivered",
+      "category": "AI Agents & Automation",
+      "timeline": "Dec 2026, ongoing",
+      "teamSize": "Solo",
+      "status": "Running daily",
+      "summary": "A delegation layer that lets Claude Code on a laptop queue tasks for several free AI agents on a home Windows PC (Antigravity CLI, OpenCode on free hosted models, a free terminal agent, and small local Ollama models), collect a structured result for every run, rotate models when free quotas run out, and show agents, quotas and machine health on one local dashboard.",
+      "content": "# Home-PC Agent Supervisor\n\n## Problem\nFree AI agents are generous until they are not: daily hour allowances, rolling token limits, models that stall without an error, logins that only work inside a signed-in desktop session. Using several of them for real work needs a supervisor that queues work, notices failure, and checks output before anything is trusted.\n\n## How it works\n* **One command from the laptop.** `pc-task <agent> <folder> <brief>` copies a job file to a queue on the PC. A per-agent runner (a scheduled PowerShell task) claims it atomically, runs the agent, and writes a result JSON with status, model, timings and any denied actions. Long runs stream step events so progress is visible while they work.\n* **Model rotation with cooldowns.** The OpenCode runner walks an ordered list of seven free models. A model that hits a limit cools down (5 hours for a shared allowance, 2 hours or 30 minutes for others), a per-attempt timeout kills hung runs, and the result lists every attempt.\n* **Local models for short jobs.** A small runner sends prompts of up to about 7k tokens to Ollama on a CPU-only machine. Benchmarks on that PC set the rule: 1.7B to 4B models for classification and summaries, counting done in code, nothing above 8B.\n* **Standing workloads.** A research lab queues one job every three hours with a standing brief and an append-only learnings file, so each run builds on earlier notes.\n* **Operations dashboard.** A small Python server shows agents, quotas, scheduled tasks and machine health on one page.\n\n## Design decisions\n* **Agents do not self-certify.** Agents work in git clones; the supervisor reads the diff and runs the tests before anything merges.\n* **Score the agents, then restrict them.** A review of 711 result files graded samples per agent and limited each one to what it did well: code edits in a git repo, contact research, or research notes. A reply under 60 characters counts as a failure.\n* **Nothing grey.** Retired items are removed from the dashboard rather than shown idle; real faults stay red.\n\n## What was hard\nFree tiers fail in ways that look like success: an agent reports SUCCESS after its only command was denied, or a model goes quiet when several sessions share one allowance. Most of the engineering went into detecting those cases.\n\n## What it taught\nTreat each agent like a new contractor: a narrow brief, a written acceptance check, and a record of how often it actually delivered.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Claude Code",
+        "Antigravity CLI",
+        "OpenCode",
+        "Ollama",
+        "PowerShell",
+        "Python",
+        "Windows Task Scheduler",
+        "SSH",
+        "JSON"
+      ],
+      "impact": [
+        "Lets one laptop session delegate coding and research work to several free agents and get a structured result back for every run",
+        "Keeps work flowing when a free model hits its limit by rotating to the next model and recording each attempt",
+        "Turned run history into per-agent rules about what each agent may be trusted with",
+        "One dashboard for agents, quotas, scheduled jobs and machine health"
+      ],
+      "businessContext": "Paid agent seats were off the table, but several free agents were available. Each had different limits and failure modes, so getting real value meant supervising them like a small team.",
+      "challenge": "Get dependable output from free agents whose quotas, sessions and failure modes all differ, without trusting any agent's own report of success.",
+      "scope": [
+        "Job queue, per-agent runners and result JSON contract",
+        "Free-model rotation with cooldowns and per-attempt timeouts",
+        "Local-model runner and CPU benchmarks",
+        "Scheduled research workload with persistent learnings",
+        "Agent quality scorecard and usage rules",
+        "Local operations dashboard (agents, quotas, tasks, hardware, network)"
+      ],
+      "links": {},
+      "images": [
+        "/projects/home-agent-supervisor.webp"
+      ]
+    },
+    {
+      "id": "maya-agent-gateway",
+      "date": "2026-12-03",
+      "title": "Maya: Personal Agent Gateway",
+      "subtitle": "A Telegram and Alexa front door to a home agent stack, with approvals and a replay eval",
+      "category": "AI Agents & Automation",
+      "timeline": "Dec 2026, ongoing",
+      "teamSize": "Solo",
+      "status": "Running daily",
+      "summary": "A personal assistant gateway: messages sent from a phone over Telegram, or spoken to Alexa, are routed by Claude Code to a reply, a reminder, a file read, or a job for the home-PC agents. Anything outward-facing waits for a one-tap approval, and an offline replay suite of 70 scripted messages, including the real failures, guards the router.",
+      "content": "# Maya\n\n## Problem\nThe home agent stack was only reachable from a laptop terminal, but most requests happen away from a desk: draft this, what failed overnight, file this receipt. The front door had to be a phone, without opening a port to the internet.\n\n## How it works\n* **Outbound only.** Telegram long-polling: no webhook and no open port. Updates from any account other than the owner's are logged and dropped.\n* **Model output is data.** Each message is one `claude -p` call that may request tools from an allow-list (delegate a job, read status, read a file, set a reminder, draft an email, run a command). The Python router executes them; commands run only through the router's allow-listed run tool, never from the model directly.\n* **Approvals.** Outward actions are queued in SQLite and expire after 24 hours unless approved with an inline button.\n* **Files in, work out.** Photos, PDFs and Office files are saved to a dated inbox with a ledger, read, and routed; receipts go straight to the price-match watcher.\n* **Alerts both ways.** Scripts on the PC call `maya notify` to reach the phone. Critical alerts also go through Bark with generic text only, so no message content shows on a lock screen.\n* **Alexa relay.** \"Alexa, tell Maya to...\" posts the task to Telegram with Run and Ignore buttons; nothing runs from voice alone.\n\n## Design decisions\nThe first version blocked shell access, limited file paths to one folder and capped agent runs. After a few weeks of single-user use, those limits were relaxed on purpose and four protections were kept: the sender lock, secret values masked before anything is sent, a tap for deleting, spending, signing in or sending to other people, and text from files or forwarded messages treated as data, never as instructions.\n\n## What was hard\nThe routing model kept answering real tasks with a status dump: given one action, it spent it on checking the dashboard. The fix was a router rule (re-ask once without status, otherwise park the task as a note for the supervisor) plus a **replay harness of 70 messages**: terse tasks, typos, chat, and tasks that contain health words, such as \"status update email\", with the model scripted to misbehave. It runs offline with zero accepted misses. Other fixes came from real failures, such as messages lost during a restart.\n\n## What it taught\nA personal agent is mostly plumbing and failure handling. The useful tests are the ones built from the messages that actually broke it.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python",
+        "python-telegram-bot",
+        "Claude Code (headless)",
+        "SQLite",
+        "APScheduler",
+        "Alexa Skills Kit",
+        "AWS Lambda",
+        "Bark",
+        "pytest",
+        "PowerShell"
+      ],
+      "impact": [
+        "Phone access to the home agent stack with no inbound port",
+        "Outward actions wait for an explicit tap, with a 24-hour expiry",
+        "Router regressions are caught offline by a 70-case replay harness",
+        "Scripts across the home PC report to one place instead of separate inboxes"
+      ],
+      "businessContext": "Requests to the home agent stack happen on the move, but the stack was only reachable from a laptop terminal.",
+      "challenge": "Give an LLM router real tools from a phone chat without letting one bad message, file or model reply trigger an action nobody approved.",
+      "scope": [
+        "Telegram long-polling gateway with sender lock",
+        "Allow-listed tool calls parsed from model output",
+        "Approval queue with inline buttons and expiry",
+        "File intake, ledger and routing",
+        "Alexa relay and Bark critical alerts",
+        "Offline replay eval for routing"
+      ],
+      "links": {},
+      "images": [
+        "/projects/maya-agent-gateway.webp"
+      ]
+    },
+    {
+      "id": "career-ops-customization",
+      "date": "2026-10-08",
+      "title": "career-ops, Customized: A Guarded Job-Search Pipeline",
+      "subtitle": "Extending an open-source AI job-search agent with pre-fill that stops at Submit, a wage-level gate and a careful outreach sender",
+      "category": "Job Search Tooling",
+      "timeline": "Oct to Dec 2026",
+      "teamSize": "Solo",
+      "status": "In use",
+      "summary": "A personal customization of career-ops, the open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq (MIT). Added on top: ATS form pre-fill run in stage-and-review mode so a person makes the final submit, a prevailing-wage-level gate, a daily ATS scan that feeds an agent triage lane, and a timed outreach sender with address checks and hard send guards.",
+      "content": "# career-ops, customized\n\n**Credit first.** [career-ops](https://github.com/career-ops-hq/career-ops) is an open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq with 700+ contributors (MIT). Its evaluation modes, tracker and scanners are upstream work. This card covers only the layer added on top for one person's search.\n\n## What was added\n* **Pre-fill, a person submits.** Scripts fill Greenhouse, Lever, Ashby and Workday forms from the user-layer profile, read one-time email codes, and probe forms for screening questions. They answer only what the profile states truthfully and refuse to submit a form with any unanswered required question. By rule they run in stage-and-review mode: fill, upload, leave the tab open, and a person presses Submit.\n* **Wage-level gate.** A small tool maps a job title to an SOC code, looks up the DOL OFLC Level II wage for that occupation and worksite area (hourly x 2,080), and passes a posting only when the top of its posted range reaches it. Missing pay is a skip, not a guess. The wage file is refreshed each July.\n* **Daily discovery.** A scan of recent Greenhouse, Ashby and Lever postings exports mid-level candidates to a queue on a home PC, where agents triage fit against a single facts file.\n* **History in one database.** Past applications from several sources were rebuilt into SQLite history tables, each event traced to a source message, and cross-checked against the live tracker.\n* **A guarded sender.** Outreach emails sit in a JSON queue with absolute send times. A launchd job sends only when the laptop is fully awake, never retries before checking Sent Items and the Outbox for an existing copy, marks anything more than six hours late as missed, and holds any body that contains a phrase from a retired-claims list.\n* **Address checks.** Before a batch is armed, a verifier flags addresses that already bounced, second guesses at a domain that already bounced, and domains with no mail server. An SMTP RCPT probe checks a mailbox without sending mail. A lint checks length, claims against the facts file, banned phrasing and sameness across a batch.\n\n## What was hard\nNot losing or duplicating mail. Sends that fired during a lid-closed dark wake sat in the Outbox and one went out twice; a relative queue path made the launchd job fail to spawn without logging anything. Each incident became a guard and a written rule.\n\n## What it taught\nAutomation that writes to other people needs more brakes than automation that reads. A human on the final click was the right default.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "career-ops (open source)",
+        "Node.js",
+        "Python",
+        "SQLite",
+        "launchd",
+        "AppleScript",
+        "DOL OFLC wage data",
+        "SMTP",
+        "Chrome DevTools Protocol"
+      ],
+      "impact": [
+        "Pre-fills applications while keeping the submit decision with a person",
+        "Filters postings on a published wage standard instead of a flat salary number",
+        "Outreach cannot be double-sent, sent late or sent with an unapproved claim",
+        "Every past application traced to a source message in one queryable database"
+      ],
+      "businessContext": "An open-source job-search agent covered evaluation and tracking well, but one person's search also needed safe pre-fill, a wage-standard filter and a sender that could not embarrass him.",
+      "challenge": "Add automation that touches employers and inboxes without ever submitting, double-sending or stating a claim that is not in the facts file.",
+      "scope": [
+        "ATS pre-fill helpers with a stage-and-review mode",
+        "OFLC Level II wage lookup and posting gate",
+        "Daily ATS scan feeding a PC triage lane",
+        "SQLite history backfill and tracker cross-checks",
+        "Timed sender with wake, retry and claims guards",
+        "Bounce, second-guess and MX checks plus email lint"
+      ],
+      "links": {},
+      "images": [
+        "/projects/career-ops-customization.webp"
+      ]
+    },
+    {
+      "id": "job-hunter-history",
+      "date": "2026-11-22",
+      "title": "Job Hunter History: An Encrypted Static Dashboard",
+      "subtitle": "Publishing a private dataset on a public CDN without exposing it",
+      "category": "Job Search Tooling",
+      "timeline": "Nov 2026",
+      "teamSize": "Solo",
+      "status": "Live; auto-sync not yet installed",
+      "summary": "A self-updating dashboard of a personal job-search history, served from Cloudflare Pages, where the repository and the site hold only ciphertext. Data is gzipped and encrypted with AES-256-GCM on the laptop, decrypted in the browser with a passphrase, and designed to rebuild itself every 15 minutes when anything changes.",
+      "content": "# Job Hunter History\n\n## Problem\nA job search produces a useful dataset: applications, interviews, referrals and outcomes over time. A spreadsheet snapshot goes stale, and a hosted database adds logins and cost. The goal was a dashboard that updates itself, costs nothing, and stays private even if the repository or the site were read by anyone.\n\n## How it works\n1. A launchd job on the laptop (installed by one script) is set to run every 15 minutes and refresh the job tracker.\n2. A Node build script reads the tracker's SQLite database **read-only**, strips email addresses, gzips the JSON and encrypts it with **AES-256-GCM**, using a key derived with **PBKDF2-SHA256 at 600,000 iterations**. Only when something changed does it commit the single encrypted file and push.\n3. Cloudflare Pages deploys on push. Its build command is a **guard script that refuses to publish anything readable**, so a mistaken commit fails the deploy instead of leaking.\n4. The page decrypts in the browser with WebCrypto. \"Remember on this device\" keeps the derived key locally; Lock forgets it. The passphrase lives in the macOS Keychain, never in the repo.\n5. Charts use a vendored copy of d3, so the page makes no third-party script requests.\n\n## Testing\nA headless Chromium test opens the real page with the real ciphertext and checks that each view's headline number matches the data, that light and dark themes and a phone width render, that a click before the data loads does no harm, and that a wrong passphrase fails cleanly.\n\n## Design decisions\n* **Ciphertext is the only artifact.** The repo is private as well, but the design does not depend on that.\n* **The deploy pipeline is a privacy control.** Running the guard as the build step means the platform enforces the rule.\n* **The salt is config, the passphrase is the secret.** The key-derivation salt sits in the repo; security rests on the passphrase.\n\n## What it taught\nStatic hosting plus client-side encryption covers many \"private dashboard\" needs without a backend, as long as the build refuses to ship plaintext.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Node.js",
+        "WebCrypto (AES-256-GCM, PBKDF2)",
+        "SQLite",
+        "d3.js",
+        "Cloudflare Pages",
+        "launchd",
+        "Playwright / headless Chromium",
+        "macOS Keychain"
+      ],
+      "impact": [
+        "A live history dashboard with no backend, no login service and no running cost",
+        "Repository and CDN hold only encrypted data",
+        "A plaintext commit fails the deploy instead of reaching the site",
+        "Numbers on the page are checked against the data by an automated browser test"
+      ],
+      "businessContext": "A static snapshot of the search history went stale; a hosted database would add cost and an account to secure.",
+      "challenge": "Keep a dashboard current on free static hosting while guaranteeing the data stays unreadable to anyone without the passphrase.",
+      "scope": [
+        "Read-only export from the tracker database",
+        "Encryption format and key derivation",
+        "Publish guard as the CDN build step",
+        "In-browser decryption and charts",
+        "15-minute sync job",
+        "End-to-end browser test"
+      ],
+      "links": {},
+      "images": [
+        "/projects/job-hunter-history.webp"
+      ]
+    },
+    {
+      "id": "passat-obd-diagnostics",
+      "date": "2026-12-23",
+      "title": "Read-Only OBD-II Diagnostic Tool",
+      "subtitle": "Local car diagnostics with an allow-list that makes writing to the vehicle impossible",
+      "category": "Personal Tools",
+      "timeline": "Dec 2026",
+      "teamSize": "Solo",
+      "status": "In use",
+      "summary": "A standard-library Python tool that talks to a 2013 VW Passat through a Wi-Fi ELM327-type adapter: read-only scans, live data and drive logging, a scan of the car's control modules, and a local dashboard that turns readings into a cheapest-first checklist. Every frame passes an allow-list before it is sent, so the tool cannot clear codes, code modules or flash anything.",
+      "content": "# Read-only OBD-II diagnostics\n\n## Problem\nConsumer OBD apps either show raw numbers or push a cloud account, and the dealer-style tools that can read every module can also write to them. The goal was the reverse: read everything useful, and be structurally unable to change the car.\n\n## How it works\n* **Transport.** ELM327 commands over TCP to a Wi-Fi adapter with ISO-TP framing: OBD-II modes 01, 02, 03, 06, 07, 09 and 0A for the engine, UDS fault and identification reads for selected modules, and VW TP2.0 channel setup with single-frame KWP reads for older modules.\n* **The allow-list.** A send policy in the adapter layer lists exactly which service may go to which header. Clearing codes, coding, adaptations, actuator tests, security access, resets and flashing are rejected before a byte is sent, and tests prove each one is refused on every header.\n* **Storage and reports.** Drives and scans go to local SQLite. Markdown and HTML reports load nothing from a CDN, and the VIN is cut to its last six characters.\n* **Dashboard.** A local page with Live, Trips, Modules and Health tabs: RPM, fuel trims, lambda and AFR, manifold vacuum, charging voltage, catalyst temperature, and an estimated MPG from speed-density, because the car reports no MAF or fuel rate.\n* **Analyzer.** Rules turn readings into likely causes ranked cheapest first, such as trims that point to a vacuum leak, a thermostat opening early, or weak charging.\n* **Simulator.** A fake adapter with six scenarios (healthy, lean idle, misfire, cold thermostat, weak charging, diesel) runs the whole pipeline at home.\n* **Phone.** A single-file zipapp runs in Termux on Android with home-screen buttons, so a passenger can log a drive without a laptop.\n\n## What was hard\nReal data broke the analyzer's assumptions. The first real drive raised a false sensor-mismatch alarm because a warm restart looked like a cold start; the rule now uses outside air temperature. VW fault status bits needed their own mask. Older module protocols over Wi-Fi are best effort, so the scan reports what answered instead of failing.\n\n## Results\n86 automated tests. On real drives, 12 to 14 of 16 control modules answered over Wi-Fi, the engine scan came back clean, and a dashboard warning was traced to lighting faults stored in the body module rather than the engine.\n\n## What it taught\nIt is the same discipline as equipment diagnostics on a plant floor: read everything, change nothing, and rank fixes by cost and likelihood before touching a tool.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python (standard library only)",
+        "ELM327",
+        "OBD-II / SAE J1979",
+        "UDS",
+        "VW TP2.0 / KWP2000",
+        "ISO-TP",
+        "SQLite",
+        "HTML dashboard",
+        "Termux (Android)"
+      ],
+      "impact": [
+        "Diagnostics with no cloud account and no internet connection",
+        "Write, clear, flash and security-access services are blocked in code and proven blocked by tests",
+        "Turns live readings into a ranked, cheapest-first checklist",
+        "Works from a laptop or an Android phone in the car"
+      ],
+      "businessContext": "Car owners choose between apps that show raw numbers and tools powerful enough to damage a module. A read-only middle ground did not exist for this car.",
+      "challenge": "Read engine and body-module data over a cheap Wi-Fi adapter while making any write to the car impossible by construction.",
+      "scope": [
+        "ELM327 transport, ISO-TP and VW TP2.0 sessions",
+        "Read-only send policy and refusal tests",
+        "Live view, drive logging and SQLite store",
+        "Module fault scan",
+        "Rule-based analyzer and reports",
+        "Adapter simulator and Android build"
+      ],
+      "links": {},
+      "images": [
+        "/projects/passat-obd-diagnostics.webp"
+      ]
+    },
+    {
+      "id": "costco-price-match-watch",
+      "date": "2026-12-04",
+      "title": "Costco Price-Match Watcher",
+      "subtitle": "A nightly receipt-to-price-drop pipeline with five fail-soft sources",
+      "category": "Personal Tools",
+      "timeline": "Dec 2026, ongoing",
+      "teamSize": "Solo",
+      "status": "Running nightly",
+      "summary": "A nightly pipeline on a home PC that turns warehouse-club receipts into line items, checks every item for 30 days against five independent price sources, and emails only new, claimable drops with the claim-by date. Credit receipts from the membership desk close the matching alerts automatically.",
+      "content": "# Costco price-match watcher\n\n## Problem\nCostco refunds the difference when an item's price drops within 30 days of purchase, but only if someone notices, and in-warehouse claims go through the original warehouse. Noticing means checking every line of every receipt against several partial sources, every day, for a month.\n\n## How it works\n1. **Intake (23:30).** Receipts arrive as PDFs, dropped in a watch folder or sent to the Maya chat. A browser step in the owner's own signed-in profile also opens each new receipt and keeps the detail the page loads; it never calls the site's APIs, never reads tokens and never types credentials.\n2. **Parse and reconcile (23:40).** A parser turns receipts into items, nets instant-savings lines against their items, and matches receipts to card charges by date and total.\n3. **Check.** Every item still inside its window is checked against five sources, each of which fails soft: warehouse instant savings, the monthly coupon book, a crowd-reported clearance feed, per-warehouse shelf price history, and an AI look-alike check for the same product under a different item number.\n4. **Decide.** A hit needs the exact warehouse and a price change on or after the purchase date. AI look-alikes go in their own \"possible\" section and never outrank a confirmed hit, and the amount is always price paid minus deal price, never a number from the model.\n5. **Close the loop.** A credit receipt from the membership desk closes the matching open hit. A reminder goes out five days before a window closes.\n6. **Mail (23:50).** Queued alerts go to one configured address only.\n\n## Design decisions\n* **Data minimization.** Third parties receive item number, price, date and warehouse number only. The member number is never parsed and is stripped from stored JSON.\n* **Local model first.** The look-alike check asks a 4B model on Ollama, at most eight questions a night, with a free hosted model only as a fallback.\n* **Every source is optional.** Any source can be down; the run still finishes and says what it skipped.\n\n## What was hard\nThe receipts list carries item numbers but no prices, so the fetcher has to open each receipt. A login window left open blocked later runs until a three-hour close-out was added. Clothing is still a blind spot: one real drop was found by hand, not by any source.\n\n## Results\n94 automated tests. Running nightly since December 2026; a credit claimed at the desk was matched back to the two alerts that predicted it.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python",
+        "SQLite",
+        "pypdf",
+        "Chrome DevTools Protocol",
+        "Ollama (local 4B model)",
+        "Outlook COM",
+        "PowerShell",
+        "Windows Task Scheduler",
+        "pytest"
+      ],
+      "impact": [
+        "Every receipt line checked daily for its full 30-day window without manual effort",
+        "Only new, claimable drops are emailed, each with a claim-by date",
+        "AI matches are labelled as possible and never set the refund amount",
+        "Shares only item-level data with outside sources"
+      ],
+      "businessContext": "Price-match refunds are real money but depend on noticing a drop within 30 days, across sources that each cover only part of the store.",
+      "challenge": "Combine partial, unreliable price sources into alerts that are worth acting on, while sharing as little personal data as possible.",
+      "scope": [
+        "Receipt intake from PDFs and the owner's signed-in browser",
+        "Parser with instant-savings netting and charge matching",
+        "Five fail-soft price sources",
+        "Local-LLM look-alike matcher with a capped budget",
+        "Credit-receipt reconciliation and reminders",
+        "Nightly scheduled tasks and mail queue"
+      ],
+      "links": {},
+      "images": [
+        "/projects/costco-price-match-watch.webp"
+      ]
+    },
+    {
+      "id": "car-deal-hunter",
+      "date": "2026-09-01",
+      "title": "Car Deal Hunter",
+      "subtitle": "A listing monitor that stays silent until a car crosses the bar",
+      "category": "Personal Tools",
+      "timeline": "Sep to Dec 2026",
+      "teamSize": "Solo",
+      "status": "Running hourly",
+      "summary": "A scheduled used-car monitor that collects listings through pluggable marketplace adapters, remembers every car and its price history, decodes the VIN, identifies the engine, scores each listing out of 100 and alerts only when one crosses the buyer's bar. It moved from a laptop to Google Cloud Run jobs to a home PC without changing the pipeline.",
+      "content": "# Car Deal Hunter\n\n> Don't show me listings. Show me cars worth acting on.\n\n## How it works\n* **Adapters.** Every source implements one interface. A built-in mock marketplace (12 fixture listings, no network) runs the whole pipeline on first install, and a price-delta switch exercises the price-drop path.\n* **Pipeline.** Normalize, deduplicate across sources, parse the description, decode the VIN through NHTSA's vPIC service, resolve location, then score.\n* **Scoring.** A 0 to 100 score built from market value against per-model baselines, condition, freshness and engine rules, with configurable year and mileage bands, a model shortlist and an engine reject list, all in YAML. Alerts fire at a set threshold; a daily digest lists the rest.\n* **Memory.** SQLite keeps every listing ever seen and its price history, so a price cut is an event, not a new listing.\n* **Delivery.** HTML and text email templates, or phone messages through the Maya gateway, split into parts that fit the message limit.\n\n## Where it ran\nLaptop (launchd), then Google Cloud Run jobs with the database kept in a storage bucket and uploaded with a generation match so two runs cannot overwrite each other, then a home PC once the cloud project was no longer needed. The job refuses to start without its database, because an empty one would re-alert every car.\n\n## What was hard\nFor weeks it alerted on nothing, and the bugs were in the plumbing, not the scoring idea:\n* Search results carried a short description, and enrichment only fetched the full posting when the description was empty, so every listing scored about 20 out of 100.\n* Year and mileage were scored against the current calendar year and zero miles, so no buyable car could pass. After the fix, the first cloud scan produced the first alerts in 819 scans.\n* Some sources answer a home connection but refuse cloud IP ranges. Sources stay optional rather than being worked around.\n\n## Results\n200+ automated tests, including a PRD acceptance suite. Scans hourly with a daily digest.\n\n## What it taught\nAn alerting system that never fires looks exactly like one with nothing to report. Test the path that should alert, not only the path that should stay quiet.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python 3.12",
+        "SQLite",
+        "uv",
+        "YAML config",
+        "NHTSA vPIC API",
+        "Google Cloud Run Jobs",
+        "Cloud Storage",
+        "Docker",
+        "Jinja2",
+        "Pydantic",
+        "pytest"
+      ],
+      "impact": [
+        "Silent by default: alerts only when a listing clears the scoring bar",
+        "Price history per car, so a price cut is reported as a cut",
+        "Same pipeline ran on a laptop, in Cloud Run and on a home PC",
+        "Mock marketplace lets anyone run it end to end without network access"
+      ],
+      "businessContext": "Used-car listings are high volume and mostly noise; the useful signal is a rare listing that fits a specific buyer's criteria at the right price.",
+      "challenge": "Score noisy listings from several sources so that alerts are rare and worth acting on, and prove the alert path actually fires.",
+      "scope": [
+        "Marketplace adapter interface and mock marketplace",
+        "Normalization, deduplication, VIN decoding",
+        "Configurable scoring engine",
+        "Listing and price-history store",
+        "Email and chat delivery",
+        "Cloud Run deployment and home-PC move"
+      ],
+      "links": {},
+      "images": [
+        "/projects/car-deal-hunter.webp"
+      ]
+    },
+    {
+      "id": "readiness-check-chatbot",
+      "date": "2026-11-04",
+      "title": "Readiness Check: Evidence-Grounded Practice Interviews",
+      "subtitle": "An LLM-graded practice bot where every piece of feedback must quote the student",
+      "category": "AI Agents & Automation",
+      "timeline": "Nov to Dec 2026",
+      "teamSize": "Solo",
+      "status": "Demo, awaiting the practice owner's review",
+      "summary": "A practice-interview chatbot built for a campus-to-corporate training practice. In the demo, a student answers competency questions, a model on Cloudflare Workers AI asks at most one follow-up, then writes a per-competency report whose evidence must appear word for word in the student's own answers. The scoring guide never reaches the browser, and nothing the student types is stored.",
+      "content": "# Readiness Check\n\n## Problem\nA training practice wanted students to rehearse competency questions between sessions and get feedback they could act on. Generic chatbot feedback is vague, and sometimes credits a student with things they never said, which is worse than no feedback before a placement interview.\n\n## How it works\n* **Cloudflare Worker with Workers AI** on the free plan, which cannot bill: past the daily allowance it returns a friendly error instead of charging. Gemma is the primary model, with a Llama 3.3 70B fallback.\n* **The rubric stays server-side.** The browser receives only the questions; the scoring guide is used inside the Worker.\n* **Conversation.** Each turn returns a warm reply, at most one follow-up question, and a safety flag.\n* **Report.** One JSON-mode call per competency (three in parallel) plus one synthesis call. Each competency gets a level and what it means, evidence, two strengths, two things to work on, a stronger answer rewritten from the student's own words, three ordered actions and a seven-day plan.\n\n## Validation is the product\nEvery model output passes through normalisers before the student sees it:\n* **Quotes must really appear** in the student's answers, or the point is dropped.\n* The rewritten example **may not add numbers** the student never wrote.\n* A missing or zero score is never rounded up: the call is retried once, then a gentle note replaces it.\n* If the synthesis call fails, the overall summary is built without the model and the per-competency reports still return.\n\n## Safety and privacy\nKeyword patterns, combined with the model's own safety field, catch harassment and self-harm. A flagged answer is never scored, and a help dialog with local helplines opens. There are no cookies and no local storage, Worker logs are off, and same-origin checks and per-IP rate limits apply. Students confirm they are adults and consent to AI processing before starting.\n\n## Status and testing\nA working demo, shared with the practice owner for review; not yet in use with students. 21 tests run offline with a stubbed model, including a fake-DOM render of the page. The tests prove validation, fallbacks and safety; the quality of live wording still has to be read session by session.\n\n## What it taught\nWith small hosted models, reliability comes from constraining and checking the output, not from prompting harder.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Cloudflare Workers",
+        "Workers AI",
+        "Gemma",
+        "Llama 3.3 70B",
+        "JavaScript",
+        "JSON-mode prompting",
+        "node:test"
+      ],
+      "impact": [
+        "Feedback is tied to the student's own words, so it cannot praise or criticise things they never said",
+        "Rubric and answers never leave the server, and nothing is stored",
+        "Runs on a free plan that cannot generate a bill",
+        "Unsafe answers route to help instead of a score"
+      ],
+      "businessContext": "A campus-to-corporate training practice wanted students to practise between sessions with feedback specific enough to act on.",
+      "challenge": "Make small-model feedback trustworthy enough for students: specific, grounded in what they actually wrote, and safe.",
+      "scope": [
+        "Worker API for questions, turns and reports",
+        "Per-competency and overall report generation",
+        "Output validation and model fallback",
+        "Safety detection and help dialog",
+        "Privacy-first single-page front end",
+        "Offline test suite with stubbed model"
+      ],
+      "links": {},
+      "images": [
+        "/projects/readiness-check-chatbot.webp"
+      ]
+    },
+    {
+      "id": "decisiontrail-decision-capture",
+      "date": "2026-06-18",
+      "title": "DecisionTrail: AI-Assisted Decision Capture",
+      "subtitle": "Engineering Project Management (EMGT 5220) team build",
+      "category": "Northeastern University",
+      "timeline": "May 2026 - Jun 2026",
+      "teamSize": "Team of 3",
+      "status": "Completed",
+      "summary": "A web tool that lets a field project coordinator with no project management training log an engineering decision in plain language and get back a classified, searchable record. I led the AI and testing work: a three-tier classifier (Groq, Gemini, offline fallback) that scored 81.0% on a 28-decision labeled test set.",
+      "content": "# DecisionTrail: AI-Assisted Decision Capture\n\n## The problem\nOn multi-phase installation projects, decisions are made constantly but rarely written down in a form anyone can find later. When the reasoning is lost, the team pays for it in rework, scope disputes and lost client trust. The course brief was to build a working AI tool that helps someone without PM training do one PM task well. Our task was decision documentation and rationale capture.\n\n## What the tool does\n- **Quick Capture:** two fields, timed against a two-minute budget, for logging a decision on the spot.\n- **Guided wizard:** five steps for the full rationale: what was decided, why, the alternatives, who decided, and the risks.\n- **Auto-classification:** proposes project phase, decision category and impact level, which the user can override before saving.\n- **Search and dashboard:** keyword search across all five rationale fields, a phase coverage map, and a completeness score per record and per project.\n\n## My part\nI was the subject-matter lead and AI integration lead on a team of three. I built the classification chain, the accuracy harness and its labeled test set, and the unit and end-to-end test suites, and I deployed the beta to Vercel.\n\nThe original plan used one hosted model. During testing it hit free-tier quota limits, so I rebuilt the classifier as a chain: Groq (Llama 3.3 70B, JSON mode) first, Gemini 2.0 Flash second, and a deterministic keyword classifier last, so the tool still works with no network.\n\n## How it was tested\nInstead of a planned 20-sample spot check, we labeled 28 decisions and ran them through an automated harness. Results from the course acceptance testing:\n- Classification accuracy 81.0% overall (phase 82.1%, category 89.3%, impact 71.4%) against an 80% target.\n- Quick Capture averaged 42 seconds and the full wizard 84 seconds.\n- Retrieval under 80 ms in the cloud and about 3 ms locally.\n- 15 of 15 functional requirements and 9 of 9 non-functional and objective criteria passed; 19 unit and 4 end-to-end tests.\n\n## What I would do differently\nImpact level was the weakest dimension, for the model and even more for the offline fallback, because it is the most subjective label. I would also build the measurement harness in the first sprint, not the fifth, and spread the build work across the team earlier: having the whole stack sit with one person was our highest-rated risk, and it showed.",
+      "technologies": [
+        "JavaScript",
+        "Groq API (Llama 3.3 70B)",
+        "Gemini 2.0 Flash",
+        "Rule-based fallback classifier",
+        "Vercel",
+        "Unit and end-to-end testing",
+        "WBS, Gantt and FMEA risk planning"
+      ],
+      "impact": [
+        "81.0% classification accuracy on a 28-decision labeled test set (target 80%)",
+        "Decision logged in 42 seconds on average with Quick Capture",
+        "Keeps working offline through a deterministic fallback classifier",
+        "Passed 15/15 functional and 9/9 non-functional and objective acceptance criteria"
+      ],
+      "links": {},
+      "businessContext": "Engineering decisions on multi-phase installation projects are rarely recorded in a form anyone can find later, which drives rework and scope disputes.",
+      "challenge": "Make decision logging fast enough that an untrained coordinator will actually do it, and keep the AI classification usable when a hosted model is rate-limited or offline.",
+      "scope": [
+        "Quick Capture and five-step guided wizard",
+        "Three-tier AI classification with user override",
+        "Full-text search, phase coverage map and completeness scoring",
+        "Labeled accuracy harness, unit and end-to-end tests",
+        "User guide, WBS, schedule and risk register"
+      ],
+      "images": [
+        "/projects/decisiontrail-decision-capture.webp"
+      ]
+    },
+    {
       "id": "ie4351-cyber-physical-labs",
       "title": "IE 4351 Cyber-Physical Manufacturing Labs",
       "subtitle": "Interactive laboratory materials built as teaching assistant",
