@@ -29,6 +29,23 @@ export const useEasterEggs = () => {
     let keyBuffer = '';
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Autofill and some IMEs dispatch keydown events without a key.
+      if (!e.key) return;
+
+      // Never react to ordinary typing: words like "payroll" or "enroll" in
+      // the contact form or the search box used to rotate the whole page.
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.isContentEditable ||
+          target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))
+      ) {
+        return;
+      }
+
+      // Visitors who asked for reduced motion get no animated surprises.
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
       // 1. Konami Code Logic
       if (e.key === KONAMI_CODE[konamiIdx] || e.key.toLowerCase() === KONAMI_CODE[konamiIdx].toLowerCase()) {
         konamiIdx++;
