@@ -833,7 +833,7 @@ export const profile: Profile = {
       "timeline": "Oct 2025 - Dec 2025",
       "teamSize": "Solo Developer",
       "status": "Completed",
-      "summary": "AI-powered CostIQ Pricing Tool that streamlines complex quoting processes for custom recycling equipment.",
+      "summary": "Pricing estimation tool that turns equipment specifications and past quote data into price estimates for custom recycling equipment.",
       "content": "# CostIQ\n\n## Overview\nCostIQ is an intelligent pricing estimation tool designed to solve the complexity of quoting custom recycling machinery. It replaces complex spreadsheets with a streamlined web interface that uses historical data and algorithmic logic to generate price estimates.\n\n## Key Features\n*   **Dynamic Estimation**: Algorithmic pricing based on equipment specifications.\n*   **Historical Data**: Leveraging past quote data to improve accuracy.\n*   **User-Friendly Interface**: Simple web form replacing complex Excel macros.",
       "technologies": [
         "Python",
