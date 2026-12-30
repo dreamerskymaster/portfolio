@@ -159,7 +159,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
 
   return (
     <header className="sticky top-0 z-50 transition-all duration-300">
-      <div className="absolute inset-0 glass-nav opacity-90"></div>
+      <div className="absolute inset-0 bg-bg/85 backdrop-blur-xl border-b border-border/60" aria-hidden="true"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
@@ -174,10 +174,12 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
               onClick={onLogoTap}
             >
               <img
-                src="/logo/ManuFX.jpg"
+                src="/logo/ManuFX-96.webp"
                 alt="ManuFX Logo"
+                width={48}
+                height={48}
                 className="w-full h-full object-contain p-1"
-                fetchPriority="high"
+                decoding="async"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.style.display = 'none';

@@ -26,9 +26,10 @@ const Chip: React.FC<ChipProps> = ({
   const baseClasses = 'inline-flex items-center font-mono rounded-full transition-all duration-200';
 
   const variantClasses = {
-    primary: 'bg-emerald-500 text-white dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/30 shadow-sm',
+    // Light-mode fills are the 700 shades: white on emerald-500/cyan-500 was ~2.5:1.
+    primary: 'bg-emerald-700 text-white dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/30 shadow-sm',
     secondary: 'bg-slate-600 text-white dark:bg-slate-600/20 dark:text-slate-200 border border-slate-500/30 shadow-sm',
-    accent: 'bg-cyan-500 text-white dark:bg-cyan-500/20 dark:text-cyan-300 border border-cyan-500/30 shadow-sm',
+    accent: 'bg-cyan-700 text-white dark:bg-cyan-500/20 dark:text-cyan-300 border border-cyan-500/30 shadow-sm',
     muted: 'bg-slate-200 text-slate-700 dark:bg-slate-800/20 dark:text-slate-400 border border-slate-500/20'
   };
 
