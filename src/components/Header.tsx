@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { searchPortfolio, SearchResult } from '../utils/search';
@@ -34,9 +34,15 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [isMobile, setIsMobile] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  
+  const navRef = useRef<HTMLElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
   const location = useLocation();
   const navigate = useNavigate();
+
+  /** A link is active on its own page and on its sub-pages (/projects/<slug>). */
+  const isActivePath = (href: string) =>
+    href === '/' ? location.pathname === '/' : location.pathname === href || location.pathname.startsWith(`${href}/`);
 
   interface NavItem {
     name: string;
@@ -112,6 +118,27 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
     }
   }, [location.pathname, isMobile]);
 
+  // Desktop dropdowns: close on navigation and on a pointer press outside.
+  useEffect(() => {
+    setActiveDropdown(null);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!activeDropdown) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [activeDropdown]);
+
+  const closeDropdownAndFocusTrigger = (name: string) => {
+    setActiveDropdown(null);
+    triggerRefs.current[name]?.focus();
+  };
+
   // Handle keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -144,7 +171,6 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                 rotate: [0, -5, 5, 0],
                 boxShadow: "0 10px 25px rgba(16, 185, 129, 0.3)"
               }}
-              whileTap={{ scale: 0.95 }}
               onClick={onLogoTap}
             >
               <img
@@ -179,29 +205,52 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center space-x-2">
-            {navigation.map((item, index) => (
+          <nav ref={navRef} aria-label="Main" className="hidden xl:flex items-center space-x-2">
+            {navigation.map((item) => {
+              const menuId = `nav-menu-${item.name.toLowerCase()}`;
+              const isOpen = activeDropdown === item.name;
+              return (
               <div
                 key={item.name}
                 className="relative"
-                onMouseEnter={() => 'links' in item && setActiveDropdown(item.name)}
-                onMouseLeave={() => setActiveDropdown(null)}
+                // Hover opens menus for mouse users only; touch and pen rely on the
+                // click toggle (a tap fires pointerenter and click back to back).
+                onPointerEnter={(e) => e.pointerType === 'mouse' && 'links' in item && setActiveDropdown(item.name)}
+                onPointerLeave={(e) => e.pointerType === 'mouse' && 'links' in item && setActiveDropdown(null)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape' && isOpen) {
+                    e.stopPropagation();
+                    closeDropdownAndFocusTrigger(item.name);
+                  }
+                }}
+                onBlur={(e) => {
+                  if (isOpen && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setActiveDropdown(null);
+                  }
+                }}
               >
                 {'links' in item ? (
                   <>
                     <button
-                      className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 ${activeDropdown === item.name || (item.links && item.links.some(l => location.pathname === l.href))
+                      type="button"
+                      ref={(el) => { triggerRefs.current[item.name] = el; }}
+                      onClick={() => setActiveDropdown(isOpen ? null : item.name)}
+                      aria-expanded={isOpen}
+                      aria-haspopup="true"
+                      aria-controls={menuId}
+                      className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 ${isOpen || (item.links && item.links.some(l => isActivePath(l.href)))
                         ? 'text-primary bg-primary/10'
                         : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                         }`}
                     >
                       {item.name}
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${activeDropdown === item.name ? 'rotate-180' : ''}`} />
+                      <ChevronDown aria-hidden="true" className={`w-4 h-4 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
 
                     <AnimatePresence>
-                      {activeDropdown === item.name && (
+                      {isOpen && (
                         <motion.div
+                          id={menuId}
                           initial={{ opacity: 0, y: 10, scale: 0.95 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -211,11 +260,13 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                           <div className="grid gap-2">
                             {item.links?.map((link) => {
                               const Icon = link.icon;
-                              const isActive = location.pathname === link.href;
+                              const isActive = isActivePath(link.href);
                               return (
                                 <Link
                                   key={link.name}
                                   to={link.href}
+                                  aria-current={isActive ? 'page' : undefined}
+                                  onClick={() => setActiveDropdown(null)}
                                   className={`flex items-start gap-3 p-3 rounded-xl transition-all ${isActive
                                     ? 'bg-primary/10 border border-primary/20'
                                     : 'hover:bg-muted/50 border border-transparent'
@@ -223,7 +274,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                                 >
                                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${isActive ? 'bg-primary text-primary-contrast' : 'bg-muted text-muted-foreground'
                                     }`}>
-                                    <Icon className="w-5 h-5" />
+                                    <Icon className="w-5 h-5" aria-hidden="true" />
                                   </div>
                                   <div>
                                     <div className={`text-sm font-bold ${isActive ? 'text-primary' : 'text-foreground'}`}>
@@ -242,7 +293,8 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                 ) : (
                   <Link
                     to={item.href || '#'}
-                    className={`px-5 py-2 text-sm font-bold rounded-full transition-all duration-300 ${location.pathname === item.href
+                    aria-current={item.href && isActivePath(item.href) ? 'page' : undefined}
+                    className={`px-5 py-2 text-sm font-bold rounded-full transition-all duration-300 ${item.href && isActivePath(item.href)
                       ? 'text-primary bg-primary/10'
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                       }`}
@@ -251,7 +303,8 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                   </Link>
                 )}
               </div>
-            ))}
+              );
+            })}
           </nav>
 
           {/* Desktop Actions */}
@@ -260,6 +313,8 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
               onClick={toggleSearch}
               className="p-2.5 text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-all"
               title="Search (Ctrl+K)"
+              aria-label="Search portfolio"
+              aria-expanded={isSearchOpen}
             >
               <Search className="w-5 h-5" />
             </button>
@@ -273,6 +328,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                 rel="noopener noreferrer"
                 className="p-2.5 text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-all"
                 title="GitHub"
+                aria-label="GitHub profile"
               >
                 <Github className="w-5 h-5" />
               </a>
@@ -282,6 +338,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                 rel="noopener noreferrer"
                 className="p-2.5 text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-all"
                 title="LinkedIn"
+                aria-label="LinkedIn profile"
               >
                 <Linkedin className="w-5 h-5" />
               </a>
@@ -326,6 +383,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                   value={searchQuery}
                   onChange={(e) => handleSearch(e.target.value)}
                   placeholder="Search projects, writings, or skills... (Ctrl+K)"
+                  aria-label="Search projects, writings, or skills"
                   className="w-full px-4 py-2 pl-10 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-foreground placeholder-muted-foreground"
                   autoFocus
                 />
@@ -379,7 +437,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
               exit={{ opacity: 0, height: 0 }}
               className={`xl:hidden border-t border-border mobile-nav-menu ${isMenuOpen ? 'open block' : ''}`}
             >
-              <nav className="py-4 space-y-2">
+              <nav aria-label="Main" className="py-4 space-y-2">
                 {navigation.map((item) => (
                   <div key={item.name}>
                     {'links' in item ? (
@@ -390,7 +448,8 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                             key={link.name}
                             to={link.href}
                             onClick={() => setIsMenuOpen(false)}
-                            className={`flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 ${location.pathname === link.href
+                            aria-current={isActivePath(link.href) ? 'page' : undefined}
+                            className={`flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 ${isActivePath(link.href)
                               ? 'bg-primary/10 text-primary'
                               : 'text-foreground hover:bg-muted'
                               }`}
@@ -404,7 +463,8 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                       <Link
                         to={item.href || '#'}
                         onClick={() => setIsMenuOpen(false)}
-                        className={`block px-4 py-2.5 text-sm font-bold rounded-lg transition-colors duration-200 ${location.pathname === item.href
+                        aria-current={item.href && isActivePath(item.href) ? 'page' : undefined}
+                        className={`block px-4 py-2.5 text-sm font-bold rounded-lg transition-colors duration-200 ${item.href && isActivePath(item.href)
                           ? 'bg-primary/10 text-primary'
                           : 'text-foreground hover:bg-muted'
                           }`}
@@ -421,6 +481,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                     rel="noopener noreferrer"
                     className="text-foreground hover:text-primary transition-colors"
                     title="GitHub"
+                    aria-label="GitHub profile"
                   >
                     <Github className="w-5 h-5" />
                   </a>
@@ -430,6 +491,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                     rel="noopener noreferrer"
                     className="text-foreground hover:text-primary transition-colors"
                     title="LinkedIn"
+                    aria-label="LinkedIn profile"
                   >
                     <Linkedin className="w-5 h-5" />
                   </a>
@@ -437,6 +499,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                     href={`mailto:${profile.email}`}
                     className="text-foreground hover:text-primary transition-colors"
                     title="Email"
+                    aria-label="Email"
                   >
                     <Mail className="w-5 h-5" />
                   </a>
