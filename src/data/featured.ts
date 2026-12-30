@@ -19,6 +19,10 @@ export const FEATURED_PROJECT_IDS: readonly string[] = [
   'van-dyk-one',
   'cdms',
   'connecting-rod-assembly',
+  'maya-agent-gateway',
+  'home-agent-supervisor',
+  'passat-obd-diagnostics',
+  'decisiontrail-decision-capture',
   'mano-ai',
 ];
 
