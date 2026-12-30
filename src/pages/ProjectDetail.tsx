@@ -302,8 +302,11 @@ const ProjectDetail: React.FC = () => {
             </div>
           </motion.div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2 space-y-8">
+          {/* grid-cols-1 / min-w-0: without them the implicit mobile column grew to
+              the Hero MotoCorp marquee's full strip width (~9,700 px), widening
+              the layout viewport and shifting fixed backgrounds (CLS 0.305). */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-8 min-w-0">
               {/* Project Content */}
               <motion.div variants={itemVariants}>
                 <Card className="overflow-hidden border-border/50">
@@ -358,7 +361,7 @@ const ProjectDetail: React.FC = () => {
             </div>
 
             {/* Sidebar with Meta Data */}
-            <div className="space-y-8">
+            <div className="space-y-8 min-w-0">
               {project.businessContext && (
                 <motion.div variants={itemVariants}>
                   <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
