@@ -113,7 +113,7 @@ const Home: React.FC = () => {
                   variants={itemVariants}
                   className="text-xl md:text-3xl text-muted-foreground mb-10 font-light leading-relaxed max-w-4xl"
                 >
-                  "Bridging the physical and digital worlds. I build intelligent systems, optimize complex operations, and deploy AI-driven solutions that solve real-world challenges with measurable impact."
+                  I'm an industrial engineer who builds AI tools for operations: inventory planning, manufacturing engineering, and the data and agent tools behind them.
                 </motion.p>
 
                 {/* CTAs */}
