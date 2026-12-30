@@ -17,7 +17,9 @@ interface ParallaxHeadingProps {
  */
 const ParallaxHeading: React.FC<ParallaxHeadingProps> = ({
     children,
-    direction = 'horizontal',
+    // Vertical by default: a horizontal shift inside overflow-hidden clipped
+    // the first letter ("elected Work").
+    direction = 'vertical',
     distance = 50,
     className = ''
 }) => {

@@ -7,14 +7,14 @@ import {
   Download,
   Calendar,
   ChevronDown,
-  Zap,
   Heart,
 } from 'lucide-react';
 
 import { profile } from '../data/profile';
+import { sortProjectsForDisplay } from '../data/featured';
 import Button from '../components/ui/Button';
+import StatusChip from '../components/ui/StatusChip';
 
-import IntroOverlay from '../components/IntroOverlay';
 import FeaturedArticle from '../components/FeaturedArticle';
 import WritingsSection from '../components/WritingsSection';
 import PageTransition from '../components/PageTransition';
@@ -25,7 +25,7 @@ import ParallaxHeading from '../components/ParallaxHeading';
 
 const Home: React.FC = () => {
   const [showNamaskaramModal, setShowNamaskaramModal] = useState(false);
-  const [showIntro, setShowIntro] = useState(true);
+  const selectedWork = sortProjectsForDisplay(profile.projects).slice(0, 4);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -59,7 +59,6 @@ const Home: React.FC = () => {
         <meta property="og:title" content="Ajith Srikanth | Engineering & AI Innovation Portfolio" />
         <meta property="og:description" content="Building high-efficiency systems and AI-driven industrial solutions." />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <div className="min-h-screen">
 
@@ -97,14 +96,16 @@ const Home: React.FC = () => {
                   variants={itemVariants}
                   className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground mb-8 leading-[1.1] font-serif"
                 >
-                  <motion.span
-                    className="cursor-pointer hover:text-primary transition-colors inline-block group"
+                  <motion.button
+                    type="button"
+                    className="cursor-pointer hover:text-primary transition-colors inline-block group text-left font-[inherit] leading-[inherit] tracking-[inherit]"
                     onClick={() => setShowNamaskaramModal(true)}
                     whileHover={{ scale: 1.02 }}
+                    aria-haspopup="dialog"
                   >
-                    <Heart className="w-10 h-10 md:w-16 md:h-16 text-primary fill-primary/20 inline-block mr-4 align-middle transition-transform group-hover:scale-110" />
+                    <Heart aria-hidden="true" className="w-10 h-10 md:w-16 md:h-16 text-primary fill-primary/20 inline-block mr-4 align-middle transition-transform group-hover:scale-110" />
                     Namaskaram
-                  </motion.span>, I'm Ajith.
+                  </motion.button>, I'm Ajith.
                 </motion.h1>
 
                 {/* Tagline */}
@@ -137,7 +138,7 @@ const Home: React.FC = () => {
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="flex items-center gap-2 px-8 py-4 bg-transparent border-2 border-transparent text-muted-foreground hover:text-foreground rounded-2xl font-medium transition-all duration-300 text-lg"
+                    className="flex items-center gap-2 px-8 py-4 bg-transparent border-2 border-border text-foreground hover:bg-muted/50 hover:border-foreground/20 rounded-2xl font-medium transition-all duration-300 text-lg"
                   >
                     <Calendar className="w-5 h-5" />
                     Book a Call
@@ -194,42 +195,26 @@ const Home: React.FC = () => {
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
-              {profile.projects.slice(0, 4).map((project, index) => (
+              {selectedWork.map((project) => (
                 <TiltWrapper key={project.id} className="rounded-3xl">
                   <Link
                     to={`/projects/${project.id}`}
-                    className="group block bg-card border border-border dark:border-white/5 rounded-3xl h-full overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+                    className="group block bg-card border border-border rounded-3xl h-full overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
                   >
-                    <div className="aspect-video overflow-hidden relative">
-                      {project.images && project.images.length > 0 ? (
+                    {/* Image only when the project has one; otherwise a compact text card. */}
+                    {project.images && project.images.length > 0 && (
+                      <div className="aspect-video overflow-hidden relative">
                         <TiltImage src={project.images[0]} alt={project.title} />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary/10 to-accent-1/10 flex items-center justify-center">
-                          <Zap className="w-8 h-8 text-primary/40" />
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent"></div>
-                    </div>
-                    <div className="p-8 pt-4">
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-2">
+                        <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent"></div>
+                      </div>
+                    )}
+                    <div className={`p-8 ${project.images && project.images.length > 0 ? 'pt-4' : ''}`}>
+                      <div className="flex justify-between items-start mb-4 gap-3">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-mono text-primary bg-primary/10 px-3 py-1 rounded-full">{project.category}</span>
-                          {project.status && (
-                            <motion.span
-                              animate={project.status === 'In Progress' ? {
-                                opacity: [0.7, 1, 0.7],
-                              } : {}}
-                              transition={{ duration: 2, repeat: Infinity }}
-                              className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border ${project.status === 'In Progress'
-                                ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                                : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                                }`}
-                            >
-                              {project.status}
-                            </motion.span>
-                          )}
+                          {project.status && <StatusChip status={project.status} />}
                         </div>
-                        <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                        <ArrowRight aria-hidden="true" className="w-5 h-5 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                       </div>
                       <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
                       <p className="text-muted-foreground mb-6 line-clamp-2 text-sm">{project.summary}</p>
