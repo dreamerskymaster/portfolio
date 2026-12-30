@@ -42,10 +42,12 @@ const Chip: React.FC<ChipProps> = ({
   const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`.trim();
 
   return (
+    // No default whileTap: Framer gives any element with a tap gesture
+    // tabindex=0, which made every decorative chip a keyboard stop.
     <motion.span
       className={combinedClasses}
       whileHover={whileHover || { scale: 1.05 }}
-      whileTap={whileTap || { scale: 0.95 }}
+      {...(whileTap ? { whileTap } : {})}
       {...props}
     >
       {children}
