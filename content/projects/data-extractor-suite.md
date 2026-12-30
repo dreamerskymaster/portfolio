@@ -46,7 +46,7 @@ This suite of tools addresses two critical backend challenges: extracting struct
 ## Data Extractor
 *   **Problem**: Manual entry of data from hundreds of PDF service reports was slow and error-prone.
 *   **Solution**: A Python-based OCR pipeline that automatically parses PDFs, validates the data, and inserts it into the ERP system.
-*   **Impact**: Saved 320+ hours of manual work annually.
+*   **Impact**: Reduced manual re-keying of PDF service reports.
 
 ## BlobCheck
 *   **Problem**: Sync issues between Azure Blob Storage and the local SQL database caused "missing file" errors for users.

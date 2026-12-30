@@ -9,7 +9,6 @@ summary: "An AI-powered Q&A system using OpenAI Whisper and GPT-4 that reduced d
 tech: ["Python", "Streamlit", "OpenAI Whisper", "GPT-4", "SQL Server", "Azure"]
 impact:
   - "87% reduction in documentation time"
-  - "900% ROI in Year 1 ($35K value)"
   - "Captured 400+ Q&A sessions"
 links:
   demo: "#"
@@ -38,7 +37,6 @@ quantifiedResults:
   "Processing Speed": "10x faster than manual documentation"
   "Data Accuracy": "95%+ accuracy in Q&A extraction"
   "Time Savings": "87% reduction (2 hrs to 15 mins)"
-  "ROI": "900% return on investment in Year 1"
 images: []
 ---
 
@@ -62,4 +60,4 @@ I built a browser-based application that allows technicians to record audio summ
 ## Impact
 *   **Efficiency**: Reduced reporting time from 2 hours to 15 minutes per week.
 *   **Knowledge Retention**: Successfully captured hundreds of troubleshooting scenarios that would have otherwise been lost.
-*   **ROI**: Delivered a 900% return on investment in the first year through productivity gains and error reduction.
+*   **Value**: Delivered value through productivity gains and error reduction.
