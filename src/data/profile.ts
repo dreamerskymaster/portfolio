@@ -753,9 +753,7 @@ export const profile: Profile = {
         "Reduced customs clearance delays by 42%",
         "Streamlined document exchange"
       ],
-      "links": {
-        "demo": "https://cdms.vdrs.com/"
-      },
+      "links": {},
       "businessContext": "Managing shipping documents for 500+ containers across 20+ projects was a manual, error-prone process using Excel and email, leading to compliance risks and delays.",
       "challenge": "Build a centralized, secure platform to manage shipping documentation, track container status in real-time, and ensure compliance with international trade regulations.",
       "scope": [
@@ -1454,61 +1452,64 @@ export const profile: Profile = {
     {
       "id": "fuel-rewards-notifier",
       "title": "Fuel Price & Rewards Notifier",
-      "subtitle": "Serverless forecasting pipelines that run without a server or an API key",
-      "category": "Independent Project",
+      "subtitle": "Forecasting pipelines that publish their own track record, and hide any model that does not beat its baseline",
+      "category": "Personal Tools",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Running in Production",
       "date": "2026-10-22",
-      "summary": "A multi-pipeline automation suite that monitors fuel prices across US and India commute corridors, tracks USD-INR transfer costs, picks the right card for each fill, and emails a digest. Every forecast is printed beside its own out-of-sample track record.",
-      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nMonitors fuel prices on two commute corridors — Norwalk CT to Jersey City NJ, and Mumbai — tracks USD to INR transfer costs, selects the best-value credit card for each fill, and sends a mobile-friendly HTML email digest.\n\n## Why it is interesting\n**Every email prints its ML or rule-based outlook beside that model's own out-of-sample track record.** A forecast with no accountability is just an opinion; showing the backtest next to the prediction is what makes it usable. That discipline is the same one that matters in demand forecasting at work.\n\nThe whole thing runs on GitHub Actions against free, key-less data sources. There is no server, no database to babysit, and no local checkout required — it keeps running whether or not anyone is paying attention to it.\n\n## Design constraints\n* **No paid services.** Every data source is free and key-less.\n* **No infrastructure.** Scheduled GitHub Actions only.\n* **Readable on a phone**, because that is where a fuel decision actually gets made.",
+      "summary": "A multi-pipeline automation suite that tracks fuel prices on a US commute corridor and in an Indian city, tracks USD-INR transfer costs, picks the best card and station perk for each fill, and emails short digests. Every forecast is printed beside its own walk-forward record, and a forecast that cannot beat its baseline is not shown at all.",
+      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nTracks fuel prices on a US commute corridor and in an Indian city, tracks USD to INR transfer costs, works out the net price of each fill after station loyalty perks and the best card's reward rate, and sends short, phone-friendly digests.\n\n## Honest models\n**Every outlook is printed beside its own out-of-sample record, and a model that does not beat its baseline is hidden.** A December 2026 review re-scored everything walk-forward (a forecast only sees data from before its outcome):\n* The **weekly** gas direction model was right **77.0%** of the time over 986 weeks against a 56.2% baseline, so it stays.\n* The **daily** gas direction call scored 33.3% against 41.7% for \"always flat\", worse than doing nothing, so it was removed. Tomorrow's price is now today's price with a range sized from recent daily moves, which covers 79.2% of outcomes against an 80% target.\n* USD-INR two-week direction (59.4%) did not beat the majority baseline (64.1%), so no direction is shown, only a calibrated range.\n\nThat discipline is the same one that matters in demand forecasting: a forecast with no published accuracy is an opinion.\n\n## How it runs\n* GitHub Actions does the modelling, history, email and Sheet logging on free, key-less data sources.\n* One price-fetch step runs on a home machine every 30 minutes and pushes a snapshot; a daily watchdog fails loudly if the snapshot goes stale.\n* Prices older than 12 hours are dropped rather than shown.\n* Fuel logs are written to both a Google Sheet and Supabase Postgres.\n* A small Cloudflare page shows the latest digest.\n\n## Design constraints\n* **No paid services.** Every data source is free.\n* **Readable on a phone**, because that is where a fuel decision gets made.",
       "technologies": [
         "Python",
         "GitHub Actions",
         "Time Series Forecasting",
-        "HTML Email",
-        "Cron Scheduling"
+        "Walk-forward Backtesting",
+        "Supabase (Postgres)",
+        "Cloudflare Workers",
+        "HTML Email"
       ],
       "impact": [
-        "Runs unattended on scheduled GitHub Actions with no server to maintain",
-        "Publishes each forecast alongside its out-of-sample accuracy rather than in isolation",
-        "Covers two countries' fuel corridors plus USD-INR transfer costs in one digest"
+        "Each forecast is shown with its walk-forward accuracy, and forecasts that lose to a simple baseline are removed",
+        "Weekly gas direction model scored 77.0% over 986 weeks against a 56.2% baseline",
+        "Net price per fill includes station perks and the best card's reward rate",
+        "Runs unattended, with a watchdog that fails loudly when data goes stale"
       ],
-      "links": {
-        "repo": "https://github.com/dreamerskymaster/costco_fuel_notifier"
-      },
+      "links": {},
       "businessContext": "Fuel and remittance decisions are small, frequent and easy to get mildly wrong. Automating the comparison turns a recurring guess into a scheduled answer.",
-      "challenge": "Produce forecasts people can actually trust, with zero running cost and no infrastructure.",
+      "challenge": "Produce forecasts people can trust, and stop showing the ones that cannot be trusted.",
       "scope": [
-        "Multi-corridor fuel price monitoring (US and India)",
+        "US corridor and India city fuel price tracking",
         "USD-INR transfer cost tracking",
-        "Per-fill credit card rewards optimisation",
-        "ML and rule-based outlooks with published out-of-sample scoring",
-        "Scheduled HTML email digests via GitHub Actions"
+        "Net price per fill after station perks and card rewards",
+        "Walk-forward scoring with baseline gates for every model",
+        "Scheduled digests, Sheet and Postgres logging, watchdog"
       ]
     },
     {
       "id": "mail-data-cleaner",
       "title": "Mail Data Cleaner",
       "subtitle": "A Claude Code skill for cleaning every inbox, with a reversible path at each step",
-      "category": "Independent Project",
+      "category": "AI Agents & Automation",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Published",
       "date": "2026-10-02",
-      "summary": "A published Claude Code skill that inventories, classifies, unsubscribes and cleans every account connected to Apple Mail on macOS — Gmail, Outlook and iCloud — without API keys or OAuth apps, and with approval required at every destructive step.",
-      "content": "# Mail Data Cleaner\n\nA [Claude Code](https://claude.com/claude-code) skill that cleans and organises every email account connected to Apple Mail on macOS — Gmail, Outlook/Exchange, iCloud — **with no API keys and no OAuth app to register**.\n\n## How it works\n* **Inventories** every sender in seconds, reading a read-only copy of Mail's local SQLite index rather than hammering a mail server.\n* **Classifies** senders into social, promotional and mixed, deliberately keeping receipts.\n* **Unsubscribes** using RFC 8058 one-click where offered, falling back to mailto and then to link-only pages.\n* **Moves junk to Trash** — recoverable for around 30 days, never permanently deleted — with a restore command.\n\n## The design principle\nEvery destructive action is approval-gated and reversible. A tool that deletes mail is only useful if being wrong is survivable, so nothing is ever hard-deleted and every sweep can be undone.\n\nWorking from a read-only copy of the local index is what makes the inventory fast and safe: no rate limits, no credentials, no risk of mutating the live mailbox while reading it.",
+      "summary": "A published Claude Code skill that inventories, classifies, unsubscribes and cleans every account connected to Apple Mail on macOS (Gmail, Outlook, iCloud), and sends data-deletion requests grounded in the privacy law that applies, without API keys or OAuth apps and with approval required at every destructive step.",
+      "content": "# Mail Data Cleaner\n\nA [Claude Code](https://claude.com/claude-code) skill that cleans and organises every email account connected to Apple Mail on macOS (Gmail, Outlook/Exchange, iCloud) **with no API keys and no OAuth app to register**.\n\n## How it works\n* **Inventories** every sender in seconds from a read-only copy of Mail's local SQLite index, instead of hammering a mail server.\n* **Classifies** senders into social, promotional and mixed, deliberately keeping receipts.\n* **Unsubscribes** with RFC 8058 one-click where offered, then mailto, then a list of link-only pages.\n* **Moves junk to Trash**, recoverable for about 30 days and never permanently deleted, with a restore command.\n* **Sends data-deletion letters** grounded in the law that actually applies: US state privacy acts, GLBA-aware letters for financial firms, India's DPDP rules, and GDPR.\n* **Assists with privacy web forms** through a browser tool; the user does the CAPTCHA and the final Submit.\n* **Watches for replies**: records ticket numbers, marks requests done, and flags any request for ID, phone or address for the user instead of answering it.\n* **Labels Gmail** into buckets (Finance, Shopping, Travel, Jobs) without moving anything out of the inbox, and emails a to-do-first progress report.\n\n## The design principle\nEvery destructive or outward action is approval-gated and reversible where possible. A tool that deletes mail or writes to companies is only useful if being wrong is survivable, so nothing is hard-deleted and personal details are never sent on the user's behalf.",
       "technologies": [
         "Python",
         "SQLite",
         "AppleScript",
         "Claude Code Skills",
-        "RFC 8058"
+        "RFC 8058",
+        "Privacy law (GDPR, CCPA/CTDPA, DPDP)"
       ],
       "impact": [
         "Works across Gmail, Outlook/Exchange and iCloud with no API keys or OAuth registration",
         "Every destructive step is approval-gated and recoverable, never a hard delete",
-        "Reads a read-only copy of the local mail index, avoiding rate limits entirely"
+        "Deletion requests cite the law that applies to each company",
+        "Never sends ID, phone or address details itself; flags those requests for the user"
       ],
       "links": {
         "repo": "https://github.com/dreamerskymaster/mail-data-cleaner"
@@ -1517,57 +1518,62 @@ export const profile: Profile = {
       "challenge": "Make bulk email deletion safe enough that a wrong classification costs nothing.",
       "scope": [
         "Sender inventory from a read-only copy of Mail's SQLite index",
-        "Classification into social, promotional and mixed, preserving receipts",
-        "RFC 8058 one-click unsubscribe with mailto and link fallbacks",
+        "Classification that preserves receipts",
+        "RFC 8058 one-click unsubscribe with fallbacks",
         "Recoverable Trash moves with a restore path",
-        "Approval gate on every destructive operation"
+        "Statutory data-deletion letters and reply tracking",
+        "Gmail label buckets and progress report"
       ]
     },
     {
       "id": "hustlesync",
       "title": "HustleSync",
       "subtitle": "Job and invoice tracking for a four-trade field service operation",
-      "category": "Independent Project",
+      "category": "Web Development",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-10-05",
-      "summary": "Mobile-first job and invoice tracking for a field service business running four trades out of one truck — firewood, junk hauling, plumbing and HVAC — designed for one-handed use outdoors rather than for a desk.",
-      "content": "# HustleSync\n\nJob and invoice tracking for a field service operation running four trades out of a single truck: firewood, junk hauling, plumbing and HVAC.\n\n## The constraint that shaped it\nIt is **built mobile first, because it is used standing in a driveway, one handed, in sunlight.** Not a desktop admin panel that happens to shrink.\n\nThat single sentence drove most of the decisions: large touch targets, high-contrast type that survives glare, short flows that can be completed between carrying things, and no interaction that assumes two free hands or a steady surface.\n\n## Why it matters\nMost small-business tooling is designed for the office and then apologised for on mobile. Designing for the actual place of use — outdoors, mid-job, one-handed — produces a different and better product.",
+      "summary": "Phone-first job dispatch and two-step invoice tracking for a field service business running four trades out of one truck: a React web app with a Capacitor mobile shell, GPS address capture and an offline queue, designed for one-handed use outdoors.",
+      "content": "# HustleSync\n\nJob dispatch and invoice tracking for a field service operation running four trades out of one truck: firewood, junk hauling, plumbing and HVAC.\n\n## The constraint that shaped it\nIt is **built phone first, because it is used standing in a driveway, one handed, in sunlight.** Large touch targets, high-contrast type, short flows that fit between carrying things, and nothing that assumes two free hands.\n\n## What it does\n* **Per-trade job forms**: cords and stacking for firewood, load size and dump fees for hauling, parts and labour hours for the trades.\n* **One-tap address** from GPS, resolved to a street number when the fix is good enough and labelled approximate when it is not.\n* **Two-step money tracking**: delivered and paid are separate ticks, because a load can be dropped on Tuesday and settled on Friday. Each board shows revenue, pending and owed.\n* **Invoices** with per-account sequential numbers, optional tax, a print layout and the phone's share sheet.\n* **Offline first**: jobs saved without signal queue on the device and upload when it returns.\n* **CSV export** per trade or for everything.\n\n## Engineering notes\nReact 19 and Vite, Tailwind 4, Supabase Postgres, Firebase Hosting, and a Capacitor shell for the phone. Pure job-mapping logic was moved out of the UI into a tested module after early bugs came from code that could not be tested, and the verification script is read-only by rule: the build fails if it contains a write call.",
       "technologies": [
-        "JavaScript",
-        "Firebase",
-        "Responsive Design",
-        "Progressive Web App"
+        "React 19",
+        "Vite",
+        "Tailwind CSS 4",
+        "Supabase (Postgres)",
+        "Firebase Hosting",
+        "Capacitor",
+        "Offline queue",
+        "Responsive Design"
       ],
       "impact": [
-        "Covers four distinct trades in a single operational tool",
+        "Covers four distinct trades in one operational tool",
         "Designed for one-handed outdoor use rather than adapted from a desktop layout",
-        "Deployed and in real use"
+        "Keeps working without signal and syncs when it returns",
+        "In daily use by a real business"
       ],
-      "links": {
-        "demo": "https://hustlesync-3665b.web.app"
-      },
+      "links": {},
       "businessContext": "A single-truck operation running four trades had no shared view of jobs or invoices across them.",
       "challenge": "Build something genuinely usable mid-job, outdoors, one-handed — not a desktop tool made smaller.",
       "scope": [
-        "Job tracking across four trades",
-        "Invoice capture and status",
-        "Mobile-first interface built for outdoor glare and one-handed use",
-        "Firebase hosting and data"
+        "Per-trade job capture",
+        "GPS address capture",
+        "Delivered/paid two-step tracking and invoices",
+        "Offline queue and CSV export",
+        "Capacitor mobile shell"
       ]
     },
     {
       "id": "wagegate-h1b-wage-checker",
       "title": "WageGate: H1B Prevailing Wage Checker",
       "subtitle": "Chrome extension putting official BLS wage levels on any job posting",
-      "category": "Independent Project",
+      "category": "Job Search Tooling",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Released",
       "date": "2026-03-16",
       "summary": "A Chrome extension that checks H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see where the salary falls on the H1B wage scale using official BLS OES data.",
-      "content": "# WageGate\n\nA Chrome extension that lets you check H1B prevailing wage levels for any job title on **any** website — LinkedIn, Indeed, Glassdoor, ZipRecruiter, a company careers page, anywhere.\n\nHighlight a job title, right-click, and see immediately where a salary falls on the H1B wage scale, using official **BLS OES** data.\n\n## Why build it\nFor anyone who needs sponsorship, the prevailing wage level is one of the most consequential numbers in a job posting, and it is almost never shown. The data is public but awkward to query mid-search. This puts it one right-click away, in context, on whatever site the posting happens to live on.\n\n## Approach\nRather than scraping or integrating with specific job boards — which breaks constantly — it works from the selected text on any page, so it does not care how a site is structured or when that structure changes.",
+      "content": "# WageGate\n\nA Chrome extension that checks H1B prevailing wage levels for any job title on **any** website: LinkedIn, Indeed, Glassdoor, ZipRecruiter, a company careers page, anywhere.\n\nHighlight a job title, right-click, and see where a salary falls on the Level 1 to 4 scale using official **BLS OES** data.\n\n## Why build it\nFor anyone who needs sponsorship, the prevailing wage level is one of the most consequential numbers in a posting, and it is almost never shown. The data is public but awkward to query mid-search.\n\n## Approach\n* **Works from selected text**, not from scraping specific job boards, so it does not break when a site changes its markup.\n* **Fuzzy title matching** maps messy selections such as \"Sr. Data Scientist (Remote) - NYC\" to the right SOC occupation code.\n* **A companion web app** shows the Level 1 to 4 thresholds at state and metro-area level, with geocoding and a fallback to state-adjusted national estimates when the BLS API rate-limits.",
       "technologies": [
         "JavaScript",
         "Chrome Extension APIs",
@@ -1580,27 +1586,29 @@ export const profile: Profile = {
         "Site-structure independent, so it does not break when job boards change their markup"
       ],
       "links": {
-        "repo": "https://github.com/dreamerskymaster/wagegate-extension"
+        "repo": "https://github.com/dreamerskymaster/wagegate-extension",
+        "demo": "https://wagegate.onrender.com/"
       },
       "businessContext": "H1B prevailing wage level materially affects sponsorship viability, but is never displayed alongside the job posting it applies to.",
       "challenge": "Make public wage data usable in context without depending on any individual job board's markup.",
       "scope": [
         "Right-click lookup from selected text on any page",
-        "BLS OES prevailing wage level mapping",
-        "Works across LinkedIn, Indeed, Glassdoor and arbitrary career pages"
+        "Fuzzy title to SOC code matching",
+        "BLS OES Level 1 to 4 thresholds by state and metro area",
+        "Companion web app with rate-limit fallback"
       ]
     },
     {
       "id": "half-marathon-pace-simulator",
       "title": "Half Marathon Pace Simulator",
-      "subtitle": "Modelling whether a goal pace is physiologically plausible",
-      "category": "Independent Project",
+      "subtitle": "Is the weekly pace improvement a training plan needs actually safe?",
+      "category": "Personal Tools",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-09-30",
-      "summary": "An interactive single-file visualiser that models the mathematical and physiological feasibility of half marathon pacing goals, built with zero build tooling — no Node runtime, no bundler, one HTML file.",
-      "content": "# Half Marathon Pace Simulator\n\nAn interactive, responsive single-file training visualiser that models the mathematical and **physiological** feasibility of half marathon pacing goals.\n\n## The question it answers\nNot \"what splits hit my target time\" — any calculator does that — but whether a target is plausible given the physiology behind it, and where a plan quietly assumes something the body will not deliver.\n\n## Architecture\nVanilla JavaScript, Tailwind via CDN and Chart.js via CDN, with **zero build tooling and no Node runtime**. The entire thing is one self-contained HTML file.\n\nThat is a deliberate choice: a tool like this should still open and work in five years without a dependency install, a lockfile resolution, or a toolchain that has since moved on.",
+      "summary": "An interactive single-file visualiser that works out how much faster a runner must get each week to hit a half marathon goal, and flags whether that rate is safe, aggressive or high-risk using rule-of-thumb adaptation thresholds. Zero build tooling: one HTML file.",
+      "content": "# Half Marathon Pace Simulator\n\nAn interactive, single-file training visualiser for a half marathon goal.\n\n## The question it answers\nNot \"what splits hit my target time\" (any calculator does that) but **how much faster the runner has to get every week** to reach it, and whether that rate is reasonable.\n\n## The model\n* Target pace = goal time / 13.1094 miles.\n* Required weekly improvement = (current long-run pace - target pace) / weeks to race.\n* Up to 5 seconds per mile per week is treated as a safe progression, 5 to 8 as aggressive, and more than 8 as high injury risk, with a suggestion to extend the timeline.\n* Sliders cover 5 to 20 weeks and goals from 110 to 160 minutes; the chart redraws as they move.\n\nThe thresholds are rule-of-thumb guidance, shown as such, not a physiological simulation.\n\n## Architecture\nVanilla JavaScript with Tailwind and Chart.js from a CDN, **no build step and no Node runtime**: one HTML file that should still open in five years.",
       "technologies": [
         "Vanilla JavaScript",
         "Chart.js",
@@ -1630,13 +1638,13 @@ export const profile: Profile = {
       "id": "srikanth-consulting-site",
       "title": "Consulting Practice Website",
       "subtitle": "Marketing site for a campus-to-corporate and HR advisory practice",
-      "category": "Client Work",
+      "category": "Web Development",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-10-16",
       "summary": "A marketing site for a campus-to-corporate, POSH, coaching and HR advisory practice, built in plain HTML, CSS and JavaScript with no framework, no build step and no dependencies.",
-      "content": "# Consulting Practice Website\n\nMarketing site for a campus-to-corporate, POSH, coaching and HR advisory practice, covering the twelve-week Mindful Professional 360 curriculum, placement readiness for colleges, and graduate trainee bootcamps for corporates.\n\n## Deliberately boring technology\nPlain HTML, CSS and JavaScript. **No framework, no build step, no dependencies.**\n\nFor a brochure site maintained by a non-developer, that is the right call: nothing to upgrade, nothing to break on a dependency bump, and a page that can be edited by hand years from now. Hosted on Cloudflare Pages, where a push publishes.\n\n## Scope\nSeparate journeys for the two audiences that buy differently — colleges buying placement readiness, and corporates buying graduate trainee programmes — alongside the programme curriculum and third-party recommendations.",
+      "content": "# Consulting Practice Website\n\nMarketing site for a people-advisory practice with four practice areas: campus-to-corporate readiness (including the twelve-week Mindful Professional 360 programme), safe workplaces and POSH compliance, leadership and growth coaching, and advice-only employee-benefits consulting. Colleges and corporates get separate journeys because they buy differently.\n\n## Deliberately boring technology\nPlain HTML, CSS and JavaScript. **No framework, no build step, no dependencies.** For a site whose owner is not a developer, that means nothing to upgrade and nothing to break.\n\n## Found by people and by AI assistants\n* JSON-LD for the person, the professional service (practices as offer catalogues), the contact page and FAQs. FAQ markup must match the visible FAQ text.\n* Generated `llms.txt` and `llms-full.txt` so AI assistants can read every public page as text.\n* An IndexNow ping after each deploy.\n\n## Accessibility and compliance\nEvery text and surface colour pair checked to WCAG AA 4.5:1 in both light and dark themes. The enquiry form has a required consent box and a spam honeypot, and the privacy notice names the services that handle enquiries.\n\n## A deployment lesson\nThe hosting project was Git-connected and built from the repository root, so a merge once published internal notes alongside the site. Deploys now go through a script that publishes a clean copy without documentation or tools, then checks the pages.",
       "technologies": [
         "HTML",
         "CSS",
@@ -1645,7 +1653,8 @@ export const profile: Profile = {
       ],
       "impact": [
         "Zero dependencies, so nothing can break from an upgrade",
-        "Push-to-publish on Cloudflare Pages with no build step",
+        "Structured data and llms.txt for search engines and AI assistants",
+        "WCAG AA contrast in both themes",
         "Separate conversion paths for college and corporate audiences"
       ],
       "links": {
@@ -1654,46 +1663,52 @@ export const profile: Profile = {
       "businessContext": "An advisory practice selling to two very different buyers — colleges and corporates — needed a credible web presence that would not require a developer to maintain.",
       "challenge": "Build something maintainable by a non-developer, indefinitely, with no toolchain.",
       "scope": [
-        "Home and programme pages",
-        "Dedicated college and corporate journeys",
-        "Recommendations and credibility content",
-        "Cloudflare Pages deployment"
+        "Home, practice and programme pages",
+        "College and corporate journeys",
+        "Structured data, sitemap, llms.txt and IndexNow",
+        "Accessibility and legal pass",
+        "Clean-copy deploy script for Cloudflare Pages"
       ]
     },
     {
       "id": "vanna-reverie-art-portfolio",
       "title": "Vanna Reverie — Art Portfolio",
       "subtitle": "A gallery site whose owner publishes by dropping files in Google Drive",
-      "category": "Client Work",
+      "category": "Web Development",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-10-22",
       "summary": "A static art portfolio whose gallery is generated by GitHub Actions directly from the artist's Google Drive folder, so she publishes new work by adding files to Drive rather than touching the site.",
-      "content": "# Vanna Reverie\n\nAn art portfolio site. Static HTML, CSS and JavaScript, with no build step on the server.\n\n## The part that matters\nThe gallery is **generated from the artist's own Google Drive folder**, which the build only ever reads. She adds a painting to Drive; the site picks it up.\n\nThat removes the usual failure mode of a portfolio built for someone else: it going stale the moment the developer stops maintaining it. There is no CMS to learn, no admin login, no deploy step — she works in the tool she already uses, and publishing is a side effect.\n\nCloudflare Pages is connected to the repository, so every push to main publishes.\n\n## Why read-only matters\nThe build has read access to Drive and nothing more. The source of truth stays with the artist, and the pipeline cannot damage it.",
+      "content": "# Vanna Reverie\n\nAn art portfolio site. Static HTML, CSS and JavaScript, with no build step on the server.\n\n## The part that matters\nThe gallery is **generated from the artist's own Google Drive folder**, which the pipeline only ever reads. She adds a painting to Drive; within about 20 minutes it is on the site. No CMS, no admin login, no deploy step.\n\n## Making the sync reliable\n* GitHub's scheduled triggers fired only every four to eight hours, so each sync run re-dispatches the next one, giving a steady 20-minute cycle with an hourly backup trigger.\n* Files are identified by name plus MD5. Before that fix, the sync dropped and re-added duplicate names on every run, about 70 bot commits a day; now it commits only when Drive actually changes.\n* The build cache is keyed by MD5, so unchanged images are never reprocessed.\n\n## Certificates of authenticity\nEach artwork gets a numbered certificate with a printable A4 layout and a QR code. `/verify/<number>` resolves through static redirects up to the hosting platform's rule limit, with a catch-all beyond it, and the old domain 301s to the new one so printed QR codes keep working.\n\n## Quality\nWCAG AA contrast (axe contrast failures cut from 13 to 0), visible focus states, and automated tests: 98 Python tests, 60 real-browser checks at phone, tablet and laptop sizes, and 49 shop cases, run in CI on every push. An online shop (admin, signed shipping quotes, magic-link sign-in) is built and merged but not yet live.",
       "technologies": [
         "HTML",
         "CSS",
         "JavaScript",
+        "Python",
         "GitHub Actions",
         "Google Drive API",
-        "Cloudflare Pages"
+        "Cloudflare Pages",
+        "Pages Functions + D1",
+        "Puppeteer"
       ],
       "impact": [
         "Artist publishes by adding files to Google Drive, with no CMS and no deploy step",
-        "Build has read-only access, so the source of truth cannot be damaged by the pipeline",
-        "Push-to-publish via Cloudflare Pages"
+        "New work appears within about 20 minutes",
+        "Every artwork has a verifiable certificate of authenticity",
+        "Read-only pipeline access, so the source of truth cannot be damaged"
       ],
       "links": {
-        "demo": "https://mah-artworks.pages.dev"
+        "demo": "https://vanna-reverie.pages.dev"
       },
       "businessContext": "A portfolio built for someone else goes stale the moment its developer stops maintaining it. The owner needed to publish without involving one.",
       "challenge": "Make publishing a side effect of the artist's existing workflow rather than a new system to learn.",
       "scope": [
-        "Static gallery site",
-        "Automated image pipeline from Google Drive",
-        "GitHub Actions build",
-        "Cloudflare Pages push-to-publish"
+        "Static gallery and category pages",
+        "Drive-to-site sync with MD5 identity",
+        "Certificates of authenticity with QR verification",
+        "Accessibility pass and browser test suite",
+        "Footer API (view counter, subscribe/unsubscribe)"
       ]
     },
     {
