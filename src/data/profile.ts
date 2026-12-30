@@ -174,12 +174,12 @@ export const profile: Profile = {
       "period": "Aug 2024 – June 2026",
       "gpa": "3.90 / 4.0",
       "courses": [
-        "Manufacturing Process Design Engineering",
+        "Manufacturing Methods and Processes",
         "Digital Manufacturing",
-        "Intelligent Manufacturing",
         "Lean Concepts and Applications",
-        "Simulation Analysis (Simio)",
-        "MLOps & Scalable Engineering"
+        "Human Performance",
+        "Engineering Project Management",
+        "MLOps"
       ],
       "highlights": [
         "Specialization in scale-up to controlled production, SPC, and digital manufacturing",
@@ -239,12 +239,12 @@ export const profile: Profile = {
     },
     {
       "company": "Northeastern University",
-      "role": "Teaching Assistant - IE4350/4351",
+      "role": "Teaching Assistant - IE 4530/4531",
       "location": "Boston, MA",
       "start": "Jan 2026",
       "end": "Apr 2026",
       "bullets": [
-        "# Teaching Assistant - IE4350/4351",
+        "# Teaching Assistant - IE 4530/4531",
         "Supporting undergraduate students in Industrial Engineering courses, focusing on core engineering principles and practical applications.",
         "## Key Responsibilities",
         "*   **Academic Mentorship**: Providing hands-on guidance during laboratory sessions and office hours.",
@@ -292,7 +292,7 @@ export const profile: Profile = {
       "end": "Apr 2025",
       "bullets": [
         "# Teaching Assistant - IE7215",
-        "In this role, I supported the instruction of the graduate-level course IE7215: Simulation and Modeling.",
+        "In this role, I supported the instruction of the graduate-level course IE 7215: Simulation Analysis.",
         "## Key Responsibilities",
         "*   **Academic Support**: Guided students through the theoretical and practical aspects of system simulation using Simio.",
         "*   **Technical Guidance**: Provided hands-on assistance with industry-standard simulation software and bottleneck analysis.",
@@ -1188,36 +1188,64 @@ export const profile: Profile = {
     {
       "id": "connecting-rod-assembly",
       "title": "Manufacturing Line Optimization (Simio)",
-      "subtitle": "Discrete-Event Simulation & Dynamic Buffer Management",
+      "subtitle": "Simio and Factory Physics study of a connecting-rod machining line",
       "category": "Northeastern University",
       "timeline": "Oct 2024 - Dec 2024",
       "status": "Completed",
-      "summary": "Discrete-event simulation and Smart Cell line balancing at Northeastern University; cut cycle time by 18.4% and raised throughput from 7,800 to 9,800 units through dynamic buffer management.",
-      "content": "# Manufacturing Line Optimization (Simio)\n\n## Overview\nLed discrete-event simulation and line balancing for high-volume automotive manufacturing, optimizing buffer allocations and worker assignments using Simio Professional and Smart Cell IoT concepts.\n\n## Key Improvements\n1.  **Increased Throughput**: Raised daily throughput from 7,800 to 9,800 units (+25.6%) through dynamic buffer management.\n2.  **Cycle Time Reduction**: Cut cycle time by 18.4% through bottleneck optimization and balanced line sequencing.\n3.  **Machine Availability**: Improved overall availability by 11% using condition-based monitoring.\n4.  **Maintenance Excellence**: Decreased Mean Time To Repair (MTTR) by 33%.\n\n## Technical Implementation\n*   **Simio Simulation**: Built discrete-event simulation models to test line-balancing and dynamic buffer strategies prior to physical re-tooling.\n*   **IoT Smart Cell Dashboard**: Designed production monitoring concepts integrated with Limble CMMS to track equipment uptime and cycle variances.\n*   **Predictive Maintenance**: Modeled reliability curves to guide condition-based maintenance, reducing defect rates.\n\n## Iterations & Lessons Learned\nWhen the Simio simulation model was compared against production data, there was an initial gap between predicted and actual performance. The simulation initially underestimated operator variability and stochastic micro-stoppages that do not appear in equipment error logs. Recalibrating the model with empirical reliability distributions (actual MTBF/MTTR) proved that simulation models are only as robust as their input assumptions, making early shop-floor ground-truth validation essential.",
-      "technologies": ["Simio", "IoT", "MATLAB", "Python", "Limble CMMS", "Predictive Maintenance", "Process Optimization", "DOE"],
+      "summary": "Team course project (IE 6300, Fall 2024) that modeled a seven-station connecting-rod machining line in Simio and used Little's Law, VUT and CONWIP analysis to size buffers and test a predictive-maintenance scenario. Simulated results: 15-20% shorter cycle time, 8-10% higher machine availability, and total buffer size resized from 7,800 to 9,800 rods.",
+      "content": "# Manufacturing Line Optimization (Simio)\n\n## Overview\nA team course project for IE 6300 Manufacturing Methods and Processes (Fall 2024). A two-wheeler engine plant could run only two of its four engine assembly lines because the upstream connecting-rod machining line could not keep up. We modeled the rod line in Simio and used Factory Physics to find where it lost capacity and how much buffer it needed.\n\n## The line\nSeven stations: laser marking, double disc grinding, honing, washing, fine boring, auto grading and pin press. Cycle times ranged from 2.5 to 6.5 minutes per rod, and a rod spent 194.4 minutes in the line against 29.4 minutes of actual processing.\n\n## Method\n- **Bottlenecks:** throughput per station from Little's Law (WIP = TH x CT); honing and fine boring came out as the constraints.\n- **Variability:** Kingman (VUT) charts before and after the proposed changes.\n- **Buffers:** buffer sizes from Little's Law with a demand factor for peaks (for honing, 6 rods rising to 7.2 at 20% extra demand), and a CONWIP closed-loop model to compare against push.\n- **Maintenance:** MTTR and MTBF from the plant's breakdown history, and a proposed IoT condition-monitoring model to replace manual check sheets.\n- **Simulation:** baseline and optimized scenarios in Simio.\n\n## Results (simulated)\n- Total buffer size resized from 7,800 to 9,800 rods through dynamic buffer management (the report also calls this the WIP level).\n- Cycle time 15 to 20% shorter across stations, with honing improving most.\n- Overall machine availability up about 8 to 10%; honing from 75% to 86%.\n- Proposed maintenance targets: MTTR from 0.375 h to 0.25 h, MTBF at honing from 8,641 h to 9,000 h.\n\n## Limits\nThese are simulation and proposal results for a course, not measured changes on the line. The model's inputs (cycle times, breakdown intervals, repair times) came from plant records.",
+      "technologies": [
+        "Simio",
+        "Discrete-Event Simulation",
+        "Factory Physics",
+        "Little's Law",
+        "CONWIP",
+        "VUT (Kingman) Analysis",
+        "MTTR/MTBF Analysis",
+        "Excel"
+      ],
       "impact": [
-        "Cut cycle time by 18.4% through bottleneck optimization",
-        "Raised throughput from 7,800 to 9,800 units (+25.6%) via dynamic buffer management",
-        "Decreased MTTR by 33% using predictive maintenance protocols",
-        "Improved machine availability by 11% with IoT condition monitoring"
+        "Simulated 15-20% shorter cycle time across stations",
+        "Resized buffers with Little's Law: total buffer size 7,800 to 9,800 rods (simulated)",
+        "Simulated 8-10% higher machine availability; honing 75% to 86%",
+        "Proposed maintenance targets: MTTR 0.375 h to 0.25 h"
       ],
       "links": {},
-      "businessContext": "Need to maximize throughput and minimize downtime on a high-volume manufacturing line without capital-intensive line re-designs.",
+      "businessContext": "Only two of four engine assembly lines could run because the upstream connecting-rod machining line could not supply enough rods.",
       "challenge": "Validating complex line-balancing and buffer management improvements before causing costly physical disruptions.",
-      "scope": ["Simio discrete-event simulation modeling", "Dynamic buffer allocation", "Bottleneck and cycle time analysis", "Maintenance strategy overhaul"],
+      "scope": [
+        "Simio discrete-event model of 7 stations",
+        "Little's Law bottleneck and buffer sizing",
+        "VUT and CONWIP analysis",
+        "MTTR/MTBF and maintenance strategy",
+        "Proposed IoT condition-monitoring model"
+      ],
       "technicalSolution": {
-        "simulation": ["Simio Professional 3D discrete-event modeling"],
-        "hardware": ["IoT Smart Cell monitoring integrated with Limble CMMS"]
+        "simulation": [
+          "Simio discrete-event model, baseline vs optimized scenario"
+        ],
+        "analysis": [
+          "Little's Law bottleneck and buffer sizing",
+          "Kingman VUT charts",
+          "CONWIP practical-worst-case throughput"
+        ],
+        "maintenance": [
+          "MTTR/MTBF from breakdown history",
+          "Proposed IoT condition-monitoring model"
+        ]
       },
       "quantifiedResults": {
-        "Throughput Increase": "7,800 → 9,800 units/day (+25.6%)",
-        "Cycle Time Reduction": "18.4%",
-        "MTTR Reduction": "33%",
-        "Machine Availability": "+11%"
+        "Total buffer size (simulated)": "7,800 to 9,800 rods",
+        "Cycle Time (simulated)": "15-20% lower",
+        "Machine Availability (simulated)": "+8-10% (honing 75% to 86%)",
+        "MTTR (proposed)": "0.375 h to 0.25 h"
       },
-      "images": ["/projects/connecting-rod-assembly.webp"],
+      "images": [
+        "/projects/connecting-rod-assembly.webp"
+      ],
       "recognition": [],
-      "date": "2024-12-01"
+      "date": "2024-12-01",
+      "teamSize": "Team of 4"
     },
     {
       "id": "f1-race-strategy-predictor",
@@ -1225,19 +1253,53 @@ export const profile: Profile = {
       "subtitle": "End-to-End ML Pipeline for Formula 1 Race Strategy Prediction",
       "category": "Northeastern — IE 7374 MLOps",
       "timeline": "Spring 2026",
-      "teamSize": "Team of 6",
-      "status": "In Progress",
       "summary": "Building an end-to-end MLOps pipeline for predicting Formula 1 race strategies based on driver profiles, historical performance data, and race conditions. Deployed on Google Cloud Platform with Vertex AI for model training and serving.",
-      "content": "# F1 Race Strategy Predictor\n\n## Overview\nThis MLOps class project builds a complete machine learning pipeline for predicting F1 race strategies. The system ingests historical race data, driver profiles, and real-time race conditions to recommend optimal pit stop timing, tire compound selection, and defensive/offensive strategies.\n\n## Current Status\nCurrently in the ML modeling phase — building and training prediction models on GCP Vertex AI.\n\n## Technical Architecture\n- **Data Pipeline**: Ingestion of historical F1 data (Ergast API, FastF1)\n- **Feature Engineering**: Driver profiles, track characteristics, weather conditions\n- **Model Training**: Vertex AI managed training with hyperparameter tuning\n- **Deployment**: GCP-hosted prediction endpoints\n- **Monitoring**: Model performance tracking and drift detection\n\n\n## My Role\nWithin the 6-person team, I own the frontend development and the conversational AI chatbot interface. I built the user-facing dashboard where race engineers interact with strategy predictions, and developed the chatbot that lets users query the model in natural language to explore what-if scenarios (e.g., \"What happens if we pit on Lap 22 instead of Lap 25?\"). This combines my React frontend skills with prompt engineering for the prediction API layer.",
-      "technologies": ["Python", "Google Cloud Platform", "Vertex AI", "MLOps", "Machine Learning", "Docker", "CI/CD"],
-      "impact": ["End-to-end ML pipeline from data ingestion to model serving", "Driver profile-based strategy prediction", "GCP Vertex AI deployment", "Currently in ML modeling phase"],
+      "content": "# F1 Race Strategy Predictor\n\n## Overview\nThis MLOps class project builds a complete machine learning pipeline for predicting F1 race strategies. The system ingests historical race data, driver profiles, and real-time race conditions to recommend optimal pit stop timing, tire compound selection, and defensive/offensive strategies.\n\n## Current Status\nCurrently in the ML modeling phase — building and training prediction models on GCP Vertex AI.\n\n## Technical Architecture\n- **Data Pipeline**: Ingestion of historical F1 data (Ergast API, FastF1)\n- **Feature Engineering**: Driver profiles, track characteristics, weather conditions\n- **Model Training**: Vertex AI managed training with hyperparameter tuning\n- **Deployment**: GCP-hosted prediction endpoints\n- **Monitoring**: Model performance tracking and drift detection",
+      "technologies": [
+        "Python",
+        "Google Cloud Platform",
+        "Vertex AI",
+        "MLOps",
+        "Machine Learning",
+        "Docker",
+        "CI/CD"
+      ],
+      "impact": [
+        "End-to-end ML pipeline from data ingestion to model serving",
+        "Driver profile-based strategy prediction",
+        "GCP Vertex AI deployment",
+        "Currently in ML modeling phase"
+      ],
       "links": {},
       "businessContext": "F1 teams make split-second strategy decisions worth millions. ML-driven predictions can provide data-backed recommendations faster than human analysis.",
       "challenge": "Build a production-grade MLOps pipeline that can ingest real-time race data, train models, and serve predictions with low latency.",
-      "scope": ["Historical data pipeline", "Feature engineering", "Model training on Vertex AI", "API deployment", "Monitoring dashboard"],
-      "technicalSolution": {"pipeline": ["GCP Vertex AI Pipelines", "Docker containerized training", "Automated retraining"], "modeling": ["Gradient Boosted Trees", "Neural Networks", "Ensemble Methods"]},
-      "quantifiedResults": {"Status": "ML Modeling Phase", "Team": "6 members", "Platform": "GCP Vertex AI"},
-      "images": ["/projects/f1-strategy.webp"],
+      "scope": [
+        "Historical data pipeline",
+        "Feature engineering",
+        "Model training on Vertex AI",
+        "API deployment",
+        "Monitoring dashboard"
+      ],
+      "technicalSolution": {
+        "pipeline": [
+          "GCP Vertex AI Pipelines",
+          "Docker containerized training",
+          "Automated retraining"
+        ],
+        "modeling": [
+          "Gradient Boosted Trees",
+          "Neural Networks",
+          "Ensemble Methods"
+        ]
+      },
+      "quantifiedResults": {
+        "Status": "ML Modeling Phase",
+        "Team": "6 members",
+        "Platform": "GCP Vertex AI"
+      },
+      "images": [
+        "/projects/f1-strategy.webp"
+      ],
       "recognition": [],
       "date": "2026-02-01"
     },
@@ -1247,19 +1309,55 @@ export const profile: Profile = {
       "subtitle": "Quantifying Mental Fatigue Effects and Role of AI Assistance",
       "category": "Northeastern — IE 6500 Human Performance",
       "timeline": "Spring 2026",
-      "teamSize": "Research Team",
-      "status": "In Progress",
-      "summary": "Research project investigating how mental fatigue from sustained visual inspection tasks degrades defect detection performance in manufacturing quality control, and evaluating whether AI-assisted inspection systems can mitigate vigilance decrement effects.",
-      "content": "# Vigilance Decrement in Visual Inspection\n\n## Overview\nThis research investigates the well-documented phenomenon of vigilance decrement — the decline in detection performance during sustained monitoring tasks — specifically in manufacturing visual inspection contexts.\n\n## Research Questions\n1. How does sustained visual inspection affect defect detection accuracy over time?\n2. Can AI-assisted inspection tools mitigate the cognitive fatigue effects?\n3. What is the optimal human-AI teaming model for quality inspection?\n\n## Methodology\n- Experimental design with control and AI-assisted groups\n- Eye-tracking and reaction time measurements\n- Statistical analysis of participant response data\n- Comparison of human-only vs. AI-augmented inspection performance\n\n\n## My Role\nI am responsible for designing and building the experimental data collection form, developing the analysis pipeline that processes participant response data, and creating the visual presentation of results. This spans from survey/form design through statistical analysis (Python) to the final research output that quantifies how inspection accuracy degrades over time and whether AI assistance measurably reduces that degradation.",
-      "technologies": ["Human Factors Engineering", "Statistical Analysis", "AI-Assisted Quality Control", "Experimental Design", "Python", "Data Analysis"],
-      "impact": ["Quantifying fatigue effects on inspection accuracy", "Evaluating AI assistance for quality control", "Manufacturing human factors research", "Bridging quality engineering and cognitive science"],
+      "teamSize": "Team of 3",
+      "status": "Completed",
+      "summary": "Team study for IE 6500 Human Performance (Spring 2026) testing whether AI cues help or hurt human visual inspection over a sustained task. I built the web experiment platform, wrote the methods and ran the analysis. Preliminary results (N = 30): unassisted inspectors detected defects more sensitively than AI-assisted ones (d' 3.65 vs 2.79, p = .004).",
+      "content": "# Vigilance Decrement in Visual Inspection\n\n## Overview\nA team study for IE 6500 Human Performance (Spring 2026). Inspectors lose detection performance during long, repetitive inspection. We asked whether an AI cue helps people keep their accuracy over a sustained task or quietly makes them worse.\n\n## Design\n- **2 x 3 mixed design:** AI-assisted vs unassisted (between subjects) across early, middle and late time blocks (within subjects).\n- **Task:** binary defect / no-defect judgments on steel surface images from the NEU Surface Defect Database.\n- **AI condition:** a simulated assistant that draws a bounding box and a confidence score, deliberately calibrated to 85% accuracy so it is helpful but not perfect.\n- **Measures:** Signal Detection Theory (d' sensitivity, criterion), response time, NASA-TLX workload and the Karolinska Sleepiness Scale.\n- **Power:** a priori G*Power analysis gave a minimum of 44 participants; target 50.\n\n## My role\nI built the web experiment platform (Next.js 14 on Vercel with a Supabase database), wrote the research methods, and ran the data analysis and figures, which I also presented.\n\n## Preliminary results (N = 30)\n- Unassisted participants were more sensitive than AI-assisted ones: d' 3.65 vs 2.79 (p = .004, Cohen's d = -1.15).\n- Accuracy did not differ significantly (96.4% vs 92.5%, p = .119).\n- AI-assisted participants answered 302 ms slower on average (not significant).\n- No significant difference in NASA-TLX workload.\n\n## What it suggests\nThe AI cue did not help as hypothesized. It added processing time and may have pulled people toward over-reliance on a tool they knew was imperfect. These results are preliminary and below the target sample size.",
+      "technologies": [
+        "Experimental Design (2x3 mixed)",
+        "Signal Detection Theory",
+        "NASA-TLX",
+        "Python (scipy, statsmodels, pingouin)",
+        "Next.js",
+        "Supabase",
+        "Vercel",
+        "G*Power"
+      ],
+      "impact": [
+        "Built the web experiment platform used to collect all participant data",
+        "Preliminary (N = 30): manual d' 3.65 vs AI-assisted 2.79, p = .004",
+        "AI-assisted participants answered 302 ms slower on average (n.s.)",
+        "Evidence that an imperfect AI cue can reduce inspector sensitivity"
+      ],
       "links": {},
-      "businessContext": "Visual inspection remains critical in manufacturing quality control, but human inspectors suffer from vigilance decrement after 20-30 minutes. Understanding and mitigating this could prevent costly defect escapes.",
+      "businessContext": "Visual inspection is still a core quality-control step, but vigilance research going back to Mackworth (1948) shows detection degrading within about 30 minutes of continuous monitoring.",
       "challenge": "Design rigorous experiments to quantify vigilance decrement and measure the effectiveness of AI assistance in real manufacturing inspection scenarios.",
-      "scope": ["Literature review on vigilance decrement", "Experimental protocol design", "Data collection and analysis", "AI assistance evaluation"],
-      "technicalSolution": {"research": ["Controlled experiments", "Eye-tracking analysis", "Signal detection theory"], "analysis": ["ANOVA", "Regression modeling", "Effect size estimation"]},
-      "quantifiedResults": {"Status": "Active Research", "Domain": "Human Performance + AI"},
-      "images": ["/projects/vigilance-research.webp"],
+      "scope": [
+        "Literature review on vigilance decrement",
+        "Experimental protocol design",
+        "Data collection and analysis",
+        "AI assistance evaluation"
+      ],
+      "technicalSolution": {
+        "experiment": [
+          "Web task in Next.js 14 on Vercel with Supabase PostgreSQL",
+          "Simulated AI cue: bounding box and confidence, calibrated to 85% accuracy"
+        ],
+        "analysis": [
+          "Signal Detection Theory (d', criterion)",
+          "Independent t-tests; planned 2x3 mixed ANOVA and moderation",
+          "NASA-TLX and Karolinska Sleepiness Scale"
+        ]
+      },
+      "quantifiedResults": {
+        "Participants (preliminary)": "30 of 50 target",
+        "Sensitivity d' (manual vs AI)": "3.65 vs 2.79, p = .004",
+        "Accuracy (manual vs AI)": "96.4% vs 92.5%, n.s.",
+        "Response time": "AI-assisted 302 ms slower, n.s."
+      },
+      "images": [
+        "/projects/vigilance-research.webp"
+      ],
       "recognition": [],
       "date": "2026-02-01"
     },
@@ -1269,50 +1367,54 @@ export const profile: Profile = {
       "subtitle": "Comparative Analysis of Control Strategies for Precision Manufacturing",
       "category": "Research",
       "timeline": "2021-2022",
-      "teamSize": "Research Team",
+      "teamSize": "Team of 3 (first author)",
       "status": "Published",
-      "summary": "Comprehensive MATLAB simulation study comparing Bang Bang, PID, and LQR control strategies for EDM (Electrical Discharge Machining) controllers, achieving 15-20% precision improvement.",
-      "content": "# EDM Controllers Study - MATLAB Simulation Analysis\n\n## Overview\nThis comprehensive research project focused on optimizing control strategies for Electrical Discharge Machining (EDM) systems through advanced MATLAB simulation analysis. The study compared three distinct control methodologies - Bang Bang, PID, and LQR controllers - to determine the most effective approach for precision machining applications.\n\n## Key Findings\n*   **Precision**: LQR controller demonstrated superior performance with 15-20% improvement in machining precision.\n*   **Stability**: PID controller showed optimal results for standard machining operations.\n*   **Efficiency**: Validated the trade-offs between energy efficiency and machining speed for different control strategies.\n\n\n## My Role\nI developed the core MATLAB logic for all three controller models (Bang Bang, PID, and LQR), translated the mathematical models into working Simulink simulations, and integrated the simulation with real-time hardware to validate the controllers against physical EDM process parameters. The end-to-end pipeline from theoretical modeling to hardware-in-the-loop validation was my primary contribution.",
+      "summary": "Final-year team project (first author, IJRASET 2022) comparing Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining, using a MATLAB/Simulink process model and a tabletop dry-EDM prototype. In simulation LQR held the gap at the lowest control voltage (22.5 V vs 48.5 V PID and 70 V Bang-Bang) but took longest to reach it.",
+      "content": "# EDM Controllers Study: Bang-Bang vs PID vs LQR\n\n## Overview\nMy B.Tech final-year project at SRM (team of three, published with me as first author in IJRASET, July 2022). In electrical discharge machining the electrode must hold a precise spark gap above the workpiece. We compared three ways to control that gap.\n\n## What we built\n- **Process model in MATLAB/Simulink:** mean gap voltage block, breakdown (ignition delay) block, and a second-order transfer function of the NEMA 23 step-servo that drives the electrode.\n- **Controllers:** Bang-Bang, PID tuned with Ziegler-Nichols, and a state-space LQR.\n- **Tabletop dry-EDM prototype:** Arduino Uno, TB6600 driver, NEMA 23 step-servo on a lead screw, current sensing, and a brass tool that machined a cavity in mild steel. Bang-Bang and PID were run on the prototype; LQR was evaluated in simulation.\n\n## Findings (simulation)\n| | Bang-Bang | PID | LQR |\n|---|---|---|---|\n| Spark-gap voltage | 70 V | 48.5 V | 22.5 V |\n| Time to optimal gap | 0.8 μs | 1.3 μs | 3.4 μs |\n\nLQR held the gap at the lowest control voltage but took the longest to reach it; Bang-Bang was fast but erratic. The paper recommends LQR for its controllability and noise resistance.",
       "technologies": [
         "MATLAB",
-        "Control Systems",
-        "Simulation",
+        "Simulink",
         "PID Control",
-        "LQR Control"
+        "LQR Control",
+        "State-Space Modeling",
+        "Arduino Uno",
+        "Stepper/Servo Motion Control"
       ],
       "impact": [
-        "15-20% precision improvement",
-        "Validated LQR superiority",
-        "Published research findings"
+        "Published in IJRASET Vol 10 Issue VII, July 2022 (first author)",
+        "Simulated spark-gap voltage: 70 V Bang-Bang, 48.5 V PID, 22.5 V LQR",
+        "Bang-Bang and PID run on a tabletop dry-EDM prototype cutting mild steel"
       ],
       "links": {
-        "paper": "https://www.academia.edu/85356749/Comparison_between_Bang_Bang_PID_and_LQR_Controller_for_Electrical_Discharge_Machining_Process"
+        "paper": "https://doi.org/10.22214/ijraset.2022.45487"
       },
       "businessContext": "Manufacturing precision improvements require advanced control system optimization, particularly in EDM processes where gap control is critical for quality.",
       "challenge": "Develop and validate improved control strategies for manufacturing processes through rigorous academic research and simulation analysis, comparing traditional vs optimal control methods.",
       "scope": [
-        "EDM controller optimization research",
-        "PLC-based elevator system simulation",
-        "Comparative analysis of control methodologies"
+        "EDM process modeling in Simulink",
+        "Bang-Bang, PID and LQR controller design",
+        "Tabletop dry-EDM prototype (Arduino, NEMA 23 step-servo)",
+        "Comparative analysis of control methods"
       ],
       "technicalSolution": {
-        "research_methods": [
-          "MATLAB simulation and modeling",
-          "Comparative analysis methodology",
-          "Statistical validation of results"
+        "modeling": [
+          "Mean gap voltage, breakdown and step-servo blocks in Simulink",
+          "Ziegler-Nichols PID tuning",
+          "State-space LQR"
         ],
-        "experimental_design": [
-          "Bang Bang vs PID vs LQR controller comparison",
-          "Performance metrics definition",
-          "Real-world applicability assessment"
+        "prototype": [
+          "Arduino Uno with TB6600 driver and NEMA 23 step-servo",
+          "Brass tool, mild steel workpiece"
         ]
       },
       "quantifiedResults": {
-        "Precision": "15-20% improvement",
-        "Variability": "10% reduction",
-        "Efficiency": "25% response time improvement"
+        "Gap voltage (simulated)": "70 V / 48.5 V / 22.5 V (Bang-Bang / PID / LQR)",
+        "Time to optimal gap (simulated)": "0.8 / 1.3 / 3.4 μs",
+        "Publication": "IJRASET 2022, DOI 10.22214/ijraset.2022.45487"
       },
-      "images": ["/projects/edm-study.webp"],
+      "images": [
+        "/projects/edm-study.webp"
+      ],
       "recognition": [],
       "date": "2022-01-01"
     },
@@ -1322,42 +1424,100 @@ export const profile: Profile = {
       "subtitle": "Real-Time Safety & Multi-Floor Scheduling via Ladder Logic",
       "category": "Research",
       "timeline": "2021-2022",
-      "teamSize": "Research Team",
+      "teamSize": "Team of 2 (first author)",
       "status": "Published",
-      "summary": "Designed and simulated a real-time PLC-based elevator control system with safety interlocks, emergency protocols, and multi-floor scheduling logic using ladder diagram programming. Published in IRJET Journal.",
-      "content": "# PLC Elevator Control Simulation\n\n## Overview\nThis research project designed and simulated a 3-floor elevator control system using Programmable Logic Controllers (PLC) with ladder logic programming. The system implements real-time safety interlocks, emergency stop protocols, door control mechanisms, and efficient multi-floor scheduling algorithms.\n\n## Key Features\n- Real-time safety interlock system\n- Emergency stop and override protocols\n- Multi-floor call scheduling algorithm\n- Door open/close timing with obstruction detection\n- Position feedback and floor indication\n\n## Results\n- 25% response time improvement over traditional relay-based systems\n- 30% reliability increase through PLC-based control\n- Published findings in IRJET Journal\n\n\n## My Role\nI designed the complete ladder logic circuit from scratch, implementing all safety interlocks, floor scheduling algorithms, and door control timing sequences. I then built the simulation environment to validate the PLC program before any physical deployment, ensuring all edge cases (simultaneous floor calls, emergency stops, obstruction detection) were handled correctly in the logic.",
-      "technologies": ["PLC", "Ladder Logic", "Simulation", "Safety Systems", "Control Engineering", "MATLAB"],
-      "impact": ["25% response time improvement", "30% reliability increase", "Published research paper in IRJET", "Demonstrated PLC advantages over relay-based systems"],
-      "links": {"papers": "https://www.academia.edu/88042738/Simulation_and_Modelling_of_3_Floor_Elevator_System_using_PLC"},
-      "businessContext": "Elevator control systems are transitioning from relay-based to PLC-based architectures for improved reliability, safety, and maintainability.",
+      "summary": "Designed and simulated a three-floor elevator controller in Siemens TIA Portal (ladder logic and function blocks), tested with PLCSIM and a WinCC HMI, including door open/close and obstacle reopen logic. Published in IRJET (June 2022), first author of two.",
+      "content": "# PLC Elevator Control Simulation\n\n## Overview\nA B.Tech project published in IRJET (Vol 9, Issue 6, June 2022), first author of two. We designed and simulated the controller for a three-floor elevator using Siemens PLC tools.\n\n## What it covers\n- Ladder logic and function block diagrams in Siemens TIA Portal / STEP 7.\n- Motor forward and reverse travel between floors with floor sensors on each level.\n- Door open and close logic, including reopening when the door cannot close because of an obstacle.\n- An operator HMI built and run in WinCC, with the program tested in PLCSIM.\n\n## Result\nThe full logic, inputs and outputs ran successfully in simulation through the HMI.",
+      "technologies": [
+        "PLC",
+        "Ladder Logic",
+        "Siemens TIA Portal",
+        "STEP 7",
+        "PLCSIM",
+        "WinCC HMI",
+        "Control Engineering"
+      ],
+      "impact": [
+        "Published in IRJET Vol 9 Issue 6, June 2022 (first author)",
+        "Full simulated run of motor, door and floor-sensor logic through an HMI"
+      ],
+      "links": {
+        "papers": "https://www.academia.edu/88042738/Simulation_and_Modelling_of_3_Floor_Elevator_System_using_PLC"
+      },
+      "businessContext": "PLC-based elevator controllers are compact and easy to reprogram, maintain and document compared with fixed-logic control.",
       "challenge": "Design a PLC-based elevator control system that improves upon traditional relay logic in terms of response time, reliability, and safety.",
-      "scope": ["PLC ladder logic design", "Safety interlock implementation", "Multi-floor scheduling algorithm", "Simulation and validation"],
-      "technicalSolution": {"control": ["Ladder logic programming", "Timer and counter implementation", "Safety interlock design"], "simulation": ["MATLAB validation", "Performance benchmarking"]},
-      "quantifiedResults": {"Response Time": "25% improvement", "Reliability": "30% increase", "Publication": "IRJET Journal"},
-      "images": ["/projects/plc-elevator.webp"],
-      "recognition": ["Published in IRJET Journal"],
+      "scope": [
+        "PLC ladder logic design",
+        "Safety interlock implementation",
+        "Multi-floor scheduling algorithm",
+        "Simulation and validation"
+      ],
+      "technicalSolution": {
+        "control": [
+          "Ladder logic and function block diagrams",
+          "Door open/close and obstacle reopen logic"
+        ],
+        "simulation": [
+          "Siemens PLCSIM",
+          "WinCC HMI"
+        ]
+      },
+      "quantifiedResults": {
+        "Publication": "IRJET Vol 9 Issue 6, June 2022"
+      },
+      "images": [
+        "/projects/plc-elevator.webp"
+      ],
+      "recognition": [
+        "Published in IRJET Journal"
+      ],
       "date": "2022-01-01"
     },
     {
       "id": "airport-operations-lean",
       "title": "Streamlining Airport Operations with Lean Management",
-      "subtitle": "Lean Implementation at Frankfurt Airport",
-      "category": "Operations Research",
+      "subtitle": "Case-study analysis of Lean at Frankfurt Airport",
+      "category": "Northeastern University",
       "timeline": "Feb 2025 - Apr 2025",
       "status": "Completed",
-      "summary": "Major Lean implementation (DMAIC Framework) at Frankfurt Airport to resolve operational inefficiencies, reducing baggage wait time by 35% and improving ground crew efficiency.",
-      "content": "# Streamlining Airport Operations with Lean Management\n\n## Overview\nFrankfurt Airport faced major operational inefficiencies including high baggage wait times (28 mins), 120 mishandling incidents per day, and low staff productivity (68%).\n\n## Lean Implementation (DMAIC Framework)\n*   **Define**: Identified critical areas – baggage, security, gate turnaround.\n*   **Measure**: Baselines KPIs from Terminal 1 operations.\n*   **Analyze**: Fishbone diagrams, time-motion studies, spaghetti diagrams.\n*   **Improve**: Lean tools deployed (5S, Standard Work, Kaizen events, Visual Boards).\n*   **Control**: Process standardization, training, dashboard integration.\n\n## Results & KPIs Improved\n### Baggage Handling\n*   Wait time reduced 28 → 18.2 mins (↓35%)\n*   Mishandling reduced 120 → 78/day (↓35%)\n*   Staff productivity increased 68% → 83%\n\n### Security & Gate Turnaround\n*   Security wait time reduced 22 → 12.8 mins (↓42%)\n*   Turnaround time reduced by 12 mins (↓18%)\n*   On-time departure improved 76% → 89%\n\n## Financial ROI\n*   32% fewer baggage compensation claims\n*   ROI: 285% within the first year",
-      "technologies": ["Lean Management", "DMAIC", "5S", "Kaizen", "Root Cause Analysis", "Klipfolio"],
-      "impact": ["Reduced baggage wait time by 35%", "Improved on-time departure to 89%", "285% Year-1 ROI"],
+      "summary": "Team case study for Lean Concepts and Applications (Spring 2025) analyzing how Lean and DMAIC were applied to baggage handling, security and gate turnaround at Frankfurt Airport, built from published reports.",
+      "content": "# Streamlining Airport Operations with Lean Management\n\n## Overview\nA team case study for Lean Concepts and Applications (Spring 2025). We analyzed how Lean and DMAIC have been applied to airport operations, using Frankfurt Airport's baggage handling, security checkpoints and gate turnaround as the case, drawing on published reports.\n\n## What we analyzed\n- **Current state:** baggage handling flow in Terminal 1, congestion at transfer areas, inconsistent procedures between shifts, manual tracking.\n- **Root causes:** fishbone analysis of baggage delays.\n- **Approach:** DMAIC with 5S, standard work, Kaizen, visual management, time and motion studies and spaghetti diagrams.\n\n## Lessons from the case\nLean tools carried over to airport operations. Standard work instructions reduced errors across shifts, and the gains came from many small, iterative refinements rather than one big fix.",
+      "technologies": [
+        "Lean Management",
+        "DMAIC",
+        "5S",
+        "Kaizen",
+        "Root Cause Analysis",
+        "Value Stream Thinking"
+      ],
+      "impact": [
+        "Mapped baggage, security and gate-turnaround flows with DMAIC and Lean tools",
+        "Root-cause analysis of baggage delays with a fishbone diagram",
+        "Compiled published outcome data (source-reported, not our implementation)"
+      ],
       "links": {},
       "businessContext": "Major airport operational bottlenecks led to missed connections, overworked staff, and passenger dissatisfaction.",
-      "challenge": "Optimize airport operations using Lean methodologies without physical expansion.",
-      "scope": ["Baggage Handling", "Security Checkpoints", "Gate Turnaround"],
-      "technicalSolution": {"tools": ["Fishbone diagrams", "Time-motion studies", "Spaghetti diagrams", "Visual Boards"]},
-      "quantifiedResults": {"ROI": "285%", "Wait Time Reduction": "35%"},
-      "images": ["/projects/airport-lean.webp"],
+      "challenge": "Explain why Lean tools that were built for factories also work in airport operations, using a documented case.",
+      "scope": [
+        "Baggage Handling",
+        "Security Checkpoints",
+        "Gate Turnaround"
+      ],
+      "technicalSolution": {
+        "tools": [
+          "Fishbone diagrams",
+          "Time-motion studies",
+          "Spaghetti diagrams",
+          "Visual Boards"
+        ]
+      },
+      "quantifiedResults": {},
+      "images": [
+        "/projects/airport-lean.webp"
+      ],
       "recognition": [],
-      "date": "2025-04-01"
+      "date": "2025-04-01",
+      "teamSize": "Team of 3"
     },
     {
       "id": "schneider-digital-strategy",
@@ -2097,15 +2257,15 @@ export const profile: Profile = {
     },
     {
       "id": "ie4351-cyber-physical-labs",
-      "title": "IE 4351 Cyber-Physical Manufacturing Labs",
+      "title": "IE 4531 Cyber-Physical Manufacturing Labs",
       "subtitle": "Interactive laboratory materials built as teaching assistant",
       "category": "Northeastern University",
-      "timeline": "2026",
+      "timeline": "Spring 2026",
       "teamSize": "Teaching Assistant",
       "status": "In Use",
       "date": "2026-05-04",
-      "summary": "Interactive, slide-based laboratory materials for IE 4351 Cyber-Physical Manufacturing in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.",
-      "content": "# IE 4351 — Cyber-Physical & Advanced Manufacturing Labs\n\nInteractive, slide-based laboratory materials for **IE 4351: Cyber-Physical Manufacturing** at Northeastern University's Mechanical & Industrial Engineering department, built while serving as the teaching assistant for the lab.\n\n## Contents\nA navigation hub plus per-lab modules covering cyber-physical manufacturing and Industry 4.0, subtractive manufacturing and CNC milling, and the automated assembly and robotics equipment used in the lab.\n\n## Why build it this way\nLab instruction normally lives in slide decks that students cannot revisit at the machine. Delivering it as browsable, self-contained web pages means a student can pull up the exact procedure while standing at the equipment, which is when it is actually needed.",
+      "summary": "Interactive, slide-based laboratory materials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.",
+      "content": "# IE 4531: Cyber-Physical & Advanced Manufacturing Labs\n\nInteractive, slide-based laboratory materials for **IE 4531: Lab for Manufacturing Systems & Techniques** at Northeastern University's Mechanical & Industrial Engineering department, built while serving as the teaching assistant for the lab.\n\n## Contents\nA navigation hub plus per-lab modules covering cyber-physical manufacturing and Industry 4.0, subtractive manufacturing and CNC milling, and the automated assembly and robotics equipment used in the lab.\n\n## Why build it this way\nLab instruction normally lives in slide decks that students cannot revisit at the machine. Delivering it as browsable, self-contained web pages means a student can pull up the exact procedure while standing at the equipment, which is when it is actually needed.\n\nThe lab runs on a Festo CP Factory cell, an Emco Concept Mill 105 for CNC milling, a Stratasys F170 for additive work and a GravoTech LS900 laser, plus offline and online robot programming. As the lab's teaching assistant I graded the weekly lab assignments, from technical drawing through 2D CNC milling and turning.",
       "technologies": [
         "HTML",
         "CSS",
@@ -2176,7 +2336,7 @@ export const profile: Profile = {
     },
     {
       "title": "Comparison between Bang Bang, PID and LQR Controller for Electrical Discharge Machining Process",
-      "summary": "Published in IJRASET Journal (2022). Comprehensive comparison of Bang Bang, PID, and LQR control strategies for optimizing Electrical Discharge Machining processes. The study achieved 15-20% precision improvement and 10% variability reduction, with LQR demonstrating superior performance for high-precision applications.",
+      "summary": "Published in IJRASET Vol 10 Issue VII (July 2022). Compares Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining using a MATLAB/Simulink model and a tabletop dry-EDM prototype. In simulation LQR held the spark gap at the lowest voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang).",
       "url": "https://www.ijraset.com/research-paper/comparison-between-bang-bang-pid-and-lqr-controller",
       "tags": [
         "EDM Control",
@@ -2191,7 +2351,7 @@ export const profile: Profile = {
     },
     {
       "title": "Simulation and Modelling of 3-Floor Elevator System using PLC",
-      "summary": "Published in IRJET Journal (2022). Research on designing and simulating a 3-floor elevator control system using PLC ladder logic programming. The PLC-based approach demonstrated 25% response time improvement and 30% reliability increase over traditional relay-based systems, with full safety interlock implementation.",
+      "summary": "Published in IRJET Vol 9 Issue 6 (June 2022). Design and simulation of a three-floor elevator controller in Siemens TIA Portal with PLCSIM and a WinCC HMI, covering motor travel, floor sensing and door obstacle logic.",
       "url": "https://www.irjet.net/archives/V9/i6/IRJET-V9I6578.pdf",
       "tags": [
         "PLC Programming",
