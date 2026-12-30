@@ -94,42 +94,27 @@ const CliftonStrengths: React.FC = () => {
           {/* Animated Strands */}
           {[...Array(20)].map((_, i) => {
             const x = i * 60;
+            const a = Math.sin(i * 0.5) * 150;
+            // The strand flips vertically around y=400 by animating the group's
+            // scaleY. Animating raw SVG attributes (y1/y2/cy) with keyframe arrays
+            // logged ~80 "Expected length" console errors on /about.
             return (
-              <motion.g key={i}>
-                <motion.line
+              <motion.g
+                key={i}
+                animate={{ scaleY: [1, -1, 1] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
+              >
+                <line
                   x1={x}
-                  y1={400 + Math.sin(i * 0.5) * 150}
+                  y1={400 + a}
                   x2={x}
-                  y2={400 - Math.sin(i * 0.5) * 150}
+                  y2={400 - a}
                   stroke="white"
                   strokeWidth="0.5"
                   strokeOpacity="0.3"
-                  animate={{
-                    y1: [400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150],
-                    y2: [400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150],
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
                 />
-                <motion.circle
-                  cx={x}
-                  cy={400 + Math.sin(i * 0.5) * 150}
-                  r="2"
-                  fill="var(--primary)"
-                  animate={{
-                    cy: [400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150],
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
-                />
-                <motion.circle
-                  cx={x}
-                  cy={400 - Math.sin(i * 0.5) * 150}
-                  r="2"
-                  fill="var(--accent-1)"
-                  animate={{
-                    cy: [400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150],
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
-                />
+                <circle cx={x} cy={400 + a} r="2" fill="var(--primary)" />
+                <circle cx={x} cy={400 - a} r="2" fill="var(--accent-1)" />
               </motion.g>
             );
           })}
