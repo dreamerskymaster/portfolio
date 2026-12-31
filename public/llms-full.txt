@@ -82,7 +82,7 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 4. **Van Dyk Tools: Internal Productivity Suite (2025)**
    - A web hub that brings the co-op's internal tools (Data Extractor, BlobCheck, CostIQ) into one access point for operations, data management and pricing.
 5. **VDRS 360 (2025)**
-   - A sophisticated equipment management system bridging Excel workflows with SQL databases, acting as an 'AWS-style' AMI for asset tracking.
+   - An equipment records system that keeps the team's Excel workflow and syncs it with a SQL Server database.
 6. **DykScribe: AI-Powered Knowledge Capture (2025)**
    - An AI-assisted Q&A capture tool (OpenAI Whisper and GPT-4) that turns technicians' spoken troubleshooting sessions into structured, searchable knowledge, built as a prototype during the co-op.
 7. **Van Dyk Recycling Solutions Website Revamp (2025)**
@@ -159,11 +159,11 @@ Ajith Srikanth is an industrial engineer who builds AI tools for operations. He 
 
 1. **Digital Supply Chain Strategy - Schneider Electric (2021)**
    - Strategic digital transformation roadmap for Schneider Electric's global supply chain. Proposed AI-driven predictive analytics and digital control towers to enhance safety, quality, and productivity.
-2. **Diy LiFi Communication (2019)**
+2. **DIY LiFi Communication System (2019)**
    - Demonstrated the principles of Light Fidelity (LiFi) by successfully transmitting audio data via an LED array to a solar-panel receiver connected to speakers.
 3. **Industrial Hydraulics & Component Manufacturing (2019)**
    - Deep-dive into high-precision hydraulic systems, from component machining to final assembly line troubleshooting for industrial applications.
-4. **PeizoElectric Bag (2019)**
+4. **Piezoelectric Energy Harvesting Bag (2019)**
    - Designed a prototype backpack equipped with piezoelectric sensors to harvest electrical energy from the mechanical stress of walking, providing a portable power source.
 
 ---

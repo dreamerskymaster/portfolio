@@ -36,7 +36,7 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 - [VDRS Exchange](https://manufx.vercel.app/projects/vdrs-exchange): Secure Document & Data Exchange Platform
 - [CostIQ](https://manufx.vercel.app/projects/costiq): Intelligent Pricing Estimation Tool
 - [Van Dyk Tools: Internal Productivity Suite](https://manufx.vercel.app/projects/van-dyk-tools): Centralized Enterprise Automation & Pricing Platform
-- [VDRS 360](https://manufx.vercel.app/projects/vdrs360): Excel-Based Asset Management System
+- [VDRS 360](https://manufx.vercel.app/projects/vdrs360): Equipment records system that keeps the team's Excel workflow and syncs it with SQL Server
 - [DykScribe: AI-Powered Knowledge Capture](https://manufx.vercel.app/projects/dykscribe): Intelligent Audio Processing & Knowledge Capture for Service Technicians
 - [Van Dyk Recycling Solutions Website Revamp](https://manufx.vercel.app/projects/vdrs-website): Modern Corporate Web Presence
 - [RAG AI Knowledge System](https://manufx.vercel.app/projects/rag-knowledge-system): Vector-Based Document Retrieval & AI-Powered Knowledge Management
@@ -81,9 +81,9 @@ One line per project. Each has a full write-up at https://manufx.vercel.app/proj
 ### Earlier projects and internships
 
 - [Digital Supply Chain Strategy - Schneider Electric](https://manufx.vercel.app/projects/schneider-digital-strategy): Digital supply chain roadmap from Schneider Electric's Global Student Experience program
-- [Diy LiFi Communication](https://manufx.vercel.app/projects/diy-lifi-communication): Audio and Data Transmission using Light
+- [DIY LiFi Communication System](https://manufx.vercel.app/projects/diy-lifi-communication): Audio and Data Transmission using Light
 - [Industrial Hydraulics & Component Manufacturing](https://manufx.vercel.app/projects/bosch-rexroth-hydraulics): Engineering traineeship on hydraulic components, machining and assembly at Bosch Rexroth
-- [PeizoElectric Bag](https://manufx.vercel.app/projects/peizoelectric-bag): Energy Harvesting from Structural Deformation
+- [Piezoelectric Energy Harvesting Bag](https://manufx.vercel.app/projects/piezoelectric-bag): Energy Harvesting from Structural Deformation
 
 ## Education
 

@@ -21,6 +21,8 @@ export interface Project {
   category?: string;
   timeline?: string;
   teamSize?: string;
+  /** The owner's role on the project, shown on the Role card (teamSize is shown beside it). */
+  role?: string;
   status?: string;
   summary: string;
   content?: string;
@@ -409,6 +411,7 @@ export const profile: Profile = {
   "projects": [
     {
       "id": "spare-parts-data-quality",
+      "images": ["/projects/spare-parts-data-quality.webp"],
       "date": "2026",
       "title": "Spare Parts Inventory Data Quality",
       "subtitle": "An A3 study of the data behind replenishment recommendations",
@@ -443,6 +446,7 @@ export const profile: Profile = {
     },
     {
       "id": "lead-time-measurement",
+      "images": ["/projects/lead-time-measurement.webp"],
       "date": "2026-08-20",
       "title": "Measuring Real Supplier Lead Times",
       "subtitle": "Validating supplier lead times against receipt history",
@@ -472,11 +476,12 @@ export const profile: Profile = {
         "Data integrity filtering for expedited and invalid records",
         "Measured vs planned correlation analysis across the catalog",
         "Exception routing for parts with material divergence",
-        "Review of the optimizer's outlier-exclusion behaviour"
+        "Review of the optimizer's outlier-exclusion behavior"
       ]
     },
     {
       "id": "parts-classification-engine",
+      "images": ["/projects/parts-classification-engine.webp"],
       "date": "2026-07-22",
       "title": "Spare Parts Criticality Classification",
       "subtitle": "Seven iterations to learn that demand data cannot identify a critical part",
@@ -485,7 +490,7 @@ export const profile: Profile = {
       "teamSize": "Solo Analyst",
       "status": "In Production Use",
       "summary": "An iteratively rebuilt classification engine segmenting the spare parts catalog by criticality and demand pattern, where each discarded version taught something the next one depended on, and the decisive insight inverted the original approach.",
-      "content": "# Spare Parts Criticality Classification\n\n## Why seven versions\nClassifying a spare parts catalog into stocking tiers looks like a data exercise. It is actually a domain-knowledge exercise wearing a data exercise's clothes, and I only learned that by getting it wrong repeatedly.\n\nThe versions, and what each one cost:\n\n- **v1** mapped legacy codes by guessing from how often each appeared. Deleted. *Never map a code before its meaning is confirmed.*\n- **v2** mapped the optimizer's value classes onto stocking tiers. Deleted: the mapping was exactly backwards and would have de-stocked some of the most important parts. *A plausible mapping can be inverted; test it against reality before trusting it.*\n- **v3** used the documented internal policy once the code semantics were actually confirmed. *The same letters had meant different things in different eras of the business.*\n- **v4** brought in full demand history, including decades-old legacy system exports, after discovering the optimizer's activity measure used a rolling recent window, so parts that had sold just outside it looked inactive.\n- **v5** added line-by-line reverification with a plain-English reason recorded per part. This caught a misread order type that would have wrongly demoted many routine items.\n- **v6** was the inversion. Ground-truth testing against a domain expert's manual list agreed poorly with my demand-driven output, and misclassified a substantial set of genuinely critical parts.\n- **v7** joined per-machine OEM recommendations to the active installed base: the structure the problem had needed from the start.\n\n## The insight that reframed the project\n**Demand evidence can never identify a critical part.** Insurance spares are stocked precisely so they are *not* consumed; a part that has never sold is indistinguishable, in demand data alone, from a part whose absence would stop a customer's machine.\n\nCriticality has to come first, from engineering knowledge of what the machine cannot run without. Demand data is excellent at the next question (how *much* to hold, and how to split the non-critical remainder), but it cannot answer the first one. Every version before v6 had the dependency backwards.\n\n## Method\n- Reconciled legacy classification codes across multiple system eras before using them.\n- Integrated demand history well beyond the optimizer's default window.\n- Recorded a human-readable justification per part, which is what made reverification possible at all.\n- Validated against an independent expert-labelled sample, and treated disagreement as a signal the model was wrong rather than the expert.\n- Kept unresolved parts in an explicit hold state for review rather than forcing a classification.\n\n## Outcome\nThe classification drives an automated daily pre-flagging routine, and unresolved cases are worked through recurring review sessions with the service team rather than decided unilaterally.",
+      "content": "# Spare Parts Criticality Classification\n\n## Why seven versions\nClassifying a spare parts catalog into stocking tiers looks like a data exercise. It is actually a domain-knowledge exercise wearing a data exercise's clothes, and I only learned that by getting it wrong repeatedly.\n\nThe versions, and what each one cost:\n\n- **v1** mapped legacy codes by guessing from how often each appeared. Deleted. *Never map a code before its meaning is confirmed.*\n- **v2** mapped the optimizer's value classes onto stocking tiers. Deleted: the mapping was exactly backwards and would have de-stocked some of the most important parts. *A plausible mapping can be inverted; test it against reality before trusting it.*\n- **v3** used the documented internal policy once the code semantics were actually confirmed. *The same letters had meant different things in different eras of the business.*\n- **v4** brought in full demand history, including decades-old legacy system exports, after discovering the optimizer's activity measure used a rolling recent window, so parts that had sold just outside it looked inactive.\n- **v5** added line-by-line reverification with a plain-English reason recorded per part. This caught a misread order type that would have wrongly demoted many routine items.\n- **v6** was the inversion. Ground-truth testing against a domain expert's manual list agreed poorly with my demand-driven output, and misclassified a substantial set of genuinely critical parts.\n- **v7** joined per-machine OEM recommendations to the active installed base: the structure the problem had needed from the start.\n\n## The insight that reframed the project\n**Demand evidence can never identify a critical part.** Insurance spares are stocked precisely so they are *not* consumed; a part that has never sold is indistinguishable, in demand data alone, from a part whose absence would stop a customer's machine.\n\nCriticality has to come first, from engineering knowledge of what the machine cannot run without. Demand data is excellent at the next question (how *much* to hold, and how to split the non-critical remainder), but it cannot answer the first one. Every version before v6 had the dependency backwards.\n\n## Method\n- Reconciled legacy classification codes across multiple system eras before using them.\n- Integrated demand history well beyond the optimizer's default window.\n- Recorded a human-readable justification per part, which is what made reverification possible at all.\n- Validated against an independent expert-labeled sample, and treated disagreement as a signal the model was wrong rather than the expert.\n- Kept unresolved parts in an explicit hold state for review rather than forcing a classification.\n\n## Outcome\nThe classification drives an automated daily pre-flagging routine, and unresolved cases are worked through recurring review sessions with the service team rather than decided unilaterally.",
       "technologies": [
         "SQL",
         "Python",
@@ -505,13 +510,14 @@ export const profile: Profile = {
         "Legacy classification code reconciliation across system eras",
         "Demand history integration beyond the default activity window",
         "Per-part plain-English justification for auditability",
-        "Ground-truth validation against expert-labelled samples",
+        "Ground-truth validation against expert-labeled samples",
         "Per-machine OEM recommendation join to the active installed base",
         "Explicit hold state for unresolved parts"
       ]
     },
     {
       "id": "drawing-bom-extraction",
+      "images": ["/projects/drawing-bom-extraction.webp"],
       "date": "2026-08-06",
       "title": "Deterministic BOM Extraction from Engineering Drawings",
       "subtitle": "Reading parts tables out of CAD drawings geometrically first, with local OCR and a guarded model only for what geometry cannot read",
@@ -520,7 +526,7 @@ export const profile: Profile = {
       "teamSize": "Solo Developer",
       "status": "In Production Use",
       "summary": "A pipeline that extracts the spare-parts table from a large archive of CAD-produced engineering drawings into searchable workbooks. It reads the text coordinate geometry first; local OCR and a guarded model handle only the leftover drawings, at a lower-confidence tier.",
-      "content": "# Deterministic BOM Extraction from Engineering Drawings\n\n## The problem\nThe after-sales team needed to look up which parts belong to a given machine. That information existed, but only inside a very large archive of engineering drawing PDFs — so answering the question meant opening drawings one at a time.\n\n## Why geometry comes first\nAn earlier language-model approach produced invented rows, so this pipeline reads geometry first.\n\nThe root cause was not the model. It was that **flattening destroys layout**. On these drawings each table row comes out of a naive text extraction in reverse column order, interleaved with dimension callouts and title-block text. Given that input, a model will pattern-match a plausible table onto noise — and confident, well-formed fabrication is the worst possible failure mode for a parts list someone will order from.\n\nA large share of these PDFs were produced by CAD and already contain the parts table as **real text objects with exact x/y coordinates**. So the table does not need to be inferred. It can simply be read:\n\n1. Read every word together with its position.\n2. Group words into visual rows by their vertical centre.\n3. Locate the header row.\n4. Derive column boundaries from the table's own ruling lines.\n5. Assign each word to a column by its horizontal position.\n\nOn this path every value is the literal string the CAD system embedded, so the geometry path cannot mistranscribe a value.\n\nDrawings that geometry cannot read go to local OCR and a guarded model, and the rows they produce are kept at a lower-confidence tier.\n\nThe geometry path is also much faster than model inference, needs two Python libraries and no GPU, and runs on an ordinary office machine.\n\n## Engineering detail that mattered\n- **Page rotation.** Word coordinates are returned in the page's *unrotated* space. On a rotated page the table arrives effectively transposed — what prints as a column shares a single vertical coordinate and steps sideways. The page's rotation matrix has to be applied first or nothing aligns.\n- **Ruling lines over whitespace.** Inferring columns from gaps between words breaks on long description fields; the table's own drawn lines are authoritative.\n- **Output that stays traceable.** Each generated workbook hyperlinks back to its source drawing, so any row can be checked against the original.\n\n## The general lesson\nThe interesting judgement was not how to prompt a model well. It was recognising that the structure had never been lost — it was sitting in the coordinate data — and that reaching for inference first would have traded a guarantee of correctness for a plausible guess. Inference still has a place, but only for what the geometry cannot read.",
+      "content": "# Deterministic BOM Extraction from Engineering Drawings\n\n## The problem\nThe after-sales team needed to look up which parts belong to a given machine. That information existed, but only inside a very large archive of engineering drawing PDFs — so answering the question meant opening drawings one at a time.\n\n## Why geometry comes first\nAn earlier language-model approach produced invented rows, so this pipeline reads geometry first.\n\nThe root cause was not the model. It was that **flattening destroys layout**. On these drawings each table row comes out of a naive text extraction in reverse column order, interleaved with dimension callouts and title-block text. Given that input, a model will pattern-match a plausible table onto noise — and confident, well-formed fabrication is the worst possible failure mode for a parts list someone will order from.\n\nA large share of these PDFs were produced by CAD and already contain the parts table as **real text objects with exact x/y coordinates**. So the table does not need to be inferred. It can simply be read:\n\n1. Read every word together with its position.\n2. Group words into visual rows by their vertical center.\n3. Locate the header row.\n4. Derive column boundaries from the table's own ruling lines.\n5. Assign each word to a column by its horizontal position.\n\nOn this path every value is the literal string the CAD system embedded, so the geometry path cannot mistranscribe a value.\n\nDrawings that geometry cannot read go to local OCR and a guarded model, and the rows they produce are kept at a lower-confidence tier.\n\nThe geometry path is also much faster than model inference, needs two Python libraries and no GPU, and runs on an ordinary office machine.\n\n## Engineering detail that mattered\n- **Page rotation.** Word coordinates are returned in the page's *unrotated* space. On a rotated page the table arrives effectively transposed — what prints as a column shares a single vertical coordinate and steps sideways. The page's rotation matrix has to be applied first or nothing aligns.\n- **Ruling lines over whitespace.** Inferring columns from gaps between words breaks on long description fields; the table's own drawn lines are authoritative.\n- **Output that stays traceable.** Each generated workbook hyperlinks back to its source drawing, so any row can be checked against the original.\n\n## The general lesson\nThe interesting judgment was not how to prompt a model well. It was recognizing that the structure had never been lost — it was sitting in the coordinate data — and that reaching for inference first would have traded a guarantee of correctness for a plausible guess. Inference still has a place, but only for what the geometry cannot read.",
       "technologies": [
         "Python",
         "PyMuPDF",
@@ -553,7 +559,7 @@ export const profile: Profile = {
       "teamSize": "Solo Developer",
       "status": "Prototype",
       "summary": "An AI-assisted Q&A capture tool (OpenAI Whisper and GPT-4) that turns technicians' spoken troubleshooting sessions into structured, searchable knowledge, built as a prototype during the co-op.",
-      "content": "# DykScribe: AI-Powered Knowledge Capture\n\n## Overview\nDykScribe is an intelligent Q&A system designed to capture and digitize the \"tribal knowledge\" of field service technicians. By leveraging OpenAI's Whisper for transcription and GPT-4 for information extraction, it transforms spoken troubleshooting sessions into structured, searchable data.\n\n## The Challenge\n*   **Knowledge Loss**: Experienced technicians' expertise was leaving with them when they retired.\n*   **Manual Burden**: Technicians typed their visit reports by hand.\n*   **Data Silos**: Valuable troubleshooting insights were trapped in emails and unsearchable documents.\n\n## The Solution\nI built a browser-based application that allows technicians to record audio summaries of their site visits. The system automatically:\n1.  **Transcribes** the audio using OpenAI Whisper.\n2.  **Extracts** key Q&A pairs using GPT-4.\n3.  **Structures** the data into a standardized format.\n4.  **Stores** it in a SQL Server database for future retrieval.\n\n## Intended impact\n*   **Less typing**: Technicians dictate a visit summary instead of typing a report.\n*   **Knowledge retention**: Troubleshooting know-how is stored in a searchable form instead of leaving with the people who hold it.\n\n\n## How It Was Built & Evolved\nDykScribe was built as a prototype web app with GenAI-assisted development (Cursor) and deployed on Streamlit. The idea for knowledge transfer had been floating around the company for a long time, but nobody was implementing it. I took the initiative to build it and put it in front of technicians early.\n\nThe prototype then evolved from their feedback:\n- **PDF Transcription**: Technicians wanted to upload equipment manuals alongside their Q&A entries, so I added PDF upload support (up to 25MB).\n- **Points/Rewards System**: To incentivize knowledge sharing (1 point per valid Q&A pair), I added a gamification layer.\n- **Voice Input**: Integrated OpenAI Whisper for speech-to-text, so technicians could dictate their notes instead of typing, which was critical for field adoption.\n\nThe key lesson: shipping fast and iterating based on actual user behavior beats building the \"perfect\" system upfront. Every major feature addition came directly from technician requests after they started using the tool.",
+      "content": "# DykScribe: AI-Powered Knowledge Capture\n\n## Overview\nDykScribe is an intelligent Q&A system designed to capture and digitize the \"tribal knowledge\" of field service technicians. By leveraging OpenAI's Whisper for transcription and GPT-4 for information extraction, it transforms spoken troubleshooting sessions into structured, searchable data.\n\n## The Challenge\n*   **Knowledge Loss**: Experienced technicians' expertise was leaving with them when they retired.\n*   **Manual Burden**: Technicians typed their visit reports by hand.\n*   **Data Silos**: Valuable troubleshooting insights were trapped in emails and unsearchable documents.\n\n## The Solution\nI built a browser-based application that allows technicians to record audio summaries of their site visits. The system automatically:\n1.  **Transcribes** the audio using OpenAI Whisper.\n2.  **Extracts** key Q&A pairs using GPT-4.\n3.  **Structures** the data into a standardized format.\n4.  **Stores** it in a SQL Server database for future retrieval.\n\n## Intended impact\n*   **Less typing**: Technicians dictate a visit summary instead of typing a report.\n*   **Knowledge retention**: Troubleshooting know-how is stored in a searchable form instead of leaving with the people who hold it.\n\n\n## How It Was Built & Evolved\nDykScribe was built as a prototype web app with GenAI-assisted development (Cursor) and deployed on Streamlit. The idea for knowledge transfer had been floating around the company for a long time, but nobody was implementing it. I took the initiative to build it and put it in front of technicians early.\n\nThe prototype then evolved from their feedback:\n- **PDF uploads**: Technicians wanted to upload equipment manuals alongside their Q&A entries, so I added PDF upload support (up to 25MB).\n- **Points/Rewards System**: To incentivize knowledge sharing (1 point per valid Q&A pair), I added a gamification layer.\n- **Voice Input**: Integrated OpenAI Whisper for speech-to-text, so technicians could dictate their notes instead of typing, which was critical for field adoption.\n\nThe key lesson: shipping fast and iterating based on actual user behavior beats building the \"perfect\" system upfront. Every major feature addition came directly from technician requests after they started using the tool.",
       "technologies": [
         "Python",
         "Streamlit",
@@ -589,12 +595,7 @@ export const profile: Profile = {
           "Future Integration: Combines with RAG for complete knowledge base"
         ]
       },
-      "quantifiedResults": {
-        "Knowledge Retention": "Preserve institutional expertise",
-        "Faster Training": "\"Shared brain\" accelerates onboarding",
-        "Improved Service": "Instant access to proven solutions",
-        "Data Security": "Hash-based duplicate prevention"
-      },
+      "quantifiedResults": {},
       "images": ["/projects/dykscribe.webp"],
       "recognition": [],
       "date": "2025-11-01"
@@ -647,9 +648,7 @@ export const profile: Profile = {
           "Automated chunking and embedding"
         ]
       },
-      "images": [
-        "/projects/rag-knowledge.webp"
-      ],
+      "images": ["/projects/rag-knowledge-system.webp"],
       "recognition": [],
       "date": "2025-10-15"
     },
@@ -694,12 +693,8 @@ export const profile: Profile = {
           ".NET API for business logic"
         ]
       },
-      "quantifiedResults": {
-        "Performance": "Native-speed interactions"
-      },
-      "images": [
-        "/projects/van-dyk-one.webp"
-      ],
+      "quantifiedResults": {},
+      "images": ["/projects/van-dyk-one.webp"],
       "recognition": [],
       "date": "2025-12-01"
     },
@@ -749,9 +744,7 @@ export const profile: Profile = {
           "Automated status updates"
         ]
       },
-      "images": [
-        "/projects/cdms-logistics.webp"
-      ],
+      "images": ["/projects/cdms.webp"],
       "recognition": [],
       "date": "2025-09-01"
     },
@@ -797,9 +790,7 @@ export const profile: Profile = {
           "Automated validation"
         ]
       },
-      "images": [
-        "/projects/vdt-hub.webp"
-      ],
+      "images": ["/projects/van-dyk-tools.webp"],
       "recognition": [],
       "date": "2025-11-20"
     },
@@ -850,8 +841,8 @@ export const profile: Profile = {
       "timeline": "Aug 2025 - Dec 2025",
       "teamSize": "Solo Developer",
       "status": "Completed",
-      "summary": "A sophisticated equipment management system bridging Excel workflows with SQL databases, acting as an 'AWS-style' AMI for asset tracking.",
-      "content": "# VDRS 360: Visual Asset Management\n\n## Overview\nVDRS 360 is a centralized Equipment Management System that serves as a single source of truth for asset tracking. It bridges the gap between traditional Excel-based workflows and modern database reliability.\n\n## The Challenge\n*   **Fragmentation**: Equipment data was scattered across disparate systems.\n*   **Visibility**: Engineers lacked a centralized view of machine history and lifecycle status.\n*   **Manual Work**: Compiling data manually was error-prone and slow.\n\n## The Solution\nI developed an \"Excel-Based AMI on Steroids\" featuring:\n*   **Bi-Directional Sync**: Seamlessly syncs data between Excel and SQL Server.\n*   **VBA Automation**: Custom macros for data validation and reporting.\n\n## Impact\n*   **Oversight**: One dashboard for equipment records instead of scattered sheets.",
+      "summary": "An equipment records system that keeps the team's Excel workflow and syncs it with a SQL Server database.",
+      "content": "# VDRS 360: Visual Asset Management\n\n## Overview\nVDRS 360 is a centralized Equipment Management System that serves as a single source of truth for asset tracking. It bridges the gap between traditional Excel-based workflows and modern database reliability.\n\n## The Challenge\n*   **Fragmentation**: Equipment data was scattered across disparate systems.\n*   **Visibility**: Engineers lacked a centralized view of machine history and lifecycle status.\n*   **Manual Work**: Compiling data manually was error-prone and slow.\n\n## The Solution\nI developed an Excel-based asset management system featuring:\n*   **Bi-Directional Sync**: Seamlessly syncs data between Excel and SQL Server.\n*   **VBA Automation**: Custom macros for data validation and reporting.\n\n## Impact\n*   **Oversight**: One dashboard for equipment records instead of scattered sheets.",
       "technologies": [
         "Excel",
         "VBA",
@@ -877,8 +868,7 @@ export const profile: Profile = {
           "Real-time conflict resolution"
         ]
       },
-      "images": [
-      ],
+      "images": ["/projects/vdrs360.webp"],
       "recognition": [],
       "date": "2025-11-15"
     },
@@ -918,8 +908,7 @@ export const profile: Profile = {
           "Framer Motion for animations"
         ]
       },
-      "images": [
-      ],
+      "images": ["/projects/vdrs-website.webp"],
       "recognition": [],
       "date": "2025-11-01"
     },
@@ -958,8 +947,7 @@ export const profile: Profile = {
           "SAS Tokens for secure temporary access"
         ]
       },
-      "images": [
-      ],
+      "images": ["/projects/vdrs-exchange.webp"],
       "recognition": [],
       "date": "2025-12-01"
     },
@@ -972,7 +960,7 @@ export const profile: Profile = {
       "teamSize": "Solo Developer",
       "status": "Active Development",
       "summary": "A secure, privacy-focused AI agent for manufacturing troubleshooting. Runs locally via Docker using Llama 3 to ensure data safety within the shop floor.",
-      "content": "# ManoAI: Agent AI for Manufacturing Needs\n\n## Overview\nManoAI is a localized artificial intelligence system designed specifically for the manufacturing environment. It leverages the power of the **Llama 3** model to provide intelligent troubleshooting and guidance for CNC machines and robotics, all while ensuring complete data privacy through local execution.\n\n## Key Features\n*   **Privacy First**: Runs entirely on the local network (no cloud dependency), ensuring proprietary manufacturing data never leaves the facility.\n*   **Dockerized Deployment**: Fully containerized for hassle-free installation (Initial size ~5GB).\n*   **Multi-Model Interface**: Compatible with various open-source models via Open WebUI.\n*   **Eliminated Boring CLI**: Replaced the initial CLI approach with a rich, user-friendly graphical interface.\n*   **Future Ready**: Planned mobile accessibility and video/image analysis capabilities.\n\n## The Challenge\nManufacturing environments require intelligent assistance but cannot risk exposing sensitive operational data to public cloud AI models. Latency and internet reliability are also critical concerns on the shop floor.\n\n## The Solution\nManoAI solves this by bringing the AI *to* the data:\n*   **Local Llama 3**: High-performance inference without internet.\n*   **Custom Knowledge Base**: Retrains/Fine-tunes on specific machine manuals and historical logs.\n*   **Agentic Capabilities**: Can autonomously query internal databases to find root causes.\n\n## Impact\n*   **Data Safety**: 100% data localization.\n*   **Efficiency**: Reduces troubleshooting time by providing instant, context-aware answers.\n*   **Accessibility**: easy-to-use interface for shop floor operators.",
+      "content": "# ManoAI: Agent AI for Manufacturing Needs\n\n## Overview\nManoAI is a localized artificial intelligence system designed specifically for the manufacturing environment. It leverages the power of the **Llama 3** model to provide intelligent troubleshooting and guidance for CNC machines and robotics, all while ensuring complete data privacy through local execution.\n\n## Key Features\n*   **Privacy First**: Runs entirely on the local network (no cloud dependency), ensuring proprietary manufacturing data never leaves the facility.\n*   **Dockerized Deployment**: Fully containerized for hassle-free installation (Initial size ~5GB).\n*   **Multi-Model Interface**: Compatible with various open-source models through [Open WebUI](https://github.com/open-webui/open-webui), the open-source chat interface it is built on.\n*   **Eliminated Boring CLI**: Replaced the initial CLI approach with a rich, user-friendly graphical interface.\n*   **Future Ready**: Planned mobile accessibility and video/image analysis capabilities.\n\n## The Challenge\nManufacturing environments require intelligent assistance but cannot risk exposing sensitive operational data to public cloud AI models. Latency and internet reliability are also critical concerns on the shop floor.\n\n## The Solution\nManoAI solves this by bringing the AI *to* the data:\n*   **Local Llama 3**: High-performance inference without internet.\n*   **Custom Knowledge Base**: Retrains/Fine-tunes on specific machine manuals and historical logs.\n*   **Agentic Capabilities**: Can autonomously query internal databases to find root causes.\n\n## Impact\n*   **Data Safety**: 100% data localization.\n*   **Efficiency**: Reduces troubleshooting time by providing instant, context-aware answers.\n*   **Accessibility**: easy-to-use interface for shop floor operators.",
       "technologies": [
         "Llama 3",
         "Docker",
@@ -985,9 +973,7 @@ export const profile: Profile = {
         "Hassle-free Docker Installation",
         "Multi-Model Interface Support"
       ],
-      "links": {
-        "repo": "https://github.com/open-webui/open-webui"
-      },
+      "links": {},
       "businessContext": "Designed for factories where data security is paramount. Enables AI adoption without regulatory or IP risks.",
       "challenge": "Deploying a sophisticated LLM in an offline/restricted manufacturing environment with ease of use for non-technical staff.",
       "scope": [
@@ -1006,12 +992,8 @@ export const profile: Profile = {
           "Local volume mapping for persistence"
         ]
       },
-      "quantifiedResults": {
-        "Setup Time": "One-Click (Docker)",
-        "Latency": "Low (Local Network)",
-        "Privacy": "100% Offline Capable"
-      },
-      "images": ["/ai-manufacturing-1.png"],
+      "quantifiedResults": {},
+      "images": ["/projects/mano-ai.webp"],
       "recognition": [],
       "date": "2025-04-01"
     },
@@ -1019,9 +1001,10 @@ export const profile: Profile = {
       "id": "hero-motocorp-transformation",
       "title": "Hero MotoCorp — Plant Improvement Projects",
       "subtitle": "PLC upgrades, machine reliability, EV tooling and SAP planning at the Haridwar and Tirupati plants",
+      "role": "Team Manager",
       "category": "Hero MotoCorp",
       "timeline": "2022-2024",
-      "teamSize": "Team Manager, about 30 direct reports",
+      "teamSize": "About 30 direct reports",
       "status": "Completed",
       "summary": "Manufacturing improvement projects across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production tooling, SAP-based planning, CAPEX procurement and material flow.",
       "content": "# Hero MotoCorp — Plant Improvement Projects\n\n## Overview\nAt Hero MotoCorp I worked on a set of manufacturing improvement projects across the Haridwar and Tirupati plants. They spanned PLC modernization, machine reliability, EV assembly, SAP automation, capital expenditure and material flow.\n\n## Sub-Projects\n\n### 1. Weld Shop PLC Upgrades & IoT Dashboard\nWe upgraded robotic welding lines from legacy PLCs to Mitsubishi FX5U controllers and added real-time IoT dashboard capabilities programmed in GX Works, so decisions on the line could be made from live data. This was a team project.\n\n### 2. Honing Machine Reliability Upgrade\nModernized high-precision Honing machines by replacing legacy HDD-based industrial PCs with SSD systems and Siemens controllers. The change extended machine service life and stopped the data corruption that shop-floor vibration caused on the old drives.\n\n### 3. EV Vida Line — Battery Fixture & Tooling Improvement\nSpearheaded the redesign of battery assembly fixtures and specialized tooling for the Vida Electric Vehicle line. The redesign improved ergonomic safety for operators and increased the fixture load capacity, contributing to a 23% increase in EV production throughput.\n\n### 4. SAP-Based Tool & Parts Inventory Optimization\nLed the digital categorization and structured inventory management of critical machine spares and cutting tools within the SAP ERP system. This reduced 'part-out' scenarios and made spares faster for maintenance teams to find.\n\n### 5. SAP Scripting for PM Planning Automation\nDeveloped custom SAP scripts and VBA macros to automate the generation of Preventive Maintenance (PM) schedules, with automated email alerts for condition-based maintenance. This cut the monthly planning workload.\n\n### 6. CAPEX Projects — EV Plant Vendor Negotiations\nManaged capital expenditure (CAPEX) procurement for the new EV plant extension, negotiating technical specifications and commercial terms with international vendors while meeting the plant's safety standards.\n\n### 7. Machine Shop Material Flow Redesign (AGV)\nReplaced manual trolley-based material movement in the machine shop with Automated Guided Vehicle (AGV) routes, reducing manual handling and material damage.\n\n## Methodologies\n*   **TPM (Total Productive Maintenance)**: Implemented Autonomous and Planned Maintenance pillars.\n*   **Six Sigma**: Utilized DMAIC methodology for process improvement.\n*   **Digital Transformation**: Integrated IoT sensors and dashboards for real-time monitoring.\n\n\n## Iterations & Challenges Overcome\n\n### PLC Migration: Convincing Stakeholders & Solving Integration Issues\nThe FX5U PLC upgrade was technically sound but faced procurement pushback due to high initial cost. I had to build a business case proving the IoT dashboard ROI justified the investment. During implementation, sensor inputs for the dashboard required precise wiring to match the existing system; any mismatch caused false readings. I created formal Change Documents, SOPs, and One-Point Lessons (OPLs) for every upgrade. The HMI interfaces were designed with large buttons and bilingual support (Hindi/English) so operators with varying technical literacy could use them confidently. A protocol mismatch between the PLCs and the dashboard server was resolved by changing IP configurations and upgrading network ports at minimal cost. All upgrades were scheduled during NPD Sundays to avoid production impact.\n\n### EV Vida Battery Fixtures: In-House Redesign Under Budget Constraints\nThe initial battery fixture design required multiple redesign cycles. The project manager refused additional budget, so all manufacturing of pallets and jigs had to be done in-house. The original material choice failed under stress testing, forcing me to source alternative vendors who could supply different materials at the same price point, with localized supply chains for faster turnaround. The jigs also had to be redesigned for a multimodal production line, a requirement that was identified and incorporated before manufacturing began.\n\n### SAP Scripting: Self-Taught Integration From Scratch\nThe SAP automation scripts initially didn't work at all. I had to teach myself SAP scripting through StackOverflow, YouTube tutorials, and documentation, then work closely with SAP engineers to understand the integration points. The existing inventory data in Excel required significant cleanup before migration. The maintenance team initially resisted the automated PM scheduling, preferring their manual process, but once they saw how much planning time it saved, adoption followed.",
@@ -1075,7 +1058,7 @@ export const profile: Profile = {
         "EV Throughput": "+23% from the battery fixture redesign"
       },
       "images": [
-        "/projects/hero-motocorp.webp",
+        "/projects/hero-motocorp-transformation.webp",
         "/hero-motocorp/IMG-20240906-WA0034.jpg",
         "/hero-motocorp/IMG-20240906-WA0036.jpg",
         "/hero-motocorp/IMG-20221021-WA0005.jpg",
@@ -1147,9 +1130,7 @@ export const profile: Profile = {
         "Machine Availability (simulated)": "+8-10% (honing 75% to 86%)",
         "MTTR (proposed)": "0.375 h to 0.25 h"
       },
-      "images": [
-        "/projects/connecting-rod-assembly.webp"
-      ],
+      "images": ["/projects/connecting-rod-assembly.webp"],
       "recognition": [],
       "date": "2024-12-01",
       "teamSize": "Team of 4"
@@ -1200,13 +1181,8 @@ export const profile: Profile = {
           "LSTM (pit-stop timing)"
         ]
       },
-      "quantifiedResults": {
-        "Status": "Completed (course project)",
-        "Platform": "Vertex AI and Cloud Run"
-      },
-      "images": [
-        "/projects/f1-strategy.webp"
-      ],
+      "quantifiedResults": {},
+      "images": ["/projects/f1-race-strategy-predictor.webp"],
       "recognition": [],
       "date": "2026-02-01"
     },
@@ -1262,9 +1238,7 @@ export const profile: Profile = {
         "Accuracy (manual vs AI)": "96.4% vs 92.5%, n.s.",
         "Response time": "AI-assisted slower, n.s. (p = .171)"
       },
-      "images": [
-        "/projects/vigilance-research.webp"
-      ],
+      "images": ["/projects/vigilance-decrement-research.webp"],
       "recognition": [],
       "date": "2026-02-01"
     },
@@ -1319,9 +1293,7 @@ export const profile: Profile = {
         "Time to optimal gap (simulated)": "0.8 / 1.3 / 3.4 μs",
         "Publication": "IJRASET 2022, DOI 10.22214/ijraset.2022.45487"
       },
-      "images": [
-        "/projects/edm-study.webp"
-      ],
+      "images": ["/projects/edm-controllers-study.webp"],
       "recognition": [],
       "date": "2022-01-01"
     },
@@ -1372,9 +1344,7 @@ export const profile: Profile = {
       "quantifiedResults": {
         "Publication": "IRJET Vol 9 Issue 6, June 2022"
       },
-      "images": [
-        "/projects/plc-elevator.webp"
-      ],
+      "images": ["/projects/plc-elevator-simulation.webp"],
       "recognition": [
         "Published in IRJET Journal"
       ],
@@ -1419,9 +1389,7 @@ export const profile: Profile = {
         ]
       },
       "quantifiedResults": {},
-      "images": [
-        "/projects/airport-lean.webp"
-      ],
+      "images": ["/projects/airport-operations-lean.webp"],
       "recognition": [],
       "date": "2025-04-01",
       "teamSize": "Team of 3"
@@ -1430,6 +1398,7 @@ export const profile: Profile = {
       "id": "schneider-digital-strategy",
       "title": "Digital Supply Chain Strategy - Schneider Electric",
       "subtitle": "Global Student Experience Program",
+      "role": "Program participant",
       "category": "Supply Chain",
       "timeline": "Jun 2021 - Aug 2021",
       "status": "Completed",
@@ -1447,7 +1416,7 @@ export const profile: Profile = {
       "scope": ["Strategy Development", "Process Blueprinting", "Digital Transformation"],
       "technicalSolution": {"strategy": ["AI and predictive analytics roadmaps"]},
       "quantifiedResults": {},
-      "images": ["/projects/schneider-supply-chain.webp"],
+      "images": ["/projects/schneider-digital-strategy.webp"],
       "recognition": [],
       "date": "2021-08-01"
     },
@@ -1455,11 +1424,12 @@ export const profile: Profile = {
       "id": "bosch-rexroth-hydraulics",
       "title": "Industrial Hydraulics & Component Manufacturing",
       "subtitle": "Engineering Trainee - Bosch Rexroth",
+      "role": "Engineering Trainee",
       "category": "Mechanical Engineering",
       "timeline": "May 2019 - Jun 2019",
       "status": "Completed",
       "summary": "Deep-dive into high-precision hydraulic systems, from component machining to final assembly line troubleshooting for industrial applications.",
-      "content": "# Industrial Hydraulics & Component Manufacturing\n\n## Overview\nDuring my tenure at Bosch Rexroth (Sanand), I gained comprehensive exposure to the lifecycle of industrial hydraulic components. This included studying the manufacturing processes for hydraulic pumps, cylinders, and control valves.\n\n## Key Learnings\n- **Component Manufacturing**: Observed precision machining, deburing, and honing processes for high-tolerance hydraulic parts.\n- **System Integration**: Assisted in reading complex hydraulic circuits adhering to DIN ISO 1219 standards.\n- **Assembly Excellence**: Evaluated assembly line workflows for component-level quality control.\n",
+      "content": "# Industrial Hydraulics & Component Manufacturing\n\n## Overview\nDuring my internship at Bosch Rexroth (Sanand), I gained comprehensive exposure to the lifecycle of industrial hydraulic components. This included studying the manufacturing processes for hydraulic pumps, cylinders, and control valves.\n\n## Key Learnings\n- **Component Manufacturing**: Observed precision machining, deburring, and honing processes for high-tolerance hydraulic parts.\n- **System Integration**: Assisted in reading complex hydraulic circuits adhering to DIN ISO 1219 standards.\n- **Assembly Excellence**: Evaluated assembly line workflows for component-level quality control.\n",
       "technologies": ["Hydraulics", "Precision Machining", "DIN ISO 1219", "Assembly Lines"],
       "impact": ["Mastered hydraulic circuit analysis", "Optimized component-level inspection workflows", "Documented plant-wide manufacturing best practices"],
       "links": {
@@ -1469,20 +1439,20 @@ export const profile: Profile = {
       "challenge": "Translating complex hydraulic circuit diagrams into physical component layouts during high-speed assembly.",
       "scope": ["Circuit Analysis", "Manufacturing Audit", "Component Testing"],
       "technicalSolution": {"circuitry": ["Study of hydraulic pumps and control valves"]},
-      "quantifiedResults": {"Plant Efficiency": "Observation of lean cell assembly"},
+      "quantifiedResults": {},
       "images": ["/projects/bosch-rexroth-hydraulics.webp"],
       "recognition": ["Internship Excellence Certificate"],
       "date": "2019-06-01"
     },
     {
       "id": "diy-lifi-communication",
-      "title": "Diy LiFi Communication",
+      "title": "DIY LiFi Communication System",
       "subtitle": "Audio and Data Transmission using Light",
       "category": "Undergraduate Projects",
       "timeline": "Aug 2019 - Dec 2019",
       "status": "Completed",
       "summary": "Demonstrated the principles of Light Fidelity (LiFi) by successfully transmitting audio data via an LED array to a solar-panel receiver connected to speakers.",
-      "content": "# DIY LiFi Communication System\n\n## Overview\nThis project explored Light Fidelity (LiFi), a wireless communication technology that uses light to transmit data and position between devices. LiFi is considered a potential successor to Wi-Fi in certain applications due to its high bandwidth and security characteristics.\n\n## Methodology\n1.  **Transmitter**: Audio signals from a standard 3.5mm jack were amplified and modulated to drive an array of high-intensity white LEDs. The intensity of the LEDs fluctuated imperceptibly to encode the audio data.\n2.  **Receiver**: A small solar panel was used as a photodetector. It received the fluctuating light from the LEDs and converted it back into an electrical signal.\n3.  **Output**: The electrical signal from the solar panel was fed directly into an audio amplifier and speaker system, reproducing the original audio.\n\n## Results\nSuccessfully transmitted clear audio over short distances using visible light. Demonstrated the viability of visible light communication (VLC) using inexpensive, off-the-shelf components.",
+      "content": "# DIY LiFi Communication System\n\n## Overview\nThis project explored Light Fidelity (LiFi), a wireless communication technology that uses light to transmit data between devices. LiFi is considered a potential successor to Wi-Fi in certain applications due to its high bandwidth and security characteristics.\n\n## Methodology\n1.  **Transmitter**: Audio signals from a standard 3.5mm jack were amplified and modulated to drive an array of high-intensity white LEDs. The intensity of the LEDs fluctuated imperceptibly to encode the audio data.\n2.  **Receiver**: A small solar panel was used as a photodetector. It received the fluctuating light from the LEDs and converted it back into an electrical signal.\n3.  **Output**: The electrical signal from the solar panel was fed directly into an audio amplifier and speaker system, reproducing the original audio.\n\n## Results\nSuccessfully transmitted clear audio over short distances using visible light. Demonstrated the viability of visible light communication (VLC) using inexpensive, off-the-shelf components.",
       "technologies": ["Electronics", "Signal Modulation", "Optoelectronics", "Circuit Design"],
       "impact": ["Demonstrated working visible light communication", "Built functional audio transmission system"],
       "links": {},
@@ -1491,13 +1461,13 @@ export const profile: Profile = {
       "scope": ["Circuit Design", "Component Sourcing", "System Prototyping"],
       "technicalSolution": {"hardware": ["LED Array", "Solar Panel Receiver", "Audio Amplifiers"]},
       "quantifiedResults": {},
-      "images": ["/projects/lifi-comm.webp"],
+      "images": ["/projects/diy-lifi-communication.webp"],
       "recognition": [],
       "date": "2019-12-01"
     },
     {
-      "id": "peizoelectric-bag",
-      "title": "PeizoElectric Bag",
+      "id": "piezoelectric-bag",
+      "title": "Piezoelectric Energy Harvesting Bag",
       "subtitle": "Energy Harvesting from Structural Deformation",
       "category": "Undergraduate Projects",
       "timeline": "Jan 2019 - May 2019",
@@ -1512,7 +1482,7 @@ export const profile: Profile = {
       "scope": ["Sensor Integration", "Rectifier Circuit Design", "Prototype Assembly"],
       "technicalSolution": {"hardware": ["Piezoelectric Discs", "Bridge Rectifiers", "Capacitors"]},
       "quantifiedResults": {},
-      "images": ["/projects/piezo-bag.webp"],
+      "images": ["/projects/piezoelectric-bag.webp"],
       "recognition": [],
       "date": "2019-05-01"
     },
@@ -1524,9 +1494,10 @@ export const profile: Profile = {
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Running in Production",
+      "images": ["/projects/fuel-rewards-notifier.webp"],
       "date": "2026-10-22",
       "summary": "A multi-pipeline automation suite that tracks fuel prices on a US commute corridor and in an Indian city, tracks USD-INR transfer costs, picks the best card and station perk for each fill, and emails short digests. Every forecast is printed beside its own walk-forward record, and a forecast that cannot beat its baseline is not shown at all.",
-      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nTracks fuel prices on a US commute corridor and in an Indian city, tracks USD to INR transfer costs, works out the net price of each fill after station loyalty perks and the best card's reward rate, and sends short, phone-friendly digests.\n\n## Honest models\n**Every outlook is printed beside its own out-of-sample record, and a model that does not beat its baseline is hidden.** A December 2026 review re-scored everything walk-forward (a forecast only sees data from before its outcome):\n* The **weekly** gas direction model was right **77.0%** of the time over 986 weeks against a 56.2% baseline, so it stays.\n* The **daily** gas direction call scored 33.3% against 41.7% for \"always flat\", worse than doing nothing, so it was removed. Tomorrow's price is now today's price with a range sized from recent daily moves, which covers 79.2% of outcomes against an 80% target.\n* USD-INR two-week direction (59.4%) did not beat the majority baseline (64.1%), so no direction is shown, only a calibrated range.\n\nThat discipline is the same one that matters in demand forecasting: a forecast with no published accuracy is an opinion.\n\n## How it runs\n* GitHub Actions does the modelling, history, email and Sheet logging on free, key-less data sources.\n* A price-fetch step on a home machine checks every 30 minutes, refreshes prices when the last snapshot is about three hours old and pushes it; a daily watchdog fails loudly if the snapshot goes stale.\n* Prices older than 12 hours are dropped rather than shown.\n* Fuel logs are written to both a Google Sheet and Supabase Postgres.\n* A small Cloudflare page shows the latest digest.\n\n## Design constraints\n* **No paid services.** Every data source is free.\n* **Readable on a phone**, because that is where a fuel decision gets made.",
+      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nTracks fuel prices on a US commute corridor and in an Indian city, tracks USD to INR transfer costs, works out the net price of each fill after station loyalty perks and the best card's reward rate, and sends short, phone-friendly digests.\n\n## Honest models\n**Every outlook is printed beside its own out-of-sample record, and a model that does not beat its baseline is hidden.** A December 2026 review re-scored everything walk-forward (a forecast only sees data from before its outcome):\n* The **weekly** gas direction model was right **77.0%** of the time over 986 weeks against a 56.2% baseline, so it stays.\n* The **daily** gas direction call scored 33.3% against 41.7% for \"always flat\", worse than doing nothing, so it was removed. Tomorrow's price is now today's price with a range sized from recent daily moves, which covers 79.2% of outcomes against an 80% target.\n* USD-INR two-week direction (59.4%) did not beat the majority baseline (64.1%), so no direction is shown, only a calibrated range.\n\nThat discipline is the same one that matters in demand forecasting: a forecast with no published accuracy is an opinion.\n\n## How it runs\n* GitHub Actions does the modeling, history, email and Sheet logging on free, key-less data sources.\n* A price-fetch step on a home machine checks every 30 minutes, refreshes prices when the last snapshot is about three hours old and pushes it; a daily watchdog fails loudly if the snapshot goes stale.\n* Prices older than 12 hours are dropped rather than shown.\n* Fuel logs are written to both a Google Sheet and Supabase Postgres.\n* A small Cloudflare page shows the latest digest.\n\n## Design constraints\n* **No paid services.** Every data source is free.\n* **Readable on a phone**, because that is where a fuel decision gets made.",
       "technologies": [
         "Python",
         "GitHub Actions",
@@ -1561,9 +1532,10 @@ export const profile: Profile = {
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Published",
+      "images": ["/projects/mail-data-cleaner.webp"],
       "date": "2026-10-02",
       "summary": "A published Claude Code skill that inventories, classifies, unsubscribes and cleans every account connected to Apple Mail on macOS (Gmail, Outlook, iCloud), and sends data-deletion requests grounded in the privacy law that applies, without API keys or OAuth apps and with approval required at every destructive step.",
-      "content": "# Mail Data Cleaner\n\nA [Claude Code](https://claude.com/claude-code) skill that cleans and organises every email account connected to Apple Mail on macOS (Gmail, Outlook/Exchange, iCloud) **with no API keys and no OAuth app to register**.\n\n## How it works\n* **Inventories** every sender in seconds from a read-only copy of Mail's local SQLite index, instead of hammering a mail server.\n* **Classifies** senders into social, promotional and mixed, deliberately keeping receipts.\n* **Unsubscribes** with RFC 8058 one-click where offered, then mailto, then a list of link-only pages.\n* **Moves junk to Trash**, recoverable for about 30 days and never permanently deleted, with a restore command.\n* **Sends data-deletion letters** grounded in the law that actually applies: US state privacy acts, GLBA-aware letters for financial firms, India's DPDP rules, and GDPR.\n* **Assists with privacy web forms** through a browser tool; the user does the CAPTCHA and the final Submit.\n* **Watches for replies**: records ticket numbers, marks requests done, and flags any request for ID, phone or address for the user instead of answering it.\n* **Labels Gmail** into buckets (Finance, Shopping, Travel, Jobs) without moving anything out of the inbox, and emails a to-do-first progress report.\n\n## The design principle\nEvery destructive or outward action is approval-gated and reversible where possible. A tool that deletes mail or writes to companies is only useful if being wrong is survivable, so nothing is hard-deleted and personal details are never sent on the user's behalf.",
+      "content": "# Mail Data Cleaner\n\nA [Claude Code](https://claude.com/claude-code) skill that cleans and organizes every email account connected to Apple Mail on macOS (Gmail, Outlook/Exchange, iCloud) **with no API keys and no OAuth app to register**.\n\n## How it works\n* **Inventories** every sender in seconds from a read-only copy of Mail's local SQLite index, instead of hammering a mail server.\n* **Classifies** senders into social, promotional and mixed, deliberately keeping receipts.\n* **Unsubscribes** with RFC 8058 one-click where offered, then mailto, then a list of link-only pages.\n* **Moves junk to Trash**, recoverable for about 30 days and never permanently deleted, with a restore command.\n* **Sends data-deletion letters** grounded in the law that actually applies: US state privacy acts, GLBA-aware letters for financial firms, India's DPDP rules, and GDPR.\n* **Assists with privacy web forms** through a browser tool; the user does the CAPTCHA and the final Submit.\n* **Watches for replies**: records ticket numbers, marks requests done, and flags any request for ID, phone or address for the user instead of answering it.\n* **Labels Gmail** into buckets (Finance, Shopping, Travel, Jobs) without moving anything out of the inbox, and emails a to-do-first progress report.\n\n## The design principle\nEvery destructive or outward action is approval-gated and reversible where possible. A tool that deletes mail or writes to companies is only useful if being wrong is survivable, so nothing is hard-deleted and personal details are never sent on the user's behalf.",
       "technologies": [
         "Python",
         "SQLite",
@@ -1600,9 +1572,10 @@ export const profile: Profile = {
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
+      "images": ["/projects/hustlesync.webp"],
       "date": "2026-10-05",
       "summary": "Phone-first job dispatch and two-step invoice tracking for a field service business running four trades out of one truck: a React web app with a Capacitor mobile shell, GPS address capture and an offline queue, designed for one-handed use outdoors.",
-      "content": "# HustleSync\n\nJob dispatch and invoice tracking for a field service operation running four trades out of one truck: firewood, junk hauling, plumbing and HVAC.\n\n## The constraint that shaped it\nIt is **built phone first, because it is used standing in a driveway, one handed, in sunlight.** Large touch targets, high-contrast type, short flows that fit between carrying things, and nothing that assumes two free hands.\n\n## What it does\n* **Per-trade job forms**: cords and stacking for firewood, load size and dump fees for hauling, parts and labour hours for the trades.\n* **One-tap address** from GPS, resolved to a street number when the fix is good enough and labelled approximate when it is not.\n* **Two-step money tracking**: delivered and paid are separate ticks, because a load can be dropped on Tuesday and settled on Friday. Each board shows revenue, pending and owed.\n* **Invoices** with per-account sequential numbers, optional tax, a print layout and the phone's share sheet.\n* **Offline first**: jobs saved without signal queue on the device and upload when it returns.\n* **CSV export** per trade or for everything.\n\n## Engineering notes\nReact 19 and Vite, Tailwind 4, Supabase Postgres, Firebase Hosting, and a Capacitor shell for the phone. Pure job-mapping logic was moved out of the UI into a tested module after early bugs came from code that could not be tested, and the verification script is read-only by rule: the build fails if it contains a write call.",
+      "content": "# HustleSync\n\nJob dispatch and invoice tracking for a field service operation running four trades out of one truck: firewood, junk hauling, plumbing and HVAC.\n\n## The constraint that shaped it\nIt is **built phone first, because it is used standing in a driveway, one handed, in sunlight.** Large touch targets, high-contrast type, short flows that fit between carrying things, and nothing that assumes two free hands.\n\n## What it does\n* **Per-trade job forms**: cords and stacking for firewood, load size and dump fees for hauling, parts and labour hours for the trades.\n* **One-tap address** from GPS, resolved to a street number when the fix is good enough and labeled approximate when it is not.\n* **Two-step money tracking**: delivered and paid are separate ticks, because a load can be dropped on Tuesday and settled on Friday. Each board shows revenue, pending and owed.\n* **Invoices** with per-account sequential numbers, optional tax, a print layout and the phone's share sheet.\n* **Offline first**: jobs saved without signal queue on the device and upload when it returns.\n* **CSV export** per trade or for everything.\n\n## Engineering notes\nReact 19 and Vite, Tailwind 4, Supabase Postgres, Firebase Hosting, and a Capacitor shell for the phone. Pure job-mapping logic was moved out of the UI into a tested module after early bugs came from code that could not be tested, and the verification script is read-only by rule: the build fails if it contains a write call.",
       "technologies": [
         "React 19",
         "Vite",
@@ -1638,6 +1611,7 @@ export const profile: Profile = {
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Released",
+      "images": ["/projects/wagegate-h1b-wage-checker.webp"],
       "date": "2026-03-16",
       "summary": "A Chrome extension that estimates H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see roughly where the salary falls on a Level 1 to 4 scale built from BLS OES wage percentiles (an approximation, not the official DOL OFLC levels).",
       "content": "# WageGate\n\nA Chrome extension that estimates H1B prevailing wage levels for any job title on **any** website: LinkedIn, Indeed, Glassdoor, ZipRecruiter, a company careers page, anywhere.\n\nHighlight a job title, right-click, and estimate where a salary falls on a Level 1 to 4 scale built from **BLS OES** wage percentiles. It is an approximation, not the official DOL OFLC levels that H1B filings use.\n\n## Why build it\nFor anyone who needs sponsorship, the prevailing wage level is one of the most consequential numbers in a posting, and it is almost never shown. The data is public but awkward to query mid-search.\n\n## Approach\n* **Works from selected text**, not from scraping specific job boards, so it does not break when a site changes its markup.\n* **Fuzzy title matching** maps messy selections such as \"Sr. Data Scientist (Remote) - NYC\" to the right SOC occupation code.\n* **A companion web app** shows the estimated Level 1 to 4 thresholds at state and metro-area level, with geocoding and a fallback to state-adjusted national estimates when the BLS API rate-limits.",
@@ -1676,6 +1650,7 @@ export const profile: Profile = {
       "date": "2026-09-30",
       "summary": "An interactive single-file visualiser that works out how much faster a runner must get each week to hit a half marathon goal, and flags whether that rate is safe, aggressive or high-risk using rule-of-thumb adaptation thresholds. Zero build tooling: one HTML file.",
       "content": "# Half Marathon Pace Simulator\n\nAn interactive, single-file training visualiser for a half marathon goal.\n\n## The question it answers\nNot \"what splits hit my target time\" (any calculator does that) but **how much faster the runner has to get every week** to reach it, and whether that rate is reasonable.\n\n## The model\n* Target pace = goal time / 13.1094 miles.\n* Required weekly improvement = (current long-run pace - target pace) / weeks to race.\n* Up to 5 seconds per mile per week is treated as a safe progression, 5 to 8 as aggressive, and more than 8 as high injury risk, with a suggestion to extend the timeline.\n* Sliders cover 5 to 20 weeks and goals from 110 to 160 minutes; the chart redraws as they move.\n\nThe thresholds are rule-of-thumb guidance, shown as such, not a physiological simulation.\n\n## Architecture\nVanilla JavaScript with Tailwind and Chart.js from a CDN, **no build step and no Node runtime**: one HTML file that should still open in five years.",
+      "images": ["/projects/half-marathon-pace-simulator.webp"],
       "technologies": [
         "Vanilla JavaScript",
         "Chart.js",
@@ -1695,8 +1670,8 @@ export const profile: Profile = {
       "businessContext": "Pace calculators tell you the splits for a goal without saying whether the goal is realistic.",
       "challenge": "Express physiological feasibility visually, in something that loads instantly and never needs maintenance.",
       "scope": [
-        "Pace and split modelling",
-        "Physiological feasibility visualisation",
+        "Pace and split modeling",
+        "Physiological feasibility visualization",
         "Interactive Chart.js output",
         "Single-file zero-build delivery"
       ]
@@ -1711,7 +1686,8 @@ export const profile: Profile = {
       "status": "Live",
       "date": "2026-10-16",
       "summary": "A marketing site for a campus-to-corporate, POSH, coaching and HR advisory practice, built in plain HTML, CSS and JavaScript with no framework, no build step and no dependencies.",
-      "content": "# Consulting Practice Website\n\nMarketing site for a people-advisory practice with four practice areas: campus-to-corporate readiness (including the twelve-week Mindful Professional 360 programme), safe workplaces and POSH compliance, leadership and growth coaching, and advice-only employee-benefits consulting. Colleges and corporates get separate journeys because they buy differently.\n\n## Deliberately boring technology\nPlain HTML, CSS and JavaScript. **No framework, no build step, no dependencies.** For a site whose owner is not a developer, that means nothing to upgrade and nothing to break.\n\n## Found by people and by AI assistants\n* JSON-LD for the person, the professional service (practices as offer catalogues), the contact page and FAQs. FAQ markup must match the visible FAQ text.\n* Generated `llms.txt` and `llms-full.txt` so AI assistants can read every public page as text.\n* An IndexNow ping after each deploy.\n\n## Accessibility and compliance\nEvery text and surface colour pair checked to WCAG AA 4.5:1 in both light and dark themes. The enquiry form has a required consent box and a spam honeypot, and the privacy notice names the services that handle enquiries.\n\n## A deployment lesson\nThe hosting project was Git-connected and built from the repository root, so a merge once published internal notes alongside the site. Deploys now go through a script that publishes a clean copy without documentation or tools, then checks the pages.",
+      "content": "# Consulting Practice Website\n\nMarketing site for a people-advisory practice with four practice areas: campus-to-corporate readiness (including the twelve-week Mindful Professional 360 program), safe workplaces and POSH compliance, leadership and growth coaching, and advice-only employee-benefits consulting. Colleges and corporates get separate journeys because they buy differently.\n\n## Deliberately boring technology\nPlain HTML, CSS and JavaScript. **No framework, no build step, no dependencies.** For a site whose owner is not a developer, that means nothing to upgrade and nothing to break.\n\n## Found by people and by AI assistants\n* JSON-LD for the person, the professional service (practices as offer catalogs), the contact page and FAQs. FAQ markup must match the visible FAQ text.\n* Generated `llms.txt` and `llms-full.txt` so AI assistants can read every public page as text.\n* An IndexNow ping after each deploy.\n\n## Accessibility and compliance\nEvery text and surface color pair checked to WCAG AA 4.5:1 in both light and dark themes. The enquiry form has a required consent box and a spam honeypot, and the privacy notice names the services that handle enquiries.\n\n## A deployment lesson\nThe hosting project was Git-connected and built from the repository root, so a merge once published internal notes alongside the site. Deploys now go through a script that publishes a clean copy without documentation or tools, then checks the pages.",
+      "images": ["/projects/srikanth-consulting-site.webp"],
       "technologies": [
         "HTML",
         "CSS",
@@ -1730,7 +1706,7 @@ export const profile: Profile = {
       "businessContext": "An advisory practice selling to two very different buyers — colleges and corporates — needed a credible web presence that would not require a developer to maintain.",
       "challenge": "Build something maintainable by a non-developer, indefinitely, with no toolchain.",
       "scope": [
-        "Home, practice and programme pages",
+        "Home, practice and program pages",
         "College and corporate journeys",
         "Structured data, sitemap, llms.txt and IndexNow",
         "Accessibility and legal pass",
@@ -1748,6 +1724,7 @@ export const profile: Profile = {
       "date": "2026-10-22",
       "summary": "A static art portfolio whose gallery is generated by GitHub Actions directly from the artist's Google Drive folder, so she publishes new work by adding files to Drive rather than touching the site.",
       "content": "# Vanna Reverie\n\nAn art portfolio site. Static HTML, CSS and JavaScript, with no build step on the server.\n\n## The part that matters\nThe gallery is **generated from the artist's own Google Drive folder**, which the pipeline only ever reads. She adds a painting to Drive; within about 20 minutes it is on the site. No CMS, no admin login, no deploy step.\n\n## Making the sync reliable\n* GitHub's scheduled triggers fired only every four to eight hours, so each sync run re-dispatches the next one, giving a steady 20-minute cycle with an hourly backup trigger.\n* Files are identified by name plus MD5. Before that fix, the sync dropped and re-added duplicate names on every run, about 70 bot commits a day; now it commits only when Drive actually changes.\n* The build cache is keyed by MD5, so unchanged images are never reprocessed.\n\n## Certificates of authenticity\nEach artwork gets a numbered certificate with a printable A4 layout and a QR code. `/verify/<number>` resolves through static redirects up to the hosting platform's rule limit, with a catch-all beyond it, and the old domain 301s to the new one so printed QR codes keep working.\n\n## Quality\nWCAG AA contrast (axe contrast failures cut from 13 to 0), visible focus states, and automated tests: 98 Python tests, 60+ real-browser checks at phone, tablet and laptop sizes, and 49 shop cases, run in CI on every push. An online shop (admin, signed shipping quotes, magic-link sign-in) is built and merged but not yet live.",
+      "images": ["/projects/vanna-reverie-art-portfolio.webp"],
       "technologies": [
         "HTML",
         "CSS",
@@ -2018,7 +1995,7 @@ export const profile: Profile = {
       "impact": [
         "Every receipt line checked daily for its full 30-day window without manual effort",
         "Only new, claimable drops are emailed, each with a claim-by date",
-        "AI matches are labelled as possible and never set the refund amount",
+        "AI matches are labeled as possible and never set the refund amount",
         "Shares only item-level data with outside sources"
       ],
       "businessContext": "Price-match refunds are real money but depend on noticing a drop within 30 days, across sources that each cover only part of the store.",
@@ -2209,6 +2186,7 @@ export const profile: Profile = {
       "date": "2026-05-04",
       "summary": "Interactive, slide-based web versions of the lab tutorials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.",
       "content": "# IE 4531: Cyber-Physical & Advanced Manufacturing Labs\n\nInteractive, slide-based web versions of the lab tutorials for **IE 4531: Lab for Manufacturing Systems & Techniques** at Northeastern University's Mechanical & Industrial Engineering department, built while serving as the teaching assistant for the lab.\n\n## Contents\nA navigation hub plus per-lab modules covering cyber-physical manufacturing and Industry 4.0, subtractive manufacturing and CNC milling, and the automated assembly and robotics equipment used in the lab.\n\n## Why build it this way\nLab instruction normally lives in slide decks that students cannot revisit at the machine. Delivering it as browsable, self-contained web pages means a student can pull up the exact procedure while standing at the equipment, which is when it is actually needed.\n\nThe lab runs on a Festo CP Factory cell, an Emco Concept Mill 105 for CNC milling, a Stratasys F170 for additive work and a GravoTech LS900 laser, plus offline and online robot programming. As the lab's teaching assistant I graded the weekly lab assignments, from technical drawing through 2D CNC milling and turning.",
+      "images": ["/projects/ie4351-cyber-physical-labs.webp"],
       "technologies": [
         "HTML",
         "CSS",
@@ -2242,6 +2220,7 @@ export const profile: Profile = {
       "timeline": "2026",
       "teamSize": "Solo",
       "status": "Completed",
+      "images": ["/projects/ie7374-mlops-labs.webp"],
       "date": "2026-04-10",
       "summary": "Laboratory assignments for IE 7374 Machine Learning Operations at Northeastern, covering Python development, infrastructure automation, interface design and machine learning integration across the production ML lifecycle.",
       "content": "# IE 7374 — MLOps Laboratory Work\n\nLaboratory assignments for **IE 7374: Machine Learning Operations** at Northeastern University.\n\nEach module covers a different part of putting machine learning into production: Python development practice, infrastructure automation, interface design, and integrating models into working systems rather than leaving them in notebooks.\n\n## Why it is relevant\nMLOps is the gap between a model that works in a notebook and one that survives contact with production — versioning, pipelines, monitoring and deployment. That gap is exactly where most applied-AI projects fail, and it is the same discipline behind the production systems built during the Van Dyk co-op.",
