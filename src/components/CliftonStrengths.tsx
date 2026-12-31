@@ -134,7 +134,7 @@ const CliftonStrengths: React.FC = () => {
           </motion.div>
 
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-foreground mb-6 tracking-tight">
-            My <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent-1">Strengths DNA</span>
+            My <span className="text-primary">Strengths DNA</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             A specialized blueprint of my innate cognitive patterns, mapped through Gallup's CliftonStrengths assessment to identify high-performance behaviors.
