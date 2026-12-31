@@ -78,14 +78,9 @@ function AnimatedRoutes() {
 
   return (
     <AnimatePresence mode="wait">
-      <Suspense fallback={
-        <div className="min-h-screen flex items-center justify-center bg-bg">
-          <div className="text-center">
-            <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Loading ManuFX Portfolio...</p>
-          </div>
-        </div>
-      }>
+      {/* Quiet placeholder while a page chunk loads: keeps the footer below
+          the fold, no spinner or text flash on every hard load. */}
+      <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

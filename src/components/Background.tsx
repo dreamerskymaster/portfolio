@@ -1,14 +1,13 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import DotGridBackground from './DotGridBackground';
-import { supportsWebGL } from '../utils/webgl';
 
 /**
- * Heavy, animated backgrounds are lazy-loaded so their chunks (notably
- * Three.js for Globe3D) are never fetched on devices that will not render
- * them.
+ * Animated page backgrounds, lazy-loaded so their chunks are never fetched on
+ * devices that will not render them. All three are 2D canvas: three.js is
+ * loaded only by the home hero's globe (see pages/Home.tsx), so no other
+ * page downloads it.
  */
-const Globe3D = lazy(() => import('./Globe3D'));
 const Starfield = lazy(() => import('./Starfield'));
 const MatrixRain = lazy(() => import('./MatrixRain'));
 const Bokeh = lazy(() => import('./Bokeh'));
@@ -47,8 +46,8 @@ const useLightweightBackground = (): boolean => {
 
 /**
  * Becomes true once the browser is idle after first paint, so the effect
- * chunks (three.js is ~128 KB gzip) never compete with the page's own
- * content for bandwidth or main-thread time.
+ * chunks never compete with the page's own content for bandwidth or
+ * main-thread time.
  */
 const useIdleReady = (): boolean => {
     const [ready, setReady] = useState(false);
@@ -76,19 +75,14 @@ const Background = () => {
     const idleReady = useIdleReady();
 
     const renderBackground = () => {
-        // Projects & Resume: Matrix Rain (2D canvas, works without WebGL)
+        // Projects & Resume: Matrix Rain
         if (pathname.startsWith('/projects') || pathname === '/resume') {
             return <MatrixRain />;
         }
 
-        // The rest are three.js scenes: keep only the dot grid without WebGL.
-        if (!supportsWebGL()) {
-            return null;
-        }
-
-        // Home Page: Globe
+        // Home: the dot grid only; the hero draws its own globe beside the copy.
         if (pathname === '/') {
-            return <Globe3D />;
+            return null;
         }
 
         // Hobbies & Contact: Bokeh
