@@ -47,21 +47,21 @@ const experience = jsonSlice('experience');
 const NAME = 'Ajith Srikanth';
 const routes = [
   { path: '/', title: `${NAME} | Industrial Engineer Building AI Tools for Operations`, desc: 'Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions; previously manufacturing engineering at Hero MotoCorp; M.S. in Advanced and Intelligent Manufacturing, Northeastern University.' },
-  { path: '/about', title: `About ${NAME}`, desc: 'Background, experience and work authorization for Ajith Srikanth, manufacturing engineer working on inventory analytics and applied AI.' },
+  { path: '/about', title: `About ${NAME}`, desc: 'Explore the technical evolution of Ajith Srikanth, from Mechatronics foundations to leading about 30 direct reports at Hero MotoCorp and building AI tools for manufacturing operations.' },
   { path: '/projects', title: `Projects | ${NAME}`, desc: `${projects.length} engineering and applied-AI projects spanning inventory analytics, AI agents and automation, computer vision, PLC control and manufacturing systems.` },
-  { path: '/writings', title: `Writings | ${NAME}`, desc: 'Field notes on applied AI in manufacturing operations, maintenance and spare parts.' },
-  { path: '/certifications', title: `Certifications | ${NAME}`, desc: 'Professional certifications in manufacturing, lean, automation and applied AI.' },
-  { path: '/career-artifacts', title: `Career Artifacts | ${NAME}`, desc: 'Reports, recommendations and documentation from manufacturing and AI engineering work.' },
-  { path: '/hobbies', title: `Hobbies | ${NAME}`, desc: 'Hiking, automotive work, music and cinema outside the shop floor.' },
-  { path: '/contact', title: `Contact ${NAME}`, desc: 'Get in touch about manufacturing engineering, forecasting and applied AI roles or collaboration.' },
-  { path: '/resume', title: `Resume | ${NAME}`, desc: 'Resume of Ajith Srikanth, Inventory Forecast Analyst and manufacturing engineer.' },
+  { path: '/writings', title: `Writings | ${NAME}`, desc: 'Articles, research papers and newsletter issues by Ajith Srikanth on manufacturing, automation and AI.' },
+  { path: '/certifications', title: `Certifications | ${NAME}`, desc: 'Certifications and courses by Ajith Srikanth in Six Sigma, project management, smart manufacturing, operations and supply chain.' },
+  { path: '/career-artifacts', title: `Career Artifacts | ${NAME}`, desc: 'Career Artifacts: an internship report and two industry visit reports written by Ajith Srikanth as an engineering undergraduate.' },
+  { path: '/hobbies', title: `Hobbies | ${NAME}`, desc: "Ajith Srikanth's interests outside work: travel, cooking, food, cycling, hiking, music, cinema and working on his car." },
+  { path: '/contact', title: `Contact ${NAME}`, desc: 'Contact Ajith Srikanth about manufacturing, operations analytics and applied-AI roles.' },
+  { path: '/resume', title: `Resume | ${NAME}`, desc: 'Resume of Ajith Srikanth, industrial engineer who builds AI tools for operations. View it here or download the PDF.' },
 ];
 
 for (const p of projects) {
   routes.push({
     path: `/projects/${p.id}`,
     title: `${p.title} | ${NAME}`,
-    desc: (p.summary || '').slice(0, 300),
+    desc: p.summary || '',
     project: p,
   });
 }
