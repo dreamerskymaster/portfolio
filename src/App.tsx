@@ -25,7 +25,6 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Certifications = lazy(() => import('./pages/Certifications'));
 const CareerArtifacts = lazy(() => import('./pages/CareerArtifacts'));
 const Resume = lazy(() => import('./pages/Resume'));
-const Presentation = lazy(() => import('./internship/Presentation'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 import { ThemeProvider } from './context/ThemeContext';
@@ -98,7 +97,6 @@ function AnimatedRoutes() {
           <Route path="/career-artifacts" element={<CareerArtifacts />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/resume" element={<Resume />} />
-          <Route path="/presentation" element={<Presentation />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
