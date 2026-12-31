@@ -155,10 +155,10 @@ const Home: React.FC = () => {
                 <motion.div variants={itemVariants} className="mb-6">
                   <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full border border-primary/20">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                      <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                     </span>
-                    Currently: Inventory Forecast Analyst at VAN DYK Recycling Solutions | OPT through Jul 2027, STEM OPT eligible
+                    Currently: Inventory Forecast Analyst at Van Dyk Recycling Solutions · OPT through Jul 2027, STEM OPT eligible
                   </span>
                 </motion.div>
 

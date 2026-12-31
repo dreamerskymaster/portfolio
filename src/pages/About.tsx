@@ -216,7 +216,7 @@ const About: React.FC = () => {
                 className="w-3 h-3 bg-emerald-500 rounded-full"
               />
               <span className="text-emerald-800 dark:text-emerald-300 font-semibold">
-                Inventory Forecast Analyst at Van Dyk Recycling Solutions | OPT through Jul 2027, STEM OPT eligible
+                Inventory Forecast Analyst at Van Dyk Recycling Solutions · OPT through Jul 2027, STEM OPT eligible
               </span>
               <motion.span
                 animate={{ rotate: [0, 10, -10, 0] }}

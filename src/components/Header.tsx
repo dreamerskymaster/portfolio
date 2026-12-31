@@ -58,15 +58,15 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
       links: [
         { name: 'About & Journey', href: '/about', icon: User, desc: 'My engineering background & philosophy' },
         { name: 'Resume', href: '/resume', icon: Download, desc: 'Professional summary & downloadable CV' },
-        { name: 'Certifications', href: '/certifications', icon: Award, desc: 'Verified technical & professional credentials' },
+        { name: 'Certifications', href: '/certifications', icon: Award, desc: 'Certificates and courses' },
       ]
     },
     {
       name: 'Portfolio',
       links: [
         { name: 'Projects', href: '/projects', icon: Layers, desc: 'Detailed engineering & AI project breakdowns' },
-        { name: 'Writings', href: '/writings', icon: BookOpen, desc: 'Technical articles & industry insights' },
-        { name: 'Career Artifacts', href: '/career-artifacts', icon: FileText, desc: 'Evidence of professional impact and tools' },
+        { name: 'Writings', href: '/writings', icon: BookOpen, desc: 'Articles, research papers and newsletter issues' },
+        { name: 'Career Artifacts', href: '/career-artifacts', icon: FileText, desc: 'Internship and industry visit reports' },
         { name: 'Hobbies & Life', href: '/hobbies', icon: Heart, desc: 'Personal interests and creative pursuits' },
       ]
     },
