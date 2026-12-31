@@ -198,7 +198,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
 
           {/* Cover image, or a compact themed band for a project without one;
               the band, not the text, takes up any extra row height. */}
-          <ProjectCover image={cover} icon={group.icon} label={group.label} className={cover ? '' : 'flex-1'} />
+          <ProjectCover image={cover} icon={group.icon} className={cover ? '' : 'flex-1'} />
 
           <div className={`p-6 flex flex-col ${cover ? 'flex-1' : ''}`}>
             <div className="mb-3 flex items-center gap-2 flex-wrap">
