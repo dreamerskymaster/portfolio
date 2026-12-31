@@ -90,7 +90,7 @@ const Writings: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Writings & Research | Ajith Srikanth</title>
+        <title>Writings | Ajith Srikanth</title>
         <meta name="description" content="Articles, research papers and newsletter issues by Ajith Srikanth on manufacturing, automation and AI." />
       </Helmet>
       <div className="min-h-screen bg-bg">

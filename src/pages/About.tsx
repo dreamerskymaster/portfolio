@@ -150,7 +150,7 @@ const About: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>About Ajith Srikanth | Manufacturing & Automation Journey</title>
+        <title>About Ajith Srikanth</title>
         <meta name="description" content="Explore the technical evolution of Ajith Srikanth, from Mechatronics foundations to leading about 30 direct reports at Hero MotoCorp and building AI tools for manufacturing operations." />
       </Helmet>
       <div className="min-h-screen relative overflow-hidden">

@@ -23,7 +23,7 @@ const Contact: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Contact | Ajith Srikanth</title>
+        <title>Contact Ajith Srikanth</title>
         <meta name="description" content="Contact Ajith Srikanth about manufacturing, operations analytics and applied-AI roles." />
       </Helmet>
       <div className="min-h-screen bg-bg">
