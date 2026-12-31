@@ -188,7 +188,7 @@ const Home: React.FC = () => {
               <ParallaxHeading distance={30}>
                 <div>
                   <h2 className="text-3xl font-bold mb-2">Selected Work</h2>
-                  <p className="text-muted-foreground">Recent breakdown of my engineering journey.</p>
+                  <p className="text-muted-foreground">Recent work, from the shop floor to the data stack.</p>
                 </div>
               </ParallaxHeading>
               <Button to="/projects" variant="outline">View All</Button>
