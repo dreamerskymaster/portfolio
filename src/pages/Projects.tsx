@@ -182,6 +182,7 @@ const Projects: React.FC = () => {
 
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const group = groupById(groupOf(project));
+  const cover = project.images?.[0];
   const isNda = project.category === 'Van Dyk Recycling Solutions' && (!project.links?.repo || project.links.repo === '#');
 
   return (
@@ -195,10 +196,11 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
       <TiltWrapper className="rounded-3xl h-full" maxTilt={3}>
         <div className="relative h-full flex flex-col bg-card/70 backdrop-blur-xl border border-border rounded-3xl overflow-hidden hover:border-primary/40 transition-colors duration-300 hover:shadow-xl">
 
-          {/* Cover image, or a tidy themed panel for a project without one. */}
-          <ProjectCover image={project.images?.[0]} icon={group.icon} label={group.label} />
+          {/* Cover image, or a compact themed band for a project without one;
+              the band, not the text, takes up any extra row height. */}
+          <ProjectCover image={cover} icon={group.icon} label={group.label} className={cover ? '' : 'flex-1'} />
 
-          <div className="p-6 flex flex-col flex-1">
+          <div className={`p-6 flex flex-col ${cover ? 'flex-1' : ''}`}>
             <div className="mb-3 flex items-center gap-2 flex-wrap">
               {project.category && (
                 <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 rounded-full border border-primary/20">{project.category}</span>
