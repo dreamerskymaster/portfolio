@@ -415,7 +415,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                         onClick={() => handleResultClick(result)}
                         className="w-full flex items-start gap-3 px-4 py-3 hover:bg-muted/50 transition-colors text-left border-b border-border last:border-0"
                       >
-                        <span className={`inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded-full mt-0.5 ${result.type === 'project' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' :
+                        <span className={`inline-block px-2 py-0.5 text-xs font-bold uppercase rounded-full mt-0.5 ${result.type === 'project' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' :
                           result.type === 'writing' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
                             'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400'
                           }`}>

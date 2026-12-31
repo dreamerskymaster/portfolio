@@ -65,7 +65,7 @@ const Footer: React.FC = () => {
           <div className="col-span-2 md:col-span-1 space-y-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent-1 rounded-xl flex items-center justify-center font-bold text-lg shadow-lg shadow-primary/20">
-                <span className="text-white">AS</span>
+                <span className="text-primary-contrast">AS</span>
               </div>
               <div className="flex flex-col">
                 <span className="text-lg font-bold text-fg">{profile.name}</span>

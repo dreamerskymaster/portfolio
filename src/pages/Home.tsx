@@ -277,7 +277,7 @@ const Home: React.FC = () => {
                     {/* Image only when the project has one; otherwise a compact text card. */}
                     {project.images && project.images.length > 0 && (
                       <div className="aspect-video overflow-hidden relative">
-                        <TiltImage src={project.images[0]} alt={project.title} />
+                        <TiltImage src={project.images[0]} alt="" />
                         <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent"></div>
                       </div>
                     )}
