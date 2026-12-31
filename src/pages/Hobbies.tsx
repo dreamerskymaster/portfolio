@@ -57,6 +57,7 @@ const HobbyCard: React.FC<{ hobby: Hobby; onOpen: (opener: HTMLElement) => void 
       {hobby.description}
     </p>
 
+    {hobby.highlights.length > 0 && (
     <ul className="space-y-1.5 mb-5 text-sm text-muted-foreground">
       {hobby.highlights.slice(0, 3).map((h) => (
         <li key={h} className="flex items-start gap-2">
@@ -65,7 +66,10 @@ const HobbyCard: React.FC<{ hobby: Hobby; onOpen: (opener: HTMLElement) => void 
         </li>
       ))}
     </ul>
+    )}
 
+    {/* Only hobbies with photos or videos open a dialog. */}
+    {hobby.media.length > 0 && (
     <div className="mt-auto flex items-center justify-between pt-4 border-t border-border">
       {/* The ::after overlay makes the whole card open the dialog. */}
       <button
@@ -85,6 +89,7 @@ const HobbyCard: React.FC<{ hobby: Hobby; onOpen: (opener: HTMLElement) => void 
         ))}
       </div>
     </div>
+    )}
   </motion.li>
 );
 
@@ -263,7 +268,7 @@ const Hobbies: React.FC = () => {
                               {m.type === 'image' ? (
                                 <img
                                   src={m.src}
-                                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                  className="w-full h-full object-contain"
                                   alt={m.caption ? `${m.alt}: ${m.caption}` : m.alt}
                                   loading="lazy"
                                   draggable="false"
@@ -279,7 +284,7 @@ const Hobbies: React.FC = () => {
                                   controlsList="nodownload noremoteplayback"
                                   preload="metadata"
                                   aria-label={m.caption ? `${m.alt}: ${m.caption}` : m.alt}
-                                  className="w-full h-full object-cover"
+                                  className="w-full h-full object-contain bg-black"
                                 >
                                   Your browser does not support the video tag.
                                 </video>
@@ -291,6 +296,7 @@ const Hobbies: React.FC = () => {
                     </div>
 
                     <div className="space-y-8">
+                      {selectedHobby.highlights.length > 0 && (
                       <div className="bg-slate-50 dark:bg-slate-800/50 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800">
                         <h3 className="font-black text-slate-700 dark:text-slate-300 text-sm uppercase tracking-widest mb-6 font-sans">Highlights</h3>
                         <ul className="space-y-5">
@@ -304,7 +310,9 @@ const Hobbies: React.FC = () => {
                           ))}
                         </ul>
                       </div>
+                      )}
 
+                      {selectedHobby.funFact && (
                       <div className="p-6 sm:p-8 rounded-3xl bg-indigo-500/5 border border-indigo-500/20">
                         <h3 className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-black text-sm uppercase tracking-widest mb-2 font-sans">
                           <Lightbulb className="w-4 h-4" aria-hidden="true" />
@@ -312,6 +320,7 @@ const Hobbies: React.FC = () => {
                         </h3>
                         <p className="text-indigo-800 dark:text-indigo-200 italic">"{selectedHobby.funFact}"</p>
                       </div>
+                      )}
                     </div>
                   </div>
                 </div>
