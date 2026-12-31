@@ -48,6 +48,11 @@ const persist = () => {
   }, 250);
 };
 
+const isReloadOrHistoryLoad = (): boolean => {
+  const nav = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
+  return nav?.type === 'reload' || nav?.type === 'back_forward';
+};
+
 // 'instant' overrides the stylesheet's `scroll-behavior: smooth`.
 const scrollToY = (top: number) => window.scrollTo({ top, left: 0, behavior: 'instant' });
 
@@ -97,10 +102,15 @@ const ScrollToTop = () => {
   // block is), and scrolling here happens before it is painted.
   useLayoutEffect(() => {
     activeEntry.current = entry;
-    const pathChanged = previousPath.current !== null && previousPath.current !== location.pathname;
+    const firstRun = previousPath.current === null;
+    const pathChanged = !firstRun && previousPath.current !== location.pathname;
     previousPath.current = location.pathname;
 
-    const target = navigationType === 'POP' ? positions.get(entry) : undefined;
+    // The router reports the first page of a load as a POP. Restore it only
+    // when the browser says this load is a reload or a Back/Forward into the
+    // site, not when the visitor arrives fresh (typed URL, outside link).
+    const restorable = navigationType === 'POP' && (!firstRun || isReloadOrHistoryLoad());
+    const target = restorable ? positions.get(entry) : undefined;
     if (target === undefined) {
       if (pathChanged) scrollToY(0);
       return;
