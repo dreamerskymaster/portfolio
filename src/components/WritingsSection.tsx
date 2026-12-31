@@ -29,52 +29,56 @@ const WritingsSection: React.FC = () => {
         <div className="grid md:grid-cols-2 gap-8">
           {recentWritings.map((post, index) => {
             const isInternal = !post.url.startsWith('http');
-            const CardWrapper = isInternal ? MotionLink : motion.a;
-            const extraProps = isInternal ? { to: post.url } : { href: post.url, target: '_blank', rel: 'noopener noreferrer' };
-
-            return (
-              <CardWrapper
-                key={post.title}
-                {...(extraProps as any)}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.2, duration: 0.5 }}
-                viewport={{ once: true }}
-                className="group flex flex-col p-8 bg-card border border-border rounded-3xl hover:shadow-xl transition-all duration-300"
-              >
-                <div className="h-full flex flex-col">
-                  <div className="flex items-start justify-between mb-6">
-                    <div className="p-3 bg-primary/10 rounded-xl">
-                      <BookOpen className="w-6 h-6 text-primary" />
-                    </div>
-                    {post.date && (
-                      <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full border border-border">
-                        {formatPublicationDate(post.date)}
-                      </span>
-                    )}
+            const motionProps = {
+              initial: { opacity: 0, y: 20 },
+              whileInView: { opacity: 1, y: 0 },
+              transition: { delay: index * 0.2, duration: 0.5 },
+              viewport: { once: true },
+              className: 'group flex flex-col p-8 bg-card border border-border rounded-3xl hover:shadow-xl transition-all duration-300',
+            };
+            const content = (
+              <div className="h-full flex flex-col">
+                <div className="flex items-start justify-between mb-6">
+                  <div className="p-3 bg-primary/10 rounded-xl">
+                    <BookOpen className="w-6 h-6 text-primary" aria-hidden="true" />
                   </div>
-
-                  <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                    {post.title}
-                  </h3>
-
-                  <p className="text-muted-foreground mb-6 line-clamp-3">
-                    {post.summary}
-                  </p>
-
-                  <div className="mt-auto flex items-center text-primary font-semibold group-hover:gap-2 transition-all">
-                    Read Article
-                    {isInternal
-                      ? <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
-                      : (
-                        <>
-                          <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
-                          <span className="sr-only">(opens in a new tab)</span>
-                        </>
-                      )}
-                  </div>
+                  {post.date && (
+                    <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full border border-border">
+                      {formatPublicationDate(post.date)}
+                    </span>
+                  )}
                 </div>
-              </CardWrapper>
+
+                <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                  {post.title}
+                </h3>
+
+                <p className="text-muted-foreground mb-6 line-clamp-3">
+                  {post.summary}
+                </p>
+
+                <div className="mt-auto flex items-center text-primary font-semibold group-hover:gap-2 transition-all">
+                  Read Article
+                  {isInternal
+                    ? <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                    : (
+                      <>
+                        <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </>
+                    )}
+                </div>
+              </div>
+            );
+
+            return isInternal ? (
+              <MotionLink key={post.title} to={post.url} {...motionProps}>
+                {content}
+              </MotionLink>
+            ) : (
+              <motion.a key={post.title} href={post.url} target="_blank" rel="noopener noreferrer" {...motionProps}>
+                {content}
+              </motion.a>
             );
           })}
         </div>
