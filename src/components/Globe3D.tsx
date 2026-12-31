@@ -30,7 +30,10 @@ const PATHS = [
 
 const TOTAL_SIM_DURATION = PATHS.reduce((acc, p) => acc + p.duration, 0) + 2000;
 
-const GLOBE_MASK = 'radial-gradient(ellipse 70% 62% at 50% 50%, #000 55%, transparent 100%)';
+// closest-side: the ellipse ends exactly at the container's edges, so the
+// canvas is fully transparent there even while the camera is zoomed in on the
+// surface (no hard edge next to the hero copy at any width).
+const GLOBE_MASK = 'radial-gradient(ellipse closest-side at 50% 50%, #000 50%, transparent 100%)';
 
 const latLonToVector3 = (lat: number, lon: number, radius: number) => {
   const phi = (90 - lat) * (Math.PI / 180);
