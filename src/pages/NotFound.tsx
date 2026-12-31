@@ -9,9 +9,11 @@ import Button from '../components/ui/Button';
 const NotFound: React.FC = () => {
   return (
     <PageTransition>
-      {/* Soft-404 guard: the SPA answers 200 for unknown URLs. */}
+      {/* Vercel serves 404.html with a 404 status for unknown URLs; noindex
+          also covers a 404 reached by in-app navigation. */}
       <Helmet>
         <title>Page not found | Ajith Srikanth</title>
+        <meta name="description" content="This page does not exist. Browse Ajith Srikanth's projects, writing and resume instead." />
         <meta name="robots" content="noindex" />
       </Helmet>
       <div className="min-h-screen bg-bg flex items-center justify-center">

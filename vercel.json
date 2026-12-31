@@ -1,15 +1,45 @@
 {
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/presentation",
       "destination": "/projects",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/((?!api/|.*\\.).*)",
-      "destination": "/index.html"
+      "source": "/projects/peizoelectric-bag",
+      "destination": "/projects/piezoelectric-bag",
+      "permanent": true
+    },
+    {
+      "source": "/projects/mano-ai-cnc-robotics",
+      "destination": "/projects/mano-ai",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ai-powered-manufacturing",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/blockchain-supply-chain",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/data-extractor-suite",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/portfolio-website",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/sustainable-energy-systems",
+      "destination": "/projects",
+      "permanent": true
     }
   ],
   "headers": [
