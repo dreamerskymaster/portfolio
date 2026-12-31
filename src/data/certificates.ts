@@ -695,7 +695,8 @@ export const certificates: Certificate[] = [
     kind: 'language',
     topic: 'Language',
     year: '2023',
-    filePath: '/certificates/IELTS/IELTS 2023.pdf',
+    month: 'Nov',
+    score: '7.5 overall (CEFR C1)',
     description: 'International English Language Testing System - Academic',
     skills: ['English Proficiency', 'Communication', 'Academic Writing'],
     relevance: 'International communication and academic readiness'
