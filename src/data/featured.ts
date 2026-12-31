@@ -47,27 +47,6 @@ export function sortProjectsForDisplay<T extends Project>(projects: readonly T[]
 }
 
 /**
- * Filter groups for the Projects page, derived from each project's free-text
- * `category` so profile.ts does not need a new field.
- */
-export const PROJECT_GROUPS = [
-  { id: 'vdrs', label: 'Van Dyk (VDRS)' },
-  { id: 'hero', label: 'Hero MotoCorp' },
-  { id: 'academic', label: 'Academic & research' },
-  { id: 'side', label: 'Side projects & client sites' },
-] as const;
-
-export type ProjectGroupId = (typeof PROJECT_GROUPS)[number]['id'];
-
-export function projectGroup(p: Project): ProjectGroupId {
-  const category = (p.category || '').toLowerCase();
-  if (category.includes('van dyk')) return 'vdrs';
-  if (category.includes('hero motocorp')) return 'hero';
-  if (category.includes('independent') || category.includes('client')) return 'side';
-  return 'academic';
-}
-
-/**
  * Formats a writing's date for display. Accepts 'YYYY-MM-DD' ('Jul 31, 2022'),
  * 'YYYY-MM' when only the issue month is known ('Jun 2022') and 'YYYY'.
  * Anything else is shown as written.

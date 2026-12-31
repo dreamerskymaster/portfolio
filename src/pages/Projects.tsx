@@ -101,8 +101,11 @@ const Projects: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Engineering Projects | Ajith Srikanth Portfolio</title>
-        <meta name="description" content="A curated collection of intelligent systems, automation architectures, and digital transformations. Featuring work from Hero MotoCorp, VDRS, and academic research." />
+        <title>Projects | Ajith Srikanth</title>
+        <meta
+          name="description"
+          content={`${profile.projects.length} engineering and applied-AI projects spanning inventory analytics, AI agents and automation, computer vision, PLC control and manufacturing systems.`}
+        />
       </Helmet>
       <div className="min-h-screen relative overflow-hidden">
 

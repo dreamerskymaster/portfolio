@@ -7,7 +7,8 @@ import { CircleDot, CheckCircle2 } from 'lucide-react';
  * Static: no infinite pulse.
  */
 const StatusChip: React.FC<{ status: string; className?: string }> = ({ status, className = '' }) => {
-  const inProgress = status === 'In Progress';
+  // Unfinished work is amber; finished, live or published work is blue.
+  const inProgress = /^(in progress|prototype)$/i.test(status.trim());
   return (
     <span
       className={`px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-full border inline-flex items-center gap-1.5 ${inProgress

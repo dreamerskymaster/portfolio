@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -98,6 +98,10 @@ const StatCard: React.FC<{ icon: React.ReactNode; label: string; value: string; 
 
 const ProjectDetail: React.FC = () => {
   const { slug = '' } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
+  // Cards on /projects pass { from: 'projects' }: going back keeps the
+  // visitor's filter and scroll position. Anyone else gets a plain link.
+  const cameFromList = (useLocation().state as { from?: string } | null)?.from === 'projects';
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -284,7 +288,11 @@ const ProjectDetail: React.FC = () => {
         <div className="container mx-auto px-6">
           {/* Back Button */}
           <motion.div variants={itemVariants} className="mb-8">
-            <Button to="/projects" variant="ghost" className="flex items-center">
+            <Button
+              {...(cameFromList ? { onClick: () => navigate(-1) } : { to: '/projects' })}
+              variant="ghost"
+              className="flex items-center"
+            >
               <ArrowLeft className="w-4 h-4 mr-2" aria-hidden="true" />
               Back to Projects
             </Button>
