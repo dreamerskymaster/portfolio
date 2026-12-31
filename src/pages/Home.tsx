@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -22,9 +22,71 @@ import Chip from '../components/ui/Chip';
 import ImpactDashboard from '../components/ImpactDashboard';
 import { TiltWrapper, TiltImage } from '../components/TiltWrapper';
 import ParallaxHeading from '../components/ParallaxHeading';
+import { supportsWebGL } from '../utils/webgl';
+
+// three.js (~126 KB gzip) is only ever fetched through this import.
+const Globe3D = lazy(() => import('../components/Globe3D'));
+
+const GLOBE_QUERIES = ['(min-width: 1024px)', '(pointer: coarse)', '(prefers-reduced-motion: reduce)'];
+
+/**
+ * True where the hero has room for the 3D globe beside its copy: a desktop-
+ * width screen with a fine pointer, and no request for reduced motion.
+ * Phones, tablets and reduced-motion visitors get the plain hero.
+ */
+const readGlobeArea = (): boolean => {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  const [wide, coarse, reduced] = GLOBE_QUERIES.map(q => window.matchMedia(q).matches);
+  return wide && !coarse && !reduced;
+};
+
+const useGlobeArea = (): boolean => {
+  const [enabled, setEnabled] = useState(readGlobeArea);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const lists = GLOBE_QUERIES.map(q => window.matchMedia(q));
+    const update = () => setEnabled(readGlobeArea());
+    lists.forEach(mq => (mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update)));
+    return () => lists.forEach(mq => (mq.removeEventListener ? mq.removeEventListener('change', update) : mq.removeListener(update)));
+  }, []);
+
+  return enabled;
+};
+
+/**
+ * Loads the globe once the browser is idle after first paint, and only if
+ * WebGL works (the probe also runs on idle). Without WebGL the column stays
+ * empty and the page is unaffected.
+ */
+const HeroGlobe: React.FC = () => {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const load = () => { if (supportsWebGL()) setReady(true); };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(load, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(load, 1200);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <Globe3D />
+    </Suspense>
+  );
+};
 
 const Home: React.FC = () => {
   const [showNamaskaramModal, setShowNamaskaramModal] = useState(false);
+  const globeArea = useGlobeArea();
   const selectedWork = sortProjectsForDisplay(profile.projects).slice(0, 4);
 
   const scrollToSection = (sectionId: string) => {
@@ -72,6 +134,14 @@ const Home: React.FC = () => {
             <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:32px_32px] opacity-20 dark:opacity-5"></div>
           </div>
 
+          {/* 3D globe: its own column on the right of the hero, behind nothing
+              and under no text. It scrolls away with the hero. */}
+          {globeArea && (
+            <div className="absolute inset-y-0 right-0 w-[42%] z-0 pointer-events-none" aria-hidden="true">
+              <HeroGlobe />
+            </div>
+          )}
+
           <div className="container mx-auto px-6 relative z-10">
             <motion.div
               variants={containerVariants}
@@ -79,7 +149,8 @@ const Home: React.FC = () => {
               animate="visible"
               className="flex flex-col items-start w-full mx-auto"
             >
-              <div className="max-w-4xl">
+              {/* With the globe beside it, the copy keeps to the left 55%. */}
+              <div className={globeArea ? 'max-w-[55%]' : 'max-w-4xl'}>
                 {/* Status Badge */}
                 <motion.div variants={itemVariants} className="mb-6">
                   <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full border border-primary/20">
@@ -105,7 +176,9 @@ const Home: React.FC = () => {
                   >
                     <Heart aria-hidden="true" className="w-10 h-10 md:w-16 md:h-16 text-primary fill-primary/20 inline-block mr-4 align-middle transition-transform group-hover:scale-110" />
                     Namaskaram
-                  </motion.button>, I'm Ajith.
+                  </motion.button>,{' '}
+                  {/* Keeps "I'm Ajith." together when the heading wraps. */}
+                  <span className="whitespace-nowrap">I'm Ajith.</span>
                 </motion.h1>
 
                 {/* Tagline */}

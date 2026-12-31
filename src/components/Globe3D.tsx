@@ -30,6 +30,8 @@ const PATHS = [
 
 const TOTAL_SIM_DURATION = PATHS.reduce((acc, p) => acc + p.duration, 0) + 2000;
 
+const GLOBE_MASK = 'radial-gradient(ellipse 70% 62% at 50% 50%, #000 55%, transparent 100%)';
+
 const latLonToVector3 = (lat: number, lon: number, radius: number) => {
   const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lon + 180) * (Math.PI / 180);
@@ -50,8 +52,9 @@ const Globe3D = () => {
   useEffect(() => {
     if (!containerRef.current || !canvasRef.current) return;
 
-    const width = containerRef.current.clientWidth;
-    const height = containerRef.current.clientHeight;
+    const container = containerRef.current;
+    const width = Math.max(1, container.clientWidth);
+    const height = Math.max(1, container.clientHeight);
     const scene = new THREE.Scene();
 
     // Theme-based background - Use transparent to let CSS background show through, or specific color
@@ -73,7 +76,8 @@ const Globe3D = () => {
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(width, height);
+    // CSS sizes the canvas (w-full h-full); only the drawing buffer is set here.
+    renderer.setSize(width, height, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
     const globeRadius = 10;
@@ -392,7 +396,8 @@ const Globe3D = () => {
     const pathGlow = new THREE.Line(trailGeometry, pathGlowMat);
     earth.add(pathGlow);
 
-    let frameId: number;
+    let frameId = 0;
+    let running = false;
     const startTime = performance.now();
 
     // Reusable objects for animation loop to avoid GC pressure
@@ -416,6 +421,7 @@ const Globe3D = () => {
 
 
     const animate = (time: number) => {
+      if (!running) return;
       frameId = requestAnimationFrame(animate);
       const elapsedTotal = (time - startTime) % TOTAL_SIM_DURATION;
       const pulse = 1 + Math.sin(time * 0.005) * 0.2;
@@ -553,18 +559,48 @@ const Globe3D = () => {
       renderer.render(scene, camera);
     };
 
-    frameId = requestAnimationFrame(animate);
-
-    const handleResize = () => {
-      if (!containerRef.current) return;
-      camera.aspect = containerRef.current.clientWidth / containerRef.current.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+    // Render only while the globe is on screen and the tab is visible: once the
+    // hero scrolls away the loop stops, so it costs nothing further down the page.
+    let inView = true;
+    const startLoop = () => {
+      if (running) return;
+      running = true;
+      frameId = requestAnimationFrame(animate);
     };
-    window.addEventListener('resize', handleResize);
+    const stopLoop = () => {
+      running = false;
+      cancelAnimationFrame(frameId);
+    };
+    const sync = () => (inView && !document.hidden ? startLoop() : stopLoop());
+    sync();
+
+    const intersection = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      })
+      : null;
+    intersection?.observe(container);
+    document.addEventListener('visibilitychange', sync);
+
+    // Follow the size of the globe's own box, not the window.
+    const handleResize = () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    };
+    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    if (resize) resize.observe(container);
+    else window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stopLoop();
+      intersection?.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      resize?.disconnect();
       window.removeEventListener('resize', handleResize);
       renderer.dispose();
       scene.clear();
@@ -578,17 +614,17 @@ const Globe3D = () => {
     };
   }, [isDark]); // Re-run when theme changes to update star colors
 
+  // Fills its parent: Home places it in the hero's right-hand column, beside
+  // the copy, so nothing it draws can reach the text. The edges fade out
+  // into the page background.
   return (
-    <div className="fixed inset-0 -z-10 w-full h-full bg-bg pointer-events-none transition-colors duration-500" aria-hidden="true">
-      {/* The globe sits in the right-hand part of the viewport, beside the hero
-          copy rather than behind it. */}
-      <div ref={containerRef} className="absolute inset-y-0 right-0 w-full lg:w-[62%]">
-        <canvas ref={canvasRef} className="w-full h-full opacity-60" />
-      </div>
-      {/* Fade top and bottom into the page background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/70 via-transparent to-bg/90" />
-      {/* Scrim under the left-aligned hero copy so text never sits on the globe */}
-      <div className="absolute inset-0 bg-gradient-to-r from-bg from-30% via-bg/70 via-50% to-transparent to-75%" />
+    <div
+      ref={containerRef}
+      className="absolute inset-0 pointer-events-none"
+      style={{ maskImage: GLOBE_MASK, WebkitMaskImage: GLOBE_MASK }}
+      aria-hidden="true"
+    >
+      <canvas ref={canvasRef} className="block w-full h-full opacity-70" />
     </div>
   );
 };
