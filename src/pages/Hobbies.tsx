@@ -244,85 +244,97 @@ const Hobbies: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-6 sm:p-10">
-                  <div className="grid md:grid-cols-2 gap-10 md:gap-16">
-                    <div className="space-y-10">
-                      <section>
-                        <div className="flex items-center gap-2 mb-4 text-indigo-700 dark:text-indigo-300">
-                          <Target className="w-5 h-5" aria-hidden="true" />
-                          <h3 className="text-sm font-black uppercase tracking-widest font-sans">About</h3>
-                        </div>
-                        <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-serif">
-                          {selectedHobby.description}
-                        </p>
-                      </section>
+                <div className="p-6 sm:p-10 space-y-10">
+                  {(() => {
+                    const hasSide = selectedHobby.highlights.length > 0 || Boolean(selectedHobby.funFact);
+                    return (
+                      <div className={`grid gap-8 md:gap-12 items-start ${hasSide ? 'md:grid-cols-2' : ''}`}>
+                        <section>
+                          <div className="flex items-center gap-2 mb-4 text-indigo-700 dark:text-indigo-300">
+                            <Target className="w-5 h-5" aria-hidden="true" />
+                            <h3 className="text-sm font-black uppercase tracking-widest font-sans">About</h3>
+                          </div>
+                          <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-serif">
+                            {selectedHobby.description}
+                          </p>
+                        </section>
 
-                      <section>
-                        <div className="flex items-center gap-2 mb-4 text-indigo-700 dark:text-indigo-300">
-                          <Camera className="w-5 h-5" aria-hidden="true" />
-                          <h3 className="text-sm font-black uppercase tracking-widest font-sans">Photos and videos</h3>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          {selectedHobby.media.map((m) => (
-                            <div key={m.src} className="group relative aspect-video bg-slate-100 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-lg">
-                              {m.type === 'image' ? (
-                                <img
-                                  src={m.src}
-                                  className="w-full h-full object-contain"
-                                  alt={m.caption ? `${m.alt}: ${m.caption}` : m.alt}
-                                  loading="lazy"
-                                  draggable="false"
-                                  onError={(e) => {
-                                    // Hide a missing file instead of showing a stock photo.
-                                    (e.currentTarget.parentElement as HTMLElement).style.display = 'none';
-                                  }}
-                                />
-                              ) : (
-                                <video
-                                  src={m.src}
-                                  controls
-                                  controlsList="nodownload noremoteplayback"
-                                  preload="metadata"
-                                  aria-label={m.caption ? `${m.alt}: ${m.caption}` : m.alt}
-                                  className="w-full h-full object-contain bg-black"
-                                >
-                                  Your browser does not support the video tag.
-                                </video>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </section>
-                    </div>
-
-                    <div className="space-y-8">
-                      {selectedHobby.highlights.length > 0 && (
-                      <div className="bg-slate-50 dark:bg-slate-800/50 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800">
-                        <h3 className="font-black text-slate-700 dark:text-slate-300 text-sm uppercase tracking-widest mb-6 font-sans">Highlights</h3>
-                        <ul className="space-y-5">
-                          {selectedHobby.highlights.map((h) => (
-                            <li key={h} className="flex gap-4 items-center">
-                              <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center shrink-0">
-                                <Star className="w-4 h-4 text-amber-500" aria-hidden="true" />
+                        {hasSide && (
+                          <div className="space-y-6">
+                            {selectedHobby.highlights.length > 0 && (
+                              <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-800">
+                                <h3 className="font-black text-slate-700 dark:text-slate-300 text-sm uppercase tracking-widest mb-4 font-sans">Highlights</h3>
+                                <ul className="space-y-4">
+                                  {selectedHobby.highlights.map((h) => (
+                                    <li key={h} className="flex gap-4 items-center">
+                                      <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center shrink-0">
+                                        <Star className="w-4 h-4 text-amber-500" aria-hidden="true" />
+                                      </div>
+                                      <p className="text-sm text-slate-700 dark:text-slate-300 font-medium leading-snug">{h}</p>
+                                    </li>
+                                  ))}
+                                </ul>
                               </div>
-                              <p className="text-sm text-slate-700 dark:text-slate-300 font-medium leading-snug">{h}</p>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      )}
+                            )}
 
-                      {selectedHobby.funFact && (
-                      <div className="p-6 sm:p-8 rounded-3xl bg-indigo-500/5 border border-indigo-500/20">
-                        <h3 className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-black text-sm uppercase tracking-widest mb-2 font-sans">
-                          <Lightbulb className="w-4 h-4" aria-hidden="true" />
-                          Fun fact
-                        </h3>
-                        <p className="text-indigo-800 dark:text-indigo-200 italic">"{selectedHobby.funFact}"</p>
+                            {selectedHobby.funFact && (
+                              <div className="p-6 rounded-3xl bg-indigo-500/5 border border-indigo-500/20">
+                                <h3 className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-black text-sm uppercase tracking-widest mb-2 font-sans">
+                                  <Lightbulb className="w-4 h-4" aria-hidden="true" />
+                                  Fun fact
+                                </h3>
+                                <p className="text-indigo-800 dark:text-indigo-200 italic">"{selectedHobby.funFact}"</p>
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
-                      )}
-                    </div>
-                  </div>
+                    );
+                  })()}
+
+                  {selectedHobby.media.length > 0 && (
+                    <section>
+                      <div className="flex items-center gap-2 mb-4 text-indigo-700 dark:text-indigo-300">
+                        <Camera className="w-5 h-5" aria-hidden="true" />
+                        <h3 className="text-sm font-black uppercase tracking-widest font-sans">Photos and videos</h3>
+                      </div>
+                      {/* Columns keep each photo at its own shape: no cropping, no empty bars. */}
+                      <ul role="list" className="columns-1 sm:columns-2 lg:columns-3 gap-4">
+                        {selectedHobby.media.map((m) => (
+                          <li
+                            key={m.src}
+                            className="mb-4 break-inside-avoid rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg"
+                          >
+                            {m.type === 'image' ? (
+                              <img
+                                src={m.src}
+                                className="block w-full h-auto"
+                                alt={m.caption ? `${m.alt}: ${m.caption}` : m.alt}
+                                loading="lazy"
+                                draggable="false"
+                                onError={(e) => {
+                                  // Hide a missing file instead of showing a stock photo.
+                                  (e.currentTarget.parentElement as HTMLElement).style.display = 'none';
+                                }}
+                              />
+                            ) : (
+                              <video
+                                src={m.src}
+                                controls
+                                controlsList="nodownload noremoteplayback"
+                                preload="metadata"
+                                playsInline
+                                aria-label={m.caption ? `${m.alt}: ${m.caption}` : m.alt}
+                                className="block w-full h-auto max-h-[75vh] bg-black"
+                              >
+                                Your browser does not support the video tag.
+                              </video>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
                 </div>
               </motion.div>
             </motion.div>
