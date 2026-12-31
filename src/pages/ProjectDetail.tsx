@@ -1,8 +1,25 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, Github, ExternalLink, Calendar, User, Target, BarChart, Settings, Briefcase, Lock, FileText } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BarChart,
+  Briefcase,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FileText,
+  Github,
+  Lock,
+  Settings,
+  Target,
+  User,
+  Users,
+  X,
+} from 'lucide-react';
 
 import { processMarkdownSync } from '../utils/content';
 import { profile } from '../data/profile';
@@ -12,14 +29,35 @@ import Chip from '../components/ui/Chip';
 import Marquee from '../components/ui/Marquee';
 import PageTransition from '../components/PageTransition';
 
+/** Old project URLs that still circulate, mapped to the page that replaced them. */
+const SLUG_ALIASES: Record<string, string> = {
+  'peizoelectric-bag': 'piezoelectric-bag',
+  'mano-ai-cnc-robotics': 'mano-ai',
+};
+
+/** Projects whose cover is a screenshot of the live public site rather than a diagram. */
+const LIVE_SITE_COVERS = new Set([
+  'half-marathon-pace-simulator',
+  'srikanth-consulting-site',
+  'vanna-reverie-art-portfolio',
+  'ie4351-cyber-physical-labs',
+]);
+
+/** Van Dyk projects that are public (so no "Confidential" badge). */
+const PUBLIC_VDRS_PROJECTS = new Set(['vdrs-website']);
+
+const HERO_ID = 'hero-motocorp-transformation';
+
 interface ViewProject {
   id: string;
   title: string;
+  subtitle?: string;
   category?: string;
   /** Shown exactly as written in profile.ts ("May 2025 - Dec 2025", "Spring 2026", "2022-2024"). */
   timeline?: string;
   status?: string;
-  role: string;
+  role?: string;
+  team?: string;
   summary: string;
   tech: string[];
   links: {
@@ -29,20 +67,39 @@ interface ViewProject {
     papers?: string;
     paper?: string;
   };
-  images: string[];
+  cover?: string;
+  coverAlt: string;
+  /** Every image after the cover. */
+  gallery: string[];
   /** Rendered HTML of the project's markdown body. */
   content: string;
   businessContext?: string;
   technicalSolution?: Record<string, string[]>;
-  quantifiedResults?: Record<string, string>;
+  quantifiedResults: [string, string][];
 }
 
 /** The markdown body repeats the page title as `# Title`; the page already has that h1. */
 const stripLeadingTitle = (markdown: string) => markdown.replace(/^\s*#\s[^\n]*\n+/, '');
 
+/** "Team of 3", "About 30 direct reports" describe the team; "Solo Developer" describes the role. */
+const describesTeam = (s: string) => /^(team|about|\d)/i.test(s.trim());
+
+const isRealLink = (url?: string) => Boolean(url && url !== '#');
+
+const StatCard: React.FC<{ icon: React.ReactNode; label: string; value: string; tint: string }> = ({ icon, label, value, tint }) => (
+  <div className="bg-card border border-border p-4 rounded-2xl flex items-center gap-3 min-w-0">
+    <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${tint}`}>{icon}</div>
+    <div className="min-w-0">
+      <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">{label}</p>
+      <p className="text-sm font-bold text-foreground break-words">{value}</p>
+    </div>
+  </div>
+);
+
 const ProjectDetail: React.FC = () => {
-  const { slug } = useParams<{ slug: string }>();
+  const { slug = '' } = useParams<{ slug: string }>();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
@@ -57,49 +114,102 @@ const ProjectDetail: React.FC = () => {
     } catch (error) {
       console.error('Error rendering project markdown:', error);
     }
+    const team = p.teamSize?.trim() || undefined;
+    let role = p.role?.trim() || undefined;
+    // Older entries keep the role in teamSize ("Solo Developer"); show it as the role.
+    if (!role && team && !describesTeam(team)) role = team;
+    const images = p.images || [];
     return {
       id: p.id,
       title: p.title,
+      subtitle: p.subtitle,
       category: p.category,
       timeline: p.timeline || (p.date ? p.date.slice(0, 4) : undefined),
       status: p.status,
-      role: p.teamSize || 'Solo Developer',
+      role,
+      team: team && team !== role ? team : undefined,
       summary: p.summary,
       tech: p.technologies,
       links: p.links || {},
-      images: p.images || [],
+      cover: images[0],
+      coverAlt: LIVE_SITE_COVERS.has(p.id)
+        ? `Screenshot of the live ${p.title} site`
+        : `Illustrative diagram of ${p.title}`,
+      gallery: images.slice(1),
       content,
       businessContext: p.businessContext,
       technicalSolution: p.technicalSolution,
-      quantifiedResults: p.quantifiedResults,
+      quantifiedResults: Object.entries(p.quantifiedResults || {}),
     };
   }, [slug]);
 
-  const selectedImage = project && selectedIndex !== null ? project.images[selectedIndex] : null;
+  const neighbours = useMemo(() => {
+    const i = profile.projects.findIndex(p => p.id === slug);
+    if (i === -1) return { prev: undefined, next: undefined };
+    return { prev: profile.projects[i - 1], next: profile.projects[i + 1] };
+  }, [slug]);
+
+  const galleryLength = project?.gallery.length ?? 0;
+  const lightboxOpen = selectedIndex !== null && galleryLength > 0;
 
   const openImage = (index: number, trigger: HTMLElement) => {
     lastTriggerRef.current = trigger;
     setSelectedIndex(index);
   };
 
-  const closeImage = () => {
+  const closeImage = useCallback(() => {
     setSelectedIndex(null);
     lastTriggerRef.current?.focus();
-  };
+  }, []);
 
-  // Lightbox: move focus in, close on Escape, give focus back on close.
+  const step = useCallback(
+    (delta: number) => {
+      if (galleryLength === 0) return;
+      setSelectedIndex(i => (i === null ? i : (i + delta + galleryLength) % galleryLength));
+    },
+    [galleryLength],
+  );
+
+  // Close the lightbox when moving to another project.
   useEffect(() => {
-    if (selectedImage === null) return;
+    setSelectedIndex(null);
+  }, [slug]);
+
+  // Lightbox: move focus in, keep it inside, close on Escape, arrow keys page
+  // through the photos, give focus back on close, and stop the page scrolling.
+  useEffect(() => {
+    if (!lightboxOpen) return;
     closeButtonRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedIndex(null);
-        lastTriggerRef.current?.focus();
+        e.preventDefault();
+        closeImage();
+      } else if (e.key === 'ArrowRight') {
+        step(1);
+      } else if (e.key === 'ArrowLeft') {
+        step(-1);
+      } else if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button'));
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [selectedImage]);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [lightboxOpen, closeImage, step]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -122,11 +232,16 @@ const ProjectDetail: React.FC = () => {
     }
   };
 
+  if (!project && SLUG_ALIASES[slug]) {
+    return <Navigate to={`/projects/${SLUG_ALIASES[slug]}`} replace />;
+  }
+
   if (!project) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Helmet>
-          <title>Project not found - {profile.name}</title>
+          <title>Project not found | {profile.name}</title>
+          <meta name="description" content="This project does not exist. See all of Ajith Srikanth's projects instead." />
           <meta name="robots" content="noindex" />
         </Helmet>
         <div className="text-center">
@@ -145,10 +260,18 @@ const ProjectDetail: React.FC = () => {
     );
   }
 
+  const isHero = project.id === HERO_ID;
+  const showConfidential =
+    project.category === 'Van Dyk Recycling Solutions' &&
+    !isRealLink(project.links.repo) &&
+    !PUBLIC_VDRS_PROJECTS.has(project.id);
+  const selectedImage = lightboxOpen && selectedIndex !== null ? project.gallery[selectedIndex] : null;
+  const firstResult = project.quantifiedResults[0];
+
   return (
     <PageTransition>
       <Helmet>
-        <title>{project.title} - {profile.name}</title>
+        <title>{project.title} | {profile.name}</title>
         <meta name="description" content={project.summary} />
       </Helmet>
 
@@ -162,7 +285,7 @@ const ProjectDetail: React.FC = () => {
           {/* Back Button */}
           <motion.div variants={itemVariants} className="mb-8">
             <Button to="/projects" variant="ghost" className="flex items-center">
-              <ArrowLeft className="w-4 h-4 mr-2" />
+              <ArrowLeft className="w-4 h-4 mr-2" aria-hidden="true" />
               Back to Projects
             </Button>
           </motion.div>
@@ -170,25 +293,45 @@ const ProjectDetail: React.FC = () => {
           {/* Project Header */}
           <motion.div variants={itemVariants} className="mb-12">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground mb-4">
+                  {project.category && (
+                    <div className="flex items-center space-x-2">
+                      <Briefcase className="w-4 h-4" aria-hidden="true" />
+                      <span>{project.category}</span>
+                    </div>
+                  )}
                   {project.timeline && (
                     <div className="flex items-center space-x-2">
                       <Calendar className="w-4 h-4" aria-hidden="true" />
                       <span>{project.timeline}</span>
                     </div>
                   )}
-                  <div className="flex items-center space-x-2">
-                    <User className="w-4 h-4" />
-                    <span>{project.role}</span>
-                  </div>
+                  {project.role && (
+                    <div className="flex items-center space-x-2">
+                      <User className="w-4 h-4" aria-hidden="true" />
+                      <span>{project.role}</span>
+                    </div>
+                  )}
+                  {project.team && (
+                    <div className="flex items-center space-x-2">
+                      <Users className="w-4 h-4" aria-hidden="true" />
+                      <span>{project.team}</span>
+                    </div>
+                  )}
                 </div>
 
-                <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+                <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 break-words">
                   {project.title}
                 </h1>
 
-                <p className="text-xl text-muted-foreground mb-6">
+                {project.subtitle && (
+                  <p className="text-lg md:text-xl font-medium text-foreground/80 mb-4">
+                    {project.subtitle}
+                  </p>
+                )}
+
+                <p className="text-lg md:text-xl text-muted-foreground mb-6">
                   {project.summary}
                 </p>
 
@@ -200,25 +343,25 @@ const ProjectDetail: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-4">
-                  {project.links.demo && project.links.demo !== '#' && (
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+                  {isRealLink(project.links.demo) && (
                     <Button
                       href={project.links.demo}
                       target="_blank"
                       className="flex items-center"
                     >
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      View Demo
+                      <ExternalLink className="w-4 h-4 mr-2" aria-hidden="true" />
+                      View Live Site
                     </Button>
                   )}
-                  {project.links.repo && project.links.repo !== '#' && (
+                  {isRealLink(project.links.repo) && (
                     <Button
                       href={project.links.repo}
                       target="_blank"
                       variant="outline"
                       className="flex items-center"
                     >
-                      <Github className="w-4 h-4 mr-2" />
+                      <Github className="w-4 h-4 mr-2" aria-hidden="true" />
                       View Code
                     </Button>
                   )}
@@ -229,7 +372,7 @@ const ProjectDetail: React.FC = () => {
                       variant="outline"
                       className="flex items-center"
                     >
-                      <FileText className="w-4 h-4 mr-2" />
+                      <FileText className="w-4 h-4 mr-2" aria-hidden="true" />
                       Read Paper
                     </Button>
                   )}
@@ -240,14 +383,13 @@ const ProjectDetail: React.FC = () => {
                       variant="outline"
                       className="flex items-center"
                     >
-                      <FileText className="w-4 h-4 mr-2" />
+                      <FileText className="w-4 h-4 mr-2" aria-hidden="true" />
                       View Certificate
                     </Button>
                   )}
-                  {/* NDA Badge for Van Dyk projects with no public repo */}
-                  {project.category === 'Van Dyk Recycling Solutions' && (!project.links.repo || project.links.repo === '#') && (
-                    <div className="inline-flex items-center px-4 py-2 bg-amber-500/10 border border-amber-500/30 rounded-lg text-amber-600 dark:text-amber-400 text-sm font-medium">
-                      <Lock className="w-4 h-4 mr-2" />
+                  {showConfidential && (
+                    <div className="inline-flex items-center px-4 py-2 bg-amber-500/10 border border-amber-500/30 rounded-lg text-amber-800 dark:text-amber-300 text-sm font-medium">
+                      <Lock className="w-4 h-4 mr-2" aria-hidden="true" />
                       Confidential (NDA)
                     </div>
                   )}
@@ -256,48 +398,46 @@ const ProjectDetail: React.FC = () => {
             </div>
 
             {/* Quick Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+            <div className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4 mt-12">
               {project.timeline && (
-                <div className="bg-card border border-border p-4 rounded-2xl flex items-center gap-3">
-                  <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                    <Calendar className="w-5 h-5 text-primary" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">Timeline</p>
-                    <p className="text-sm font-bold">{project.timeline}</p>
-                  </div>
-                </div>
+                <StatCard
+                  icon={<Calendar className="w-5 h-5 text-primary" aria-hidden="true" />}
+                  tint="bg-primary/10"
+                  label="Timeline"
+                  value={project.timeline}
+                />
               )}
-              <div className="bg-card border border-border p-4 rounded-2xl flex items-center gap-3">
-                <div className="w-10 h-10 bg-accent-1/10 rounded-xl flex items-center justify-center">
-                  <User className="w-5 h-5 text-accent-1" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">Role</p>
-                  <p className="text-sm font-bold">{project.role}</p>
-                </div>
-              </div>
-              {project.quantifiedResults && Object.keys(project.quantifiedResults).length > 0 && (
-                <div className="bg-card border border-border p-4 rounded-2xl flex items-center gap-3">
-                  <div className="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center">
-                    <BarChart className="w-5 h-5 text-emerald-500" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">Impact</p>
-                    <p className="text-sm font-bold">{Object.values(project.quantifiedResults)[0]}</p>
-                  </div>
-                </div>
+              {project.role && (
+                <StatCard
+                  icon={<User className="w-5 h-5 text-accent-1" aria-hidden="true" />}
+                  tint="bg-accent-1/10"
+                  label="Role"
+                  value={project.role}
+                />
+              )}
+              {project.team && (
+                <StatCard
+                  icon={<Users className="w-5 h-5 text-accent-1" aria-hidden="true" />}
+                  tint="bg-accent-1/10"
+                  label="Team"
+                  value={project.team}
+                />
+              )}
+              {firstResult && (
+                <StatCard
+                  icon={<BarChart className="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />}
+                  tint="bg-emerald-500/10"
+                  label={firstResult[0]}
+                  value={firstResult[1]}
+                />
               )}
               {project.status && (
-                <div className="bg-card border border-border p-4 rounded-2xl flex items-center gap-3">
-                  <div className="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center">
-                    <Target className="w-5 h-5 text-purple-500" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">Status</p>
-                    <p className="text-sm font-bold">{project.status}</p>
-                  </div>
-                </div>
+                <StatCard
+                  icon={<Target className="w-5 h-5 text-purple-600 dark:text-purple-400" aria-hidden="true" />}
+                  tint="bg-purple-500/10"
+                  label="Status"
+                  value={project.status}
+                />
               )}
             </div>
           </motion.div>
@@ -310,9 +450,21 @@ const ProjectDetail: React.FC = () => {
               {/* Project Content */}
               <motion.div variants={itemVariants}>
                 <Card className="overflow-hidden border-border/50">
-                  <div className="p-8 md:p-12">
-                    {project.id === 'hero-motocorp-transformation' ? (
-                      <HeroMotoCorpContent content={project.content} images={project.images} />
+                  {project.cover && (
+                    <img
+                      src={project.cover}
+                      alt={project.coverAlt}
+                      className="block w-full aspect-video object-cover border-b border-border"
+                      decoding="async"
+                    />
+                  )}
+                  <div className="p-5 sm:p-8 md:p-12">
+                    {isHero ? (
+                      <HeroMotoCorpContent
+                        content={project.content}
+                        photos={project.gallery}
+                        onOpenPhoto={openImage}
+                      />
                     ) : (
                       <div
                         className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-primary prose-img:rounded-3xl"
@@ -323,26 +475,27 @@ const ProjectDetail: React.FC = () => {
                 </Card>
               </motion.div>
 
-              {/* Project Images - Replaced with Marquee for Hero MotoCorp */}
-              {project.id !== 'hero-motocorp-transformation' && project.images.length > 0 && (
+              {/* Gallery: every image after the cover. Hero MotoCorp shows its
+                  photos in the strip inside the article instead. */}
+              {!isHero && project.gallery.length > 0 && (
                 <motion.div variants={itemVariants}>
                   <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
-                    <Briefcase className="w-6 h-6 text-primary" />
+                    <Briefcase className="w-6 h-6 text-primary" aria-hidden="true" />
                     Project Gallery
                   </h2>
                   <div className="grid md:grid-cols-2 gap-6">
-                    {project.images.map((image, index) => (
+                    {project.gallery.map((image, index) => (
                       <motion.button
                         type="button"
-                        key={index}
+                        key={image}
                         whileHover={{ scale: 1.02 }}
                         className="group relative block w-full cursor-pointer overflow-hidden rounded-3xl border border-border text-left"
                         onClick={(e) => openImage(index, e.currentTarget)}
-                        aria-label={`Open image ${index + 1} of ${project.images.length}: ${project.title}`}
+                        aria-label={`Open image ${index + 1} of ${project.gallery.length}: ${project.title}`}
                       >
                         <img
                           src={image}
-                          alt={`${project.title} - image ${index + 1}`}
+                          alt={`${project.title}, image ${index + 1}`}
                           className="w-full h-auto aspect-video object-cover transition-transform duration-500 group-hover:scale-110"
                           loading="lazy"
                           decoding="async"
@@ -364,32 +517,32 @@ const ProjectDetail: React.FC = () => {
             <div className="space-y-8 min-w-0">
               {project.businessContext && (
                 <motion.div variants={itemVariants}>
-                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                    <Briefcase className="w-5 h-5 text-primary" />
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2 text-foreground">
+                    <Briefcase className="w-5 h-5 text-primary" aria-hidden="true" />
                     Business Context
-                  </h3>
+                  </h2>
                   <div className="bg-card border border-border p-6 rounded-3xl">
-                    <p className="text-muted-foreground text-sm leading-relaxed italic">
-                      "{project.businessContext}"
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {project.businessContext}
                     </p>
                   </div>
                 </motion.div>
               )}
 
-              {project.technicalSolution && (
+              {project.technicalSolution && Object.keys(project.technicalSolution).length > 0 && (
                 <motion.div variants={itemVariants}>
-                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                    <Settings className="w-5 h-5 text-primary" />
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2 text-foreground">
+                    <Settings className="w-5 h-5 text-primary" aria-hidden="true" />
                     Technical Solutions
-                  </h3>
+                  </h2>
                   <div className="bg-card border border-border p-6 rounded-3xl space-y-4">
                     {Object.entries(project.technicalSolution).map(([key, items]) => (
                       <div key={key}>
-                        <p className="text-xs font-bold text-primary uppercase mb-2">{key.replace('_', ' ')}</p>
+                        <h3 className="text-xs font-bold text-primary uppercase mb-2">{key.replace(/_/g, ' ')}</h3>
                         <ul className="space-y-2">
                           {Array.isArray(items) && items.map((item, idx) => (
                             <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" aria-hidden="true" />
                               {item}
                             </li>
                           ))}
@@ -400,216 +553,211 @@ const ProjectDetail: React.FC = () => {
                 </motion.div>
               )}
 
-              {project.quantifiedResults && (
+              {project.quantifiedResults.length > 0 && (
                 <motion.div variants={itemVariants}>
-                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                    <BarChart className="w-5 h-5 text-primary" />
+                  <h2 className="text-lg font-bold mb-4 flex items-center gap-2 text-foreground">
+                    <BarChart className="w-5 h-5 text-primary" aria-hidden="true" />
                     Impact & Results
-                  </h3>
-                  <div className="grid grid-cols-1 gap-4">
-                    {Object.entries(project.quantifiedResults).map(([key, value]) => (
+                  </h2>
+                  <dl className="grid grid-cols-1 gap-4">
+                    {project.quantifiedResults.map(([key, value]) => (
                       <div key={key} className="bg-card border border-border p-4 rounded-2xl">
-                        <p className="text-xs text-muted-foreground mb-1 font-bold uppercase">{key}</p>
-                        <p className="text-lg font-bold text-foreground">{value}</p>
+                        <dt className="text-xs text-muted-foreground mb-1 font-bold uppercase">{key}</dt>
+                        <dd className="text-lg font-bold text-foreground">{value}</dd>
                       </div>
                     ))}
-                  </div>
+                  </dl>
                 </motion.div>
               )}
             </div>
           </div>
 
-          {/* Related Projects */}
-          <motion.div variants={itemVariants} className="mt-16">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-foreground mb-4">
-                More Projects
-              </h2>
-              <p className="text-muted-foreground">
-                Explore other projects in my portfolio.
-              </p>
+          {/* Previous / next project */}
+          <motion.nav variants={itemVariants} className="mt-16" aria-label="More projects">
+            <h2 className="text-2xl font-bold text-foreground mb-6 text-center">
+              More Projects
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              {neighbours.prev ? (
+                <Link
+                  to={`/projects/${neighbours.prev.id}`}
+                  className="group bg-card border border-border rounded-2xl p-5 flex items-center gap-4 hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
+                >
+                  <ArrowLeft className="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">Previous project</span>
+                    <span className="block font-semibold text-foreground group-hover:text-primary break-words">{neighbours.prev.title}</span>
+                  </span>
+                </Link>
+              ) : <div className="hidden md:block" />}
+              {neighbours.next && (
+                <Link
+                  to={`/projects/${neighbours.next.id}`}
+                  className="group bg-card border border-border rounded-2xl p-5 flex items-center justify-end gap-4 text-right hover:border-primary/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">Next project</span>
+                    <span className="block font-semibold text-foreground group-hover:text-primary break-words">{neighbours.next.title}</span>
+                  </span>
+                  <ArrowRight className="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true" />
+                </Link>
+              )}
             </div>
             <div className="text-center">
               <Button to="/projects" size="lg">
                 View All Projects
               </Button>
             </div>
-          </motion.div>
+          </motion.nav>
         </div>
       </motion.div>
 
-      {/* Lightbox / Image Modal */}
-      {
-        selectedImage && selectedIndex !== null && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+      {/* Lightbox */}
+      {selectedImage && selectedIndex !== null && (
+        <div
+          ref={dialogRef}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-sm"
+          onClick={closeImage}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title}, image ${selectedIndex + 1} of ${project.gallery.length}`}
+        >
+          <button
+            type="button"
+            ref={closeButtonRef}
             onClick={closeImage}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${project.title} - image ${selectedIndex + 1} of ${project.images.length}`}
+            className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            aria-label="Close image"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="relative max-w-7xl max-h-[90vh] w-full flex items-center justify-center"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <X className="w-6 h-6" aria-hidden="true" />
+          </button>
+          {project.gallery.length > 1 && (
+            <>
               <button
                 type="button"
-                ref={closeButtonRef}
-                onClick={closeImage}
-                className="absolute -top-12 right-0 text-white hover:text-gray-300 transition-colors"
+                onClick={(e) => { e.stopPropagation(); step(-1); }}
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                aria-label="Previous image"
               >
-                <span className="sr-only">Close</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <ChevronLeft className="w-6 h-6" aria-hidden="true" />
               </button>
-              <img
-                src={selectedImage}
-                alt={`${project.title} - image ${selectedIndex + 1}`}
-                className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
-              />
-            </motion.div>
-          </div>
-        )
-      }
-    </PageTransition >
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); step(1); }}
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-6 h-6" aria-hidden="true" />
+              </button>
+            </>
+          )}
+          <figure className="max-w-7xl w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={selectedImage}
+              alt={`${project.title}, image ${selectedIndex + 1} of ${project.gallery.length}`}
+              className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+            />
+            <figcaption className="mt-3 text-sm text-white/80">
+              {selectedIndex + 1} / {project.gallery.length}
+            </figcaption>
+          </figure>
+        </div>
+      )}
+    </PageTransition>
   );
 };
 
-// Custom component for Hero MotoCorp sub-projects
-const HeroMotoCorpContent: React.FC<{ content: string; images?: string[] }> = ({ content, images = [] }) => {
-  const [showAll, setShowAll] = useState(false);
+interface HeroParts {
+  intro: string;
+  lead: string;
+  items: { title: string; body: string }[];
+  outro: string;
+}
 
-  const scrollToProject = (index: number) => {
-    // Determine which project this image belongs to
-    // 14 images total, 7 projects -> 2 images per project
-    // Index 0,1 -> Project 0
-    // Index 2,3 -> Project 1
-    const projectIndex = Math.floor(index / 2);
-
-    // Ensure we are showing all projects if the target is hidden
-    if (projectIndex >= 4) {
-      setShowAll(true);
-      // Small timeout to allow render before scrolling
-      setTimeout(() => {
-        const element = document.getElementById(`hero-project-${projectIndex}`);
-        element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    } else {
-      const element = document.getElementById(`hero-project-${projectIndex}`);
-      element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
-  // Split content into sections based on h3 tags
-  const sections = content.split(/<h3[^>]*>/);
-  const intro = sections[0];
-  const subProjects = sections.slice(1).map(section => {
-    const [title, ...rest] = section.split('</h3>');
-    return { title, content: rest.join('</h3>') };
+/**
+ * The Hero MotoCorp body is one markdown document. Only the h3 sections under
+ * "Sub-Projects" are sub-projects; everything from the next h2 on
+ * (Methodologies, Iterations & Challenges) is ordinary prose that follows them.
+ */
+const splitHeroContent = (html: string): HeroParts | null => {
+  const heading = /<h2[^>]*>\s*Sub-Projects\s*<\/h2>/i.exec(html);
+  if (!heading) return null;
+  const afterHeading = heading.index + heading[0].length;
+  const nextH2 = html.slice(afterHeading).search(/<h2[\s>]/i);
+  const end = nextH2 === -1 ? html.length : afterHeading + nextH2;
+  const [lead, ...sections] = html.slice(afterHeading, end).split(/<h3[^>]*>/i);
+  const items = sections.map(section => {
+    const [title, ...rest] = section.split(/<\/h3>/i);
+    return { title: title.replace(/^\s*\d+\.\s*/, ''), body: rest.join('</h3>') };
   });
+  if (items.length === 0) return null;
+  return { intro: html.slice(0, heading.index), lead, items, outro: html.slice(end) };
+};
 
-  const displayedProjects = showAll ? subProjects : subProjects.slice(0, 4);
+const PROSE = 'prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-primary';
+
+// Hero MotoCorp: overview, a photo strip, one card per sub-project, then the rest.
+const HeroMotoCorpContent: React.FC<{
+  content: string;
+  photos: string[];
+  onOpenPhoto: (index: number, trigger: HTMLElement) => void;
+}> = ({ content, photos, onOpenPhoto }) => {
+  const parts = useMemo(() => splitHeroContent(content), [content]);
+
+  if (!parts) {
+    return <div className={PROSE} dangerouslySetInnerHTML={{ __html: content }} />;
+  }
 
   return (
-    <div className="space-y-16">
-      <div
-        className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-primary prose-img:rounded-[2rem] leading-relaxed opacity-90"
-        dangerouslySetInnerHTML={{ __html: intro }}
-      />
+    <div className="space-y-12">
+      <div className={PROSE} dangerouslySetInnerHTML={{ __html: parts.intro }} />
 
-      {/* Marquee Section */}
-      {images.length > 0 && (
-        <div className="w-full -mx-6 md:-mx-12 lg:-mx-16 px-6 md:px-12 lg:px-16 overflow-hidden">
-          <Marquee
-            images={images}
-            speed={40}
-            onImageClick={scrollToProject}
-            className="py-8"
-          />
-        </div>
+      {photos.length > 0 && (
+        <Marquee
+          images={photos}
+          alts={photos.map((_, i) => `Hero MotoCorp photo ${i + 1} of ${photos.length}`)}
+          label="Photos from Hero MotoCorp"
+          speed={60}
+          onImageClick={onOpenPhoto}
+        />
       )}
 
-      <div className="relative">
-        <div className="relative">
-          {/* Visual Header */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-black text-foreground mb-3 tracking-tight">
-                Project <span className="text-primary">Portfolio</span> Details
-              </h2>
-              <p className="text-muted-foreground max-w-xl">
-                Highlights of strategic manufacturing initiatives and technical optimizations delivered during the transformation period.
-              </p>
-            </div>
-            <div className="flex -space-x-4">
-              {[1, 2, 3, 4].map(i => (
-                <div key={i} className="w-12 h-12 rounded-full border-2 border-background bg-card flex items-center justify-center text-xs font-bold text-primary shadow-lg">
-                  HM{i}
-                </div>
-              ))}
-            </div>
-          </div>
+      <section aria-labelledby="hero-sub-projects">
+        <h2 id="hero-sub-projects" className="text-3xl font-bold text-foreground mb-6">
+          Sub-Projects
+        </h2>
+        {parts.lead.trim() && (
+          <div className={`${PROSE} mb-8`} dangerouslySetInnerHTML={{ __html: parts.lead }} />
+        )}
+        <ol role="list" className="grid grid-cols-1 md:grid-cols-2 gap-6 list-none p-0 m-0">
+          {parts.items.map((item, idx) => (
+            <li key={idx} className="rounded-3xl border border-border bg-card p-5 md:p-8 flex flex-col min-w-0">
+              <div className="flex items-start gap-4 mb-4">
+                <span
+                  aria-hidden="true"
+                  className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center font-bold text-primary"
+                >
+                  {idx + 1}
+                </span>
+                <h3
+                  className="text-xl font-bold text-foreground leading-snug break-words"
+                  dangerouslySetInnerHTML={{ __html: item.title }}
+                />
+              </div>
+              <div
+                className="prose prose-base dark:prose-invert max-w-none"
+                dangerouslySetInnerHTML={{ __html: item.body }}
+              />
+            </li>
+          ))}
+        </ol>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {displayedProjects.map((project, idx) => (
-              <motion.div
-                key={idx}
-                id={`hero-project-${idx}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.05 }}
-                whileHover={{ y: -5 }}
-                className="group relative"
-              >
-                {/* Card Background with Glassmorphism */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent rounded-[2rem] border border-white/10 group-hover:border-primary/30 transition-all duration-500 shadow-sm group-hover:shadow-2xl group-hover:shadow-primary/5" />
-
-                <div className="relative p-8 h-full flex flex-col">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary font-black border border-primary/20 group-hover:bg-primary group-hover:text-primary-contrast transition-all duration-500">
-                      {idx + 1}
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                      {project.title.replace(/^\d+\.\s*/, '')}
-                    </h3>
-                  </div>
-
-                  <div
-                    className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground leading-relaxed flex-grow opacity-80 group-hover:opacity-100 transition-opacity"
-                    dangerouslySetInnerHTML={{ __html: project.content }}
-                  />
-
-                  <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Hero MotoCorp — Core Project</span>
-                    <Settings className="w-4 h-4 text-primary/40 group-hover:rotate-90 transition-transform duration-700" />
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {subProjects.length > 4 && (
-            <div className="text-center mt-16">
-              <motion.button
-                onClick={() => setShowAll(!showAll)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-contrast font-bold rounded-2xl shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all"
-              >
-                {showAll ? 'Show Fewer Projects' : `Show All ${subProjects.length} Projects`}
-                <ArrowLeft className={`w-5 h-5 transition-transform duration-500 ${showAll ? 'rotate-90' : '-rotate-90'}`} />
-              </motion.button>
-            </div>
-          )}
-        </div>
-      </div>
+      {parts.outro.trim() && (
+        <div className={PROSE} dangerouslySetInnerHTML={{ __html: parts.outro }} />
+      )}
     </div>
   );
 };
 
 export default ProjectDetail;
-
-
