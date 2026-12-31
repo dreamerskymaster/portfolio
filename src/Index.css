@@ -182,6 +182,25 @@
   .link-underline:hover::after {
     width: 100%;
   }
+
+  /* Gradient text (`bg-clip-text text-transparent bg-gradient-*`) must never
+     vanish. The text gets a solid colour (the gradient's start colour, else
+     the theme foreground), and turns transparent only where the browser can
+     clip the gradient to the glyphs. Two-class selector: beats .text-transparent. */
+  .bg-clip-text.text-transparent {
+    color: var(--tw-gradient-from, var(--foreground));
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .bg-clip-text.text-transparent {
+      color: transparent;
+    }
+  }
+  @media (forced-colors: active) {
+    .bg-clip-text.text-transparent {
+      color: CanvasText;
+      background-image: none;
+    }
+  }
 }
 
 @keyframes fadeInUp {

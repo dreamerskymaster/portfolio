@@ -66,6 +66,13 @@ export default {
           css: {
             maxWidth: '72ch',
             color: 'inherit',
+            // List markers in the theme colours. The plugin defaults (gray-300
+            // bullets in light, gray-600 in prose-invert) were ~1.5:1 and
+            // ~2.4:1 on the cards, so bulleted lists read as plain paragraphs.
+            '--tw-prose-bullets': 'var(--primary)',
+            '--tw-prose-invert-bullets': 'var(--primary)',
+            '--tw-prose-counters': 'var(--muted-foreground)',
+            '--tw-prose-invert-counters': 'var(--muted-foreground)',
             a: {
               color: '#3b82f6',
               '&:hover': {
