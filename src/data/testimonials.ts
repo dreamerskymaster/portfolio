@@ -33,7 +33,7 @@ export const testimonials: Testimonial[] = [
     avatar: 'MV',
     quotes: [
       'Ajith had joined hero MotoCorp as GET, later on seeing his enthusiasm & fast learning, i put him in Vida - Electric vehicle project from equipment installation & commissioning side under ME. Since team was new & Vida team was short on manpower, Ajith had stepped-up took additional responsibilities beyond ME to ensure Vida SOP happens on time without any delay. I highly recommend him…',
-      'Ajith is Passionate and dynamic professional. With 3 years of professional experience he has a commendable knowledge on IOT and Digitization with hands on experience in mechanics of the shop… As an individual he is a continuous learner, where ever the opportunity comes, he will grab and try to learn the new things…'
+      'Ajith is Passionate and dynamic professional… he has a commendable knowledge on IOT and Digitization with hands on experience in mechanics of the shop… As an individual he is a continuous learner, where ever the opportunity comes, he will grab and try to learn the new things…'
     ]
   },
   {
