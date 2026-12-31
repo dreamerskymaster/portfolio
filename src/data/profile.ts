@@ -371,7 +371,7 @@ export const profile: Profile = {
       "organization": "Google Local Guides",
       "start": "Jun 2012",
       "end": "Present",
-      "description": "Making people aware of the shops, restaurants, landmarks and non-existent roads in and around the area where I reside irrespective of my current location."
+      "description": "I add shops, restaurants and landmarks to Google Maps and report roads that do not exist, wherever I am living at the time."
     },
     {
       "id": "vol-2",
@@ -403,7 +403,7 @@ export const profile: Profile = {
       "organization": "SRM University (NSS)",
       "start": "Jun 2018",
       "end": "Dec 2018",
-      "description": "Cleaned nearby villages and gave sanitation advice to the villagers."
+      "description": "Cleaned up nearby villages and talked with residents about sanitation."
     }
   ],
   "projects": [
