@@ -36,6 +36,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -134,10 +135,20 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [activeDropdown]);
 
-  const closeDropdownAndFocusTrigger = (name: string) => {
-    setActiveDropdown(null);
-    triggerRefs.current[name]?.focus();
-  };
+  // Escape closes an open menu wherever focus is, including a menu opened by
+  // mouse hover while focus sits elsewhere on the page. Focus goes back to the
+  // trigger only when it was inside the menu.
+  useEffect(() => {
+    if (!activeDropdown) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const focusWasInNav = !!navRef.current?.contains(document.activeElement);
+      setActiveDropdown(null);
+      if (focusWasInNav) triggerRefs.current[activeDropdown]?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [activeDropdown]);
 
   // Handle keyboard shortcuts
   useEffect(() => {
@@ -151,15 +162,21 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
         setSearchQuery('');
         setSearchResults([]);
       }
+      if (e.key === 'Escape' && isMenuOpen) {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [toggleSearch, isSearchOpen]);
+  }, [toggleSearch, isSearchOpen, isMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 transition-all duration-300">
-      <div className="absolute inset-0 bg-bg/85 backdrop-blur-xl border-b border-border/60" aria-hidden="true"></div>
+      {/* Near-opaque so page text never shows through the nav while scrolling,
+          even in browsers without backdrop-filter. */}
+      <div className="absolute inset-0 bg-bg/95 backdrop-blur-xl border-b border-border/60 shadow-sm" aria-hidden="true"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
@@ -219,12 +236,7 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
                 // click toggle (a tap fires pointerenter and click back to back).
                 onPointerEnter={(e) => e.pointerType === 'mouse' && 'links' in item && setActiveDropdown(item.name)}
                 onPointerLeave={(e) => e.pointerType === 'mouse' && 'links' in item && setActiveDropdown(null)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape' && isOpen) {
-                    e.stopPropagation();
-                    closeDropdownAndFocusTrigger(item.name);
-                  }
-                }}
+                // Focus leaving the trigger and its menu closes the menu.
                 onBlur={(e) => {
                   if (isOpen && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
                     setActiveDropdown(null);
@@ -359,10 +371,13 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
             </button>
             <ThemeToggle />
             <button
+              type="button"
+              ref={menuButtonRef}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="p-2 text-foreground hover:text-primary transition-colors focus:outline-none rounded-lg"
               aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav"
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -434,10 +449,11 @@ const Header: React.FC<HeaderProps> = ({ onLogoTap }) => {
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
+              id="mobile-nav"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className={`xl:hidden border-t border-border mobile-nav-menu ${isMenuOpen ? 'open block' : ''}`}
+              className="xl:hidden mobile-nav-menu"
             >
               <nav aria-label="Main" className="py-4 space-y-2">
                 {navigation.map((item) => (
