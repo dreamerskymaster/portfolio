@@ -1,101 +1,115 @@
 import React, { useEffect, useRef } from 'react';
-import * as THREE from 'three';
 import { useTheme } from '../context/ThemeContext';
 
-const Starfield = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
+interface Star {
+  x: number;
+  y: number;
+  r: number;
+  alpha: number;
+  twinkle: number;
+  phase: number;
+  speed: number;
+}
+
+/** Frame budget: a slow drift does not need more than ~30 fps. */
+const FRAME_MS = 1000 / 30;
+
+/**
+ * Inner-page background: a slow, twinkling starfield on a plain 2D canvas.
+ * It replaced a three.js scene, so these pages no longer download three.js
+ * (~126 KB gzip) just to draw dots. Background.tsx mounts it only on larger,
+ * fine-pointer screens without reduced motion; it pauses while the tab is
+ * hidden.
+ */
+const Starfield: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { isDark } = useTheme();
 
   useEffect(() => {
-    if (!containerRef.current || !canvasRef.current) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
-    const width = containerRef.current.clientWidth;
-    const height = containerRef.current.clientHeight;
+    // White stars on dark, indigo on light (as before).
+    const color = isDark ? 'rgb(255, 255, 255)' : 'rgb(79, 70, 229)';
+    const maxAlpha = isDark ? 0.8 : 0.55;
 
-    // Scene Setup
-    const scene = new THREE.Scene();
-    // scene.background = new THREE.Color(isDark ? 0x020617 : 0xf1f5f9); // Removed to allow CSS gradient
+    let stars: Star[] = [];
+    let width = 0;
+    let height = 0;
 
-    const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
-    camera.position.z = 1;
-    camera.rotation.x = Math.PI / 2;
-
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas: canvasRef.current,
-        antialias: true,
-        alpha: true // Enable transparency for CSS background
-      });
-    } catch {
-      // No WebGL context: leave the CSS background rather than crash the page.
-      return;
-    }
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    // Star Generation
-    const starCount = 6000;
-    const starGeo = new THREE.BufferGeometry();
-    const starPos = new Float32Array(starCount * 3);
-
-    for (let i = 0; i < starCount; i++) {
-      const x = (Math.random() - 0.5) * 600;
-      const y = (Math.random() - 0.5) * 600;
-      const z = (Math.random() - 0.5) * 600;
-      starPos[i * 3] = x;
-      starPos[i * 3 + 1] = y;
-      starPos[i * 3 + 2] = z;
-    }
-
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-
-    const starMaterial = new THREE.PointsMaterial({
-      color: isDark ? 0xffffff : 0x4f46e5, // White in dark, Indigo in light
-      size: isDark ? 0.15 : 0.2,
-      transparent: true,
-      opacity: isDark ? 0.8 : 0.6,
-    });
-
-    const stars = new THREE.Points(starGeo, starMaterial);
-    scene.add(stars);
-
-    // Animation Loop
-    let frameId: number;
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      starGeo.rotateY(0.0002);
-      starGeo.rotateX(0.0001);
-      renderer.render(scene, camera);
+    const build = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(260, Math.round((width * height) / 6500));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.1 + 0.3,
+        alpha: Math.random() * 0.6 + 0.2,
+        twinkle: Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.06 + 0.02,
+      }));
     };
 
-    animate();
-
-    const handleResize = () => {
-      if (!containerRef.current) return;
-      const w = containerRef.current.clientWidth;
-      const h = containerRef.current.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+    const draw = (time: number) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = color;
+      for (const s of stars) {
+        // Slow upward drift, wrapping at the top edge.
+        s.y -= s.speed;
+        if (s.y < -2) {
+          s.y = height + 2;
+          s.x = Math.random() * width;
+        }
+        const a = s.alpha * (1 - s.twinkle + s.twinkle * Math.sin(time * 0.0015 + s.phase));
+        ctx.globalAlpha = Math.max(0, Math.min(maxAlpha, a));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     };
 
-    window.addEventListener('resize', handleResize);
+    let frameId = 0;
+    let last = 0;
+    const loop = (time: number) => {
+      frameId = requestAnimationFrame(loop);
+      if (time - last < FRAME_MS) return;
+      last = time;
+      draw(time);
+    };
+    const start = () => {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(loop);
+    };
+    const onVisibility = () => (document.hidden ? cancelAnimationFrame(frameId) : start());
+
+    build();
+    draw(0);
+    start();
+    window.addEventListener('resize', build);
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       cancelAnimationFrame(frameId);
-      window.removeEventListener('resize', handleResize);
-      renderer.dispose();
-      starGeo.dispose();
-      starMaterial.dispose();
+      window.removeEventListener('resize', build);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [isDark]);
 
   return (
-    <div ref={containerRef} className={`fixed inset-0 -z-10 w-full h-full ${isDark ? 'bg-[#020617]' : 'bg-gradient-to-br from-slate-50 to-slate-200'} transition-colors duration-500`}>
-      <div className={`absolute inset-0 bg-gradient-to-b from-transparent ${isDark ? 'via-[#020617]/50 to-[#020617]/90' : 'via-transparent to-white/60'} z-10 pointer-events-none`}></div>
+    <div
+      className={`fixed inset-0 -z-10 w-full h-full pointer-events-none ${isDark ? 'bg-[#020617]' : 'bg-gradient-to-br from-slate-50 to-slate-200'} transition-colors duration-500`}
+      aria-hidden="true"
+    >
       <canvas ref={canvasRef} className="block w-full h-full" />
+      <div className={`absolute inset-0 bg-gradient-to-b from-transparent ${isDark ? 'via-[#020617]/50 to-[#020617]/90' : 'via-transparent to-white/60'}`} />
     </div>
   );
 };
