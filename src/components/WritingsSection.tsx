@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile } from '../data/profile';
+import { formatPublicationDate } from '../data/featured';
 import Button from './ui/Button';
 
 const MotionLink = motion(Link);
@@ -46,9 +47,11 @@ const WritingsSection: React.FC = () => {
                     <div className="p-3 bg-primary/10 rounded-xl">
                       <BookOpen className="w-6 h-6 text-primary" />
                     </div>
-                    <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full border border-border">
-                      {post.date}
-                    </span>
+                    {post.date && (
+                      <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full border border-border">
+                        {formatPublicationDate(post.date)}
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
@@ -60,7 +63,15 @@ const WritingsSection: React.FC = () => {
                   </p>
 
                   <div className="mt-auto flex items-center text-primary font-semibold group-hover:gap-2 transition-all">
-                    Read Article <ArrowRight className="w-4 h-4 ml-2" />
+                    Read Article
+                    {isInternal
+                      ? <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                      : (
+                        <>
+                          <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </>
+                      )}
                   </div>
                 </div>
               </CardWrapper>
