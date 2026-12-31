@@ -23,10 +23,7 @@ import {
   Linkedin,
   Github,
   Mail,
-  BarChart,
-  RefreshCw,
-  Rocket,
-  Info
+  Rocket
 } from 'lucide-react';
 import { profile } from '../data/profile';
 import PersonalPhilosophy from '../components/PersonalPhilosophy';
@@ -38,14 +35,14 @@ import ParallaxHeading from '../components/ParallaxHeading';
 const About: React.FC = () => {
   const professionalStatus = {
     workAuthorization: "F-1 OPT, work authorized through July 2027; eligible to apply for the 24-month STEM OPT extension with an E-Verify employer",
-    availability: "Currently working full-time at VAN DYK Recycling Solutions",
+    availability: "Working full-time as an Inventory Forecast Analyst at Van Dyk Recycling Solutions.",
     location: "Norwalk, CT, with relocation flexibility nationwide"
   };
 
   const currentWork = {
     primary: {
       title: "Inventory Forecast Analyst",
-      company: "VAN DYK Recycling Solutions",
+      company: "Van Dyk Recycling Solutions",
       location: "Norwalk, Connecticut",
       period: "July 2026 - Present",
       focus: "Spare parts inventory planning, demand forecasting, and analytics on ERP and inventory-optimizer data",
@@ -119,7 +116,7 @@ const About: React.FC = () => {
       color: "bg-purple-500"
     },
     {
-      phase: "VDRS Co-op: AI & Data Tools",
+      phase: "Engineering Co-op: AI & Data Tools",
       period: "2025",
       focus: "13 AI and data tools built at Van Dyk Recycling Solutions",
       achievements: [
@@ -136,7 +133,7 @@ const About: React.FC = () => {
     {
       phase: "Inventory Forecast Analyst",
       period: "2026-Present",
-      focus: "Full-time spare parts planning and demand forecasting at Van Dyk",
+      focus: "Full-time spare parts planning and demand forecasting at Van Dyk Recycling Solutions",
       achievements: [
         "Forecast demand and plan inventory for recycling equipment service and spare parts",
         "Set part criticality from OEM per-machine spares recommendations and service-team field checks",
@@ -153,7 +150,7 @@ const About: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>About Ajith Srikanth | Manufacturing & Automation Journey</title>
+        <title>About Ajith Srikanth</title>
         <meta name="description" content="Explore the technical evolution of Ajith Srikanth, from Mechatronics foundations to leading about 30 direct reports at Hero MotoCorp and building AI tools for manufacturing operations." />
       </Helmet>
       <div className="min-h-screen relative overflow-hidden">
@@ -218,8 +215,8 @@ const About: React.FC = () => {
                 }}
                 className="w-3 h-3 bg-emerald-500 rounded-full"
               />
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                Working full-time at VAN DYK Recycling Solutions | OPT through Jul 2027, STEM OPT eligible
+              <span className="text-emerald-800 dark:text-emerald-300 font-semibold">
+                Inventory Forecast Analyst at Van Dyk Recycling Solutions | OPT through Jul 2027, STEM OPT eligible
               </span>
               <motion.span
                 animate={{ rotate: [0, 10, -10, 0] }}
@@ -296,14 +293,14 @@ const About: React.FC = () => {
               </h2>
             </ParallaxHeading>
             <VerticalTimeline lineColor="rgba(99, 102, 241, 0.2)">
-              {technicalEvolution.map((phase, index) => {
+              {technicalEvolution.map((phase) => {
                 const IconComponent = phase.icon;
                 return (
                   <VerticalTimelineElement
                     key={phase.phase}
                     className="vertical-timeline-element--work"
-                    contentStyle={{ background: 'rgba(26, 26, 26, 0.8)', border: '1px solid rgba(255, 255, 255, 0.1)', color: '#fff', borderRadius: '1rem', boxShadow: 'none' }}
-                    contentArrowStyle={{ borderRight: '7px solid  rgba(26, 26, 26, 0.8)' }}
+                    contentStyle={{ background: 'var(--card)', border: '1px solid var(--border)', color: 'var(--foreground)', borderRadius: '1rem', boxShadow: 'none' }}
+                    contentArrowStyle={{ borderRight: '7px solid var(--border)' }}
                     date={phase.period}
                     iconStyle={{ background: '#3B82F6', color: '#fff' }} // Default blue, specific colors handled by CSS if needed
                     icon={<IconComponent />}
@@ -312,10 +309,10 @@ const About: React.FC = () => {
                     <h4 className="vertical-timeline-element-subtitle text-primary text-sm mt-1">{phase.focus}</h4>
 
                     <div className="mt-4">
-                      <h5 className="font-medium text-sm mb-2 text-gray-300">Key Achievements:</h5>
+                      <h5 className="font-medium text-sm mb-2 text-foreground">Key Achievements:</h5>
                       <ul className="space-y-2">
                         {phase.achievements.map((achievement, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-400">
+                          <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
                             <CheckCircle className="w-4 h-4 text-accent-1 mt-0.5 flex-shrink-0" />
                             <span>{achievement}</span>
                           </li>
@@ -323,16 +320,18 @@ const About: React.FC = () => {
                       </ul>
                     </div>
 
-                    {phase.technologies.slice(0, 5).map((tech, techIdx) => (
-                      <Chip
-                        key={typeof tech === 'string' ? tech : `tech-${techIdx}`}
-                        variant="primary"
-                        size="sm"
-                        className="mr-2 mb-2"
-                      >
-                        {tech}
-                      </Chip>
-                    ))}
+                    <div className="mt-4">
+                      {phase.technologies.slice(0, 5).map((tech, techIdx) => (
+                        <Chip
+                          key={typeof tech === 'string' ? tech : `tech-${techIdx}`}
+                          variant="primary"
+                          size="sm"
+                          className="mr-2 mb-2"
+                        >
+                          {tech}
+                        </Chip>
+                      ))}
+                    </div>
                   </VerticalTimelineElement>
                 );
               })}
@@ -392,7 +391,7 @@ const About: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="w-4 h-4 text-accent-1" />
-                    <span>Open to full-time and contract roles in manufacturing, automation, and AI</span>
+                    <span>Open to conversations about manufacturing, operations analytics and applied-AI roles</span>
                   </div>
                 </div>
               </div>

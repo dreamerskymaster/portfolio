@@ -1,137 +1,73 @@
-import React, { useState, useMemo } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import {
   FileText,
-  Search,
-  Filter,
   Calendar,
   Download,
   ExternalLink,
-  Award,
-  BookOpen,
-  Presentation,
-  File,
-  CheckCircle,
+  Eye,
   Target,
-  Users,
-  Wrench,
-  BarChart3,
-  Shield,
-  Brain,
-  Zap,
-  Globe
+  X
 } from 'lucide-react';
-import { documents } from '../data/documents';
+import { documents, type Document as CareerDocument } from '../data/documents';
 import Chip from '../components/ui/Chip';
 import PageTransition from '../components/PageTransition';
 
-interface Document {
-  id: string;
-  title: string;
-  type: string;
-  category: string;
-  description: string;
-  company?: string;
-  year: string | number;
-  filePath: string;
-  verified?: boolean;
-  highlights?: string[];
-  skills?: string[];
-  pages?: number;
-  relevance: string;
-}
+const FOCUSABLE = 'a[href], button:not([disabled]), iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+const fileName = (filePath: string) => filePath.split('/').pop() || filePath;
 
 const CareerArtifacts: React.FC = () => {
-  // Search and filter states
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedType, setSelectedType] = useState('All');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedDocument, setSelectedDocument] = useState<CareerDocument | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
-  // Document viewer modal states
-  const [selectedDocument, setSelectedDocument] = useState<Document | null>(null);
-  const [isViewerOpen, setIsViewerOpen] = useState(false);
+  const openDocument = (doc: CareerDocument, opener: HTMLElement) => {
+    openerRef.current = opener;
+    setSelectedDocument(doc);
+  };
 
-  const documentTypes = ['All', 'Report', 'Experience Letter', 'Recommendation', 'Presentation', 'Manual', 'Certificate'];
-  const documentCategories = ['All', ...new Set(documents.map(doc => doc.category))];
-
-  /**
-   * Closes the document viewer modal and clears selected document
-   */
-  const closeDocumentViewer = () => {
+  const closeDocument = useCallback(() => {
     setSelectedDocument(null);
-    setIsViewerOpen(false);
-  };
+    // Return focus to the "View" button that opened the viewer.
+    openerRef.current?.focus();
+  }, []);
 
-  /**
-   * Filters documents based on search term, type, and category
-   * Uses useMemo for performance optimization
-   */
-  const filteredDocuments = useMemo(() => {
-    let filtered = documents;
+  useEffect(() => {
+    if (!selectedDocument) return;
+    closeButtonRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-    // Filter by document type
-    if (selectedType !== 'All') {
-      filtered = filtered.filter(doc => doc.type === selectedType);
-    }
-
-    // Filter by category
-    if (selectedCategory !== 'All') {
-      filtered = filtered.filter(doc => doc.category === selectedCategory);
-    }
-
-    // Filter by search term (title, description, category, or company)
-    if (searchTerm) {
-      const term = searchTerm.toLowerCase();
-      filtered = filtered.filter(doc =>
-        doc.title.toLowerCase().includes(term) ||
-        doc.description.toLowerCase().includes(term) ||
-        doc.category.toLowerCase().includes(term) ||
-        doc.company?.toLowerCase().includes(term)
-      );
-    }
-
-    return filtered;
-  }, [searchTerm, selectedType, selectedCategory]);
-
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case "Report": return BarChart3;
-      case "Experience Letter": return Award;
-      case "Recommendation": return Users;
-      case "Presentation": return Presentation;
-      case "Manual": return BookOpen;
-      case "Certificate": return Shield;
-      default: return FileText;
-    }
-  };
-
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "Manufacturing Analysis": return Wrench;
-      case "Industrial Analysis": return Target;
-      case "Technical Analysis": return Brain;
-      case "Professional Experience": return Award;
-      case "Technical Training": return BookOpen;
-      case "Industry 4.0": return Zap;
-      case "TPM Methodology": return Shield;
-      case "SAP ERP": return Globe;
-      case "TPM Training": return BookOpen;
-      default: return FileText;
-    }
-  };
-
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case "Report": return "bg-blue-100 text-blue-800 border-blue-200";
-      case "Experience Letter": return "bg-green-100 text-green-800 border-green-200";
-      case "Recommendation": return "bg-purple-100 text-purple-800 border-purple-200";
-      case "Presentation": return "bg-orange-100 text-orange-800 border-orange-200";
-      case "Manual": return "bg-indigo-100 text-indigo-800 border-indigo-200";
-      case "Certificate": return "bg-red-100 text-red-800 border-red-200";
-      default: return "bg-gray-100 text-gray-800 border-gray-200";
-    }
-  };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeDocument();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      // Keep keyboard focus inside the dialog.
+      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedDocument, closeDocument]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -150,7 +86,7 @@ const CareerArtifacts: React.FC = () => {
       y: 0,
       transition: {
         duration: 0.5,
-        ease: 'easeOut' as any
+        ease: 'easeOut' as const
       }
     }
   };
@@ -158,8 +94,8 @@ const CareerArtifacts: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Career Artifacts & Documentation | Ajith Srikanth</title>
-        <meta name="description" content="Access professional reports, experience letters, and technical documentation from my career in manufacturing and automation engineering." />
+        <title>Career Artifacts | Ajith Srikanth</title>
+        <meta name="description" content="Career Artifacts: an internship report and two industry visit reports written by Ajith Srikanth as an engineering undergraduate." />
       </Helmet>
       <div className="min-h-screen bg-bg">
         <div className="container mx-auto px-4 py-16">
@@ -171,401 +107,209 @@ const CareerArtifacts: React.FC = () => {
             className="text-center mb-12"
           >
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Professional Documents
+              Career Artifacts
             </h1>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Comprehensive collection of reports, experience letters, training materials, and professional documentation
+              Reports from my undergraduate years: an internship report and two industry visit reports.
+              Open any of them to read it here, in a new tab, or as a download.
             </p>
           </motion.div>
 
-          {/* Search and Filters */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mb-8"
-          >
-            <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
-              {/* Search */}
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
-                <input
-                  type="text"
-                  placeholder="Search documents..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  aria-label="Search documents"
-                  className="w-full pl-10 pr-4 py-3 border border-border rounded-lg bg-card text-foreground placeholder-muted-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                />
-              </div>
-
-              {/* Type Filter */}
-              <div className="flex items-center gap-2">
-                <Filter className="text-muted-foreground w-5 h-5" />
-                <select
-                  value={selectedType}
-                  onChange={(e) => setSelectedType(e.target.value)}
-                  aria-label="Filter by document type"
-                  className="px-4 py-2 border border-border rounded-lg bg-card text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                >
-                  {documentTypes.map((type) => (
-                    <option key={type} value={type}>{type}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Category Filter */}
-              <div className="flex items-center gap-2">
-                <Filter className="text-muted-foreground w-5 h-5" />
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  aria-label="Filter by category"
-                  className="px-4 py-2 border border-border rounded-lg bg-card text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                >
-                  {documentCategories.map((category) => (
-                    <option key={category} value={category}>{category}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </motion.div>
-
           {/* Documents Grid */}
-          <motion.div
+          <motion.ul
             variants={containerVariants}
             initial="hidden"
             animate="visible"
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            <AnimatePresence mode="wait">
-              {filteredDocuments.map((doc) => {
-                const TypeIcon = getTypeIcon(doc.type);
-                const CategoryIcon = getCategoryIcon(doc.category);
+            {documents.map((doc) => (
+              <motion.li
+                key={doc.id}
+                variants={itemVariants}
+                className="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-shadow flex flex-col"
+              >
+                <div className="flex items-start gap-3 mb-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+                    <FileText className="w-6 h-6 text-primary" aria-hidden="true" />
+                  </div>
+                  <div className="flex-1">
+                    <h2 className="text-lg font-semibold text-foreground mb-1 font-sans">
+                      {doc.title}
+                    </h2>
+                    {doc.company && (
+                      <div className="text-sm text-primary font-medium">
+                        {doc.company}
+                      </div>
+                    )}
+                  </div>
+                </div>
 
-                return (
-                  <motion.div
-                    key={doc.id}
-                    variants={itemVariants}
-                    layout
-                    whileHover={{
-                      y: -4,
-                      transition: { duration: 0.2 }
-                    }}
-                    className="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all"
+                <div className="mb-4">
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-medium border bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-500/15 dark:text-blue-200 dark:border-blue-400/30">
+                    {doc.category}
+                  </span>
+                </div>
+
+                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                  {doc.description}
+                </p>
+
+                {doc.highlights && doc.highlights.length > 0 && (
+                  <div className="mb-4">
+                    <h3 className="text-xs font-medium text-foreground mb-2 font-sans">Key highlights</h3>
+                    <div className="flex flex-wrap gap-1">
+                      {doc.highlights.map((highlight) => (
+                        <Chip key={highlight} variant="primary" size="sm" className="mr-1 mb-1">
+                          {highlight}
+                        </Chip>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {doc.skills && doc.skills.length > 0 && (
+                  <div className="mb-4">
+                    <h3 className="text-xs font-medium text-foreground mb-2 font-sans">Skills</h3>
+                    <div className="flex flex-wrap gap-1">
+                      {doc.skills.map((skill) => (
+                        <Chip key={skill} variant="accent" size="sm" className="mr-1 mb-1">
+                          {skill}
+                        </Chip>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between mt-auto pt-2">
+                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                    <Calendar className="w-4 h-4" aria-hidden="true" />
+                    <span>{doc.year}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => openDocument(doc, e.currentTarget)}
+                    aria-haspopup="dialog"
+                    aria-label={`View ${doc.title}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-contrast rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
                   >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                          <TypeIcon className="w-6 h-6 text-primary" />
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="text-lg font-semibold text-foreground mb-1">
-                            {doc.title}
-                          </h3>
-                          {doc.company && (
-                            <div className="text-sm text-primary font-medium">
-                              {doc.company}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      {doc.verified && (
-                        <div className="w-6 h-6 bg-accent-1 rounded-full flex items-center justify-center">
-                          <CheckCircle className="w-4 h-4 text-white" />
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="mb-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <CategoryIcon className="w-4 h-4 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">{doc.category}</span>
-                      </div>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium border ${getTypeColor(doc.type)}`}>
-                        {doc.type}
-                      </span>
-                    </div>
-
-                    <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                      {doc.description}
-                    </p>
-
-                    {doc.highlights && doc.highlights.length > 0 && (
-                      <div className="mb-4">
-                        <div className="text-xs font-medium text-foreground mb-2">Key Highlights:</div>
-                        <div className="flex flex-wrap gap-1">
-                          {doc.highlights.slice(0, 3).map((highlight, idx) => (
-                            <Chip
-                              key={idx}
-                              variant="primary"
-                              size="sm"
-                              className="mr-1 mb-1"
-                            >
-                              {highlight}
-                            </Chip>
-                          ))}
-                          {doc.highlights.length > 3 && (
-                            <Chip variant="muted" size="sm" className="mb-1">
-                              +{doc.highlights.length - 3} more
-                            </Chip>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {doc.skills && doc.skills.length > 0 && (
-                      <div className="mb-4">
-                        <div className="text-xs font-medium text-foreground mb-2">Skills Demonstrated:</div>
-                        <div className="flex flex-wrap gap-1">
-                          {doc.skills.slice(0, 3).map((skill, idx) => (
-                            <Chip
-                              key={idx}
-                              variant="accent"
-                              size="sm"
-                              className="mr-1 mb-1"
-                            >
-                              {skill}
-                            </Chip>
-                          ))}
-                          {doc.skills.length > 3 && (
-                            <Chip variant="muted" size="sm" className="mb-1">
-                              +{doc.skills.length - 3} more
-                            </Chip>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          <span>{doc.year}</span>
-                        </div>
-                        {doc.pages && (
-                          <div className="flex items-center gap-1">
-                            <FileText className="w-4 h-4" />
-                            <span>{doc.pages} pages</span>
-                          </div>
-                        )}
-                      </div>
-
-                      <motion.button
-                        onClick={() => {
-                          setSelectedDocument(doc);
-                          setIsViewerOpen(true);
-                        }}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-contrast rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
-                      >
-                        <FileText className="w-4 h-4" />
-                        View Only
-                      </motion.button>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
-
-          {/* No Results */}
-          {filteredDocuments.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center py-12"
-            >
-              <FileText className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-foreground mb-2">
-                No documents found
-              </h3>
-              <p className="text-muted-foreground">
-                Try adjusting your search terms or filters
-              </p>
-            </motion.div>
-          )}
-
-          {/* Stats Summary */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-16"
-          >
-            <div className="bg-gradient-to-r from-primary/5 to-accent-1/5 border border-primary/20 rounded-2xl p-8">
-              <h2 className="text-2xl font-bold text-foreground mb-6 text-center">
-                Document Portfolio Summary
-              </h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-2">
-                    {documents.length}
-                  </div>
-                  <div className="text-sm text-muted-foreground">Total Documents</div>
+                    <Eye className="w-4 h-4" aria-hidden="true" />
+                    View
+                  </button>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-accent-1 mb-2">
-                    {new Set(documents.map(d => d.type)).size}
-                  </div>
-                  <div className="text-sm text-muted-foreground">Document Types</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-accent-2 mb-2">
-                    {new Set(documents.map(d => d.category)).size}
-                  </div>
-                  <div className="text-sm text-muted-foreground">Categories</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-2">
-                    {documents.filter(d => d.verified).length}
-                  </div>
-                  <div className="text-sm text-muted-foreground">Verified</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              </motion.li>
+            ))}
+          </motion.ul>
 
-          {/* Document Viewer Modal */}
+          {/* Document Viewer: portalled to <body>, because PageTransition's
+              will-change transform would otherwise trap position:fixed. */}
+          {typeof document !== 'undefined' && createPortal(
           <AnimatePresence>
-            {isViewerOpen && selectedDocument && (
+            {selectedDocument && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-                onClick={closeDocumentViewer}
+                className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4"
+                onClick={closeDocument}
               >
                 <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
+                  ref={dialogRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="document-viewer-title"
+                  aria-describedby="document-viewer-meta"
+                  initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.8, opacity: 0 }}
-                  className="bg-white dark:bg-slate-800 rounded-2xl p-6 max-w-6xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700"
+                  exit={{ scale: 0.95, opacity: 0 }}
+                  className="bg-card text-foreground rounded-2xl p-4 sm:p-6 max-w-6xl w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-border"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {/* Header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center space-x-3">
-                      <div className="p-2 bg-emerald-500/10 rounded-lg">
-                        <FileText className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 bg-primary/10 rounded-lg shrink-0">
+                        <FileText className="w-6 h-6 text-primary" aria-hidden="true" />
                       </div>
                       <div>
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                        <h2 id="document-viewer-title" className="text-xl font-bold text-foreground font-sans">
                           {selectedDocument.title}
                         </h2>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
-                          {selectedDocument.type} • {selectedDocument.year}
+                        <p id="document-viewer-meta" className="text-sm text-muted-foreground">
+                          {selectedDocument.category} • {selectedDocument.year}
+                          {selectedDocument.company ? ` • ${selectedDocument.company}` : ''}
                         </p>
                       </div>
                     </div>
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      onClick={closeDocumentViewer}
+                    <button
+                      ref={closeButtonRef}
+                      type="button"
+                      onClick={closeDocument}
                       aria-label="Close viewer"
-                      className="text-slate-400 hover:text-slate-600 dark:hover:text-white text-2xl"
+                      className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
                     >
-                      ×
-                    </motion.button>
+                      <X className="w-6 h-6" aria-hidden="true" />
+                    </button>
                   </div>
 
-                  {/* Document Content */}
-                  <div className="h-[70vh] border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
-                    {selectedDocument.filePath.endsWith('.pdf') ? (
-                      <div className="relative w-full h-full">
-                        {/* Overlay to prevent direct interaction with iframe controls if possible */}
-                        {/* Overlay removed to allow interaction */}
-                        <iframe
-                          src={`${selectedDocument.filePath}#toolbar=0&navpanes=0&scrollbar=0`}
-                          className="w-full h-full"
-                          title={selectedDocument.title}
-                          sandbox="allow-scripts allow-same-origin"
-                          onContextMenu={(e) => e.preventDefault()}
-                        />
-                      </div>
-                    ) : selectedDocument.filePath.endsWith('.pptx') || selectedDocument.filePath.endsWith('.ppt') ? (
-                      <div className="flex items-center justify-center h-full bg-slate-50 dark:bg-slate-700">
-                        <div className="text-center">
-                          <Presentation className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-                          <p className="text-slate-600 dark:text-slate-300 mb-2">
-                            PowerPoint presentations are best viewed in their native application
-                          </p>
-                          <motion.a
-                            href={selectedDocument.filePath}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 transition-colors"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Open in New Tab
-                          </motion.a>
-                        </div>
-                      </div>
-                    ) : selectedDocument.filePath.endsWith('.docx') || selectedDocument.filePath.endsWith('.doc') ? (
-                      <div className="flex items-center justify-center h-full bg-slate-50 dark:bg-slate-700">
-                        <div className="text-center">
-                          <File className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-                          <p className="text-slate-600 dark:text-slate-300 mb-2">
-                            Word documents are best viewed in their native application
-                          </p>
-                          <motion.a
-                            href={selectedDocument.filePath}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 transition-colors"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Open in New Tab
-                          </motion.a>
-                        </div>
-                      </div>
+                  {/* Document */}
+                  <div className="h-[60vh] sm:h-[65vh] border border-border rounded-lg overflow-hidden bg-muted">
+                    {selectedDocument.filePath.toLowerCase().endsWith('.pdf') ? (
+                      // No sandbox: Chromium will not run its PDF viewer in a
+                      // sandboxed frame. These are same-origin files.
+                      <iframe
+                        src={`${selectedDocument.filePath}#view=FitH`}
+                        className="w-full h-full"
+                        title={selectedDocument.title}
+                      />
                     ) : (
-                      <div className="flex items-center justify-center h-full bg-slate-50 dark:bg-slate-700">
-                        <div className="text-center">
-                          <FileText className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-                          <p className="text-slate-600 dark:text-slate-300 mb-2">
-                            This document type cannot be previewed inline
-                          </p>
-                          <motion.a
-                            href={selectedDocument.filePath}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 transition-colors"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Open in New Tab
-                          </motion.a>
-                        </div>
+                      <div className="flex items-center justify-center h-full p-6 text-center text-muted-foreground">
+                        This file cannot be previewed here. Use the links below.
                       </div>
                     )}
                   </div>
 
+                  {/* Always offer the file itself: phone browsers often show
+                      nothing for a PDF inside a frame. */}
+                  <div className="flex flex-wrap items-center gap-3 mt-4">
+                    <a
+                      href={selectedDocument.filePath}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-contrast rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                      Open in new tab
+                    </a>
+                    <a
+                      href={selectedDocument.filePath}
+                      download={fileName(selectedDocument.filePath)}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-card border border-border text-foreground rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                    >
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      Download
+                    </a>
+                  </div>
+
                   {/* Document Info */}
-                  <div className="mt-4 p-4 bg-slate-50 dark:bg-slate-700 rounded-lg">
+                  <div className="mt-4 p-4 bg-muted rounded-lg">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                       <div>
-                        <span className="font-medium text-slate-700 dark:text-slate-300">Description:</span>
-                        <p className="text-slate-600 dark:text-slate-400 mt-1">{selectedDocument.description}</p>
+                        <h3 className="font-medium text-foreground font-sans">Description</h3>
+                        <p className="text-muted-foreground mt-1">{selectedDocument.description}</p>
                       </div>
                       <div>
-                        <span className="font-medium text-slate-700 dark:text-slate-300">Relevance:</span>
-                        <p className="text-slate-600 dark:text-slate-400 mt-1">{selectedDocument.relevance}</p>
+                        <h3 className="font-medium text-foreground font-sans">Relevance</h3>
+                        <p className="text-muted-foreground mt-1">{selectedDocument.relevance}</p>
                       </div>
                     </div>
                     {selectedDocument.highlights && selectedDocument.highlights.length > 0 && (
                       <div className="mt-4">
-                        <span className="font-medium text-slate-700 dark:text-slate-300">Key Highlights:</span>
-                        <ul className="mt-2 space-y-1">
-                          {selectedDocument.highlights.map((highlight: string, index: number) => (
-                            <li key={index} className="text-slate-600 dark:text-slate-400 flex items-center">
-                              <Target className="w-3 h-3 text-emerald-500 mr-2 flex-shrink-0" />
+                        <h3 className="font-medium text-foreground text-sm font-sans">Key highlights</h3>
+                        <ul className="mt-2 space-y-1 text-sm">
+                          {selectedDocument.highlights.map((highlight) => (
+                            <li key={highlight} className="text-muted-foreground flex items-center">
+                              <Target className="w-3 h-3 text-primary mr-2 flex-shrink-0" aria-hidden="true" />
                               {highlight}
                             </li>
                           ))}
@@ -576,7 +320,9 @@ const CareerArtifacts: React.FC = () => {
                 </motion.div>
               </motion.div>
             )}
-          </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+          )}
         </div>
       </div>
     </PageTransition>

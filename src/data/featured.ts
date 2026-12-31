@@ -66,3 +66,19 @@ export function projectGroup(p: Project): ProjectGroupId {
   if (category.includes('independent') || category.includes('client')) return 'side';
   return 'academic';
 }
+
+/**
+ * Formats a writing's date for display. Accepts 'YYYY-MM-DD' ('Jul 31, 2022'),
+ * 'YYYY-MM' when only the issue month is known ('Jun 2022') and 'YYYY'.
+ * Anything else is shown as written.
+ */
+export function formatPublicationDate(dateStr: string): string {
+  const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(dateStr.trim());
+  if (!m) return dateStr;
+  const [, y, mo, d] = m;
+  if (!mo) return y;
+  const date = new Date(Number(y), Number(mo) - 1, d ? Number(d) : 1);
+  return date.toLocaleDateString('en-US', d
+    ? { year: 'numeric', month: 'short', day: 'numeric' }
+    : { year: 'numeric', month: 'short' });
+}

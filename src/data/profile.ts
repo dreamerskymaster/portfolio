@@ -373,7 +373,7 @@ export const profile: Profile = {
       "organization": "Google Local Guides",
       "start": "Jun 2012",
       "end": "Present",
-      "description": "Making people aware of the shops, restaurants, landmarks and non-existent roads in and around the area where I reside irrespective of my current location."
+      "description": "I add shops, restaurants and landmarks to Google Maps and report roads that do not exist, wherever I am living at the time."
     },
     {
       "id": "vol-2",
@@ -405,7 +405,7 @@ export const profile: Profile = {
       "organization": "SRM University (NSS)",
       "start": "Jun 2018",
       "end": "Dec 2018",
-      "description": "Cleaned nearby villages and gave sanitation advice to the villagers."
+      "description": "Cleaned up nearby villages and talked with residents about sanitation."
     }
   ],
   "projects": [
@@ -2253,37 +2253,22 @@ export const profile: Profile = {
       "title": "He tinkered with toys as a child, now he’s revolutionizing manufacturing with AI",
       "summary": "Featured article on Northeastern Global News about Ajith Srikanth's co-op at Van Dyk Recycling Solutions, where he spent eight months building AI tools for a recycling equipment company. The article covers his path from manufacturing engineering to AI systems development.",
       "url": "https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/",
-      "tags": ["AI", "Manufacturing", "Co-op", "Northeastern", "Van Dyk", "Featured Article"],
+      "tags": ["Featured Article", "AI", "Manufacturing"],
       "date": "2025-12-08"
     },
     {
       "title": "Comparison between Bang Bang, PID and LQR Controller for Electrical Discharge Machining Process",
       "summary": "Published in IJRASET Vol 10 Issue VII (July 2022). Compares Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining using a MATLAB/Simulink model and a dry-EDM prototype. In simulation LQR sparked at the lowest gap voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang).",
-      "url": "https://www.ijraset.com/research-paper/comparison-between-bang-bang-pid-and-lqr-controller",
-      "tags": [
-        "EDM Control",
-        "MATLAB Simulation",
-        "PID Control",
-        "LQR Control",
-        "Bang Bang Control",
-        "Manufacturing Precision",
-        "Comparative Study"
-      ],
-      "date": "2022-07-01"
+      "url": "https://doi.org/10.22214/ijraset.2022.45487",
+      "tags": ["Research Paper", "Control Systems"],
+      "date": "2022-07-31"
     },
     {
       "title": "Simulation and Modelling of 3-Floor Elevator System using PLC",
       "summary": "Published in IRJET Vol 9 Issue 6 (June 2022). Design and simulation of a three-floor elevator controller in Siemens TIA Portal with PLCSIM and a WinCC HMI, covering motor travel, floor sensing and door obstacle logic.",
       "url": "https://www.irjet.net/archives/V9/i6/IRJET-V9I6578.pdf",
-      "tags": [
-        "PLC Programming",
-        "Ladder Logic",
-        "Elevator Control",
-        "Automation",
-        "Safety Systems",
-        "Research Paper"
-      ],
-      "date": "2022-06-01"
+      "tags": ["Research Paper", "PLC Programming", "Control Systems"],
+      "date": "2022-06"
     }
   ]
 };
