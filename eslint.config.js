@@ -11,8 +11,6 @@ export default [
     ignores: [
       'dist/**',
       'node_modules/**',
-      // Legacy/reference internship app — not part of main build
-      'src/internship/vdrspresentation-ref/**',
     ],
   },
 

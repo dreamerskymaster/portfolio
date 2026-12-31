@@ -1230,7 +1230,7 @@ const Presentation = () => {
 
                 <div className="bg-blue-50 p-3 rounded-lg border-l-4 border-blue-500">
                   <p className="font-bold text-blue-800 mb-1 text-xs">TASK</p>
-                  <p className="text-xs text-gray-700">Build AI vision system to: Extract specs from nameplate/tag photos automatically, Support multiple motor types and formats, Validate extracted data with human review interface, Integrate with EquipmentDB SQL Server, Achieve under 5% error rate. Target: 5 minutes/record including validation.</p>
+                  <p className="text-xs text-gray-700">Build AI vision system to: Extract specs from nameplate/tag photos automatically, Support multiple motor types and formats, Validate extracted data with human review interface, Integrate with the equipment SQL Server database, Achieve under 5% error rate. Target: 5 minutes/record including validation.</p>
                 </div>
 
                 <div className="bg-green-50 p-3 rounded-lg border-l-4 border-green-500">
@@ -1295,7 +1295,7 @@ const Presentation = () => {
                   </div>
                   <div className="flex items-center space-x-2">
                     <div className="bg-orange-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold flex-shrink-0">4</div>
-                    <div className="flex-1 bg-orange-50 p-2 rounded text-xs">Temp table → Final EquipmentDB</div>
+                    <div className="flex-1 bg-orange-50 p-2 rounded text-xs">Temp table → Final equipment database</div>
                   </div>
                 </div>
               </div>

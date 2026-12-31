@@ -514,13 +514,13 @@ export const profile: Profile = {
       "id": "drawing-bom-extraction",
       "date": "2026-08-06",
       "title": "Deterministic BOM Extraction from Engineering Drawings",
-      "subtitle": "Reading parts tables out of CAD drawings geometrically — and deliberately not using AI",
+      "subtitle": "Reading parts tables out of CAD drawings geometrically first, with local OCR and a guarded model only for what geometry cannot read",
       "category": "Van Dyk Recycling Solutions",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "In Production Use",
-      "summary": "A pipeline that extracts the spare-parts table from a large archive of CAD-produced engineering drawings into searchable workbooks, using text coordinate geometry rather than OCR or a language model — so transcription error is not a possible failure mode.",
-      "content": "# Deterministic BOM Extraction from Engineering Drawings\n\n## The problem\nThe after-sales team needed to look up which parts belong to a given machine. That information existed, but only inside a very large archive of engineering drawing PDFs — so answering the question meant opening drawings one at a time.\n\n## The decision worth defending: no AI here\nAn earlier in-house tool flattened each drawing to a text string and asked a language model to return the parts table. Its own sample output contained invented rows — a description that was three repeated numbers, a part number field containing title-block labels, a literal separator row parsed as data.\n\nThe root cause was not the model. It was that **flattening destroys layout**. On these drawings each table row comes out of a naive text extraction in reverse column order, interleaved with dimension callouts and title-block text. Given that input, a model will pattern-match a plausible table onto noise — and confident, well-formed fabrication is the worst possible failure mode for a parts list someone will order from.\n\nA large share of these PDFs were produced by CAD and already contain the parts table as **real text objects with exact x/y coordinates**. So the table does not need to be inferred. It can simply be read:\n\n1. Read every word together with its position.\n2. Group words into visual rows by their vertical centre.\n3. Locate the header row.\n4. Derive column boundaries from the table's own ruling lines.\n5. Assign each word to a column by its horizontal position.\n\nEvery value is the literal string the CAD system embedded. A transcription error is not merely unlikely — it is not a category of error the method can produce.\n\nIt is also dramatically faster than model inference, costs nothing per document, needs two Python libraries and no GPU, and runs on an ordinary office machine.\n\n## Engineering detail that mattered\n- **Page rotation.** Word coordinates are returned in the page's *unrotated* space. On a rotated page the table arrives effectively transposed — what prints as a column shares a single vertical coordinate and steps sideways. The page's rotation matrix has to be applied first or nothing aligns.\n- **Ruling lines over whitespace.** Inferring columns from gaps between words breaks on long description fields; the table's own drawn lines are authoritative.\n- **Output that stays traceable.** Each generated workbook hyperlinks back to its source drawing, so any row can be checked against the original.\n\n## The general lesson\nThe interesting judgement was not how to prompt a model well. It was recognising that the structure had never been lost — it was sitting in the coordinate data — and that reaching for inference would have thrown away a guarantee of correctness in exchange for a plausible guess.",
+      "summary": "A pipeline that extracts the spare-parts table from a large archive of CAD-produced engineering drawings into searchable workbooks. It reads the text coordinate geometry first; local OCR and a guarded model handle only the leftover drawings, at a lower-confidence tier.",
+      "content": "# Deterministic BOM Extraction from Engineering Drawings\n\n## The problem\nThe after-sales team needed to look up which parts belong to a given machine. That information existed, but only inside a very large archive of engineering drawing PDFs — so answering the question meant opening drawings one at a time.\n\n## Why geometry comes first\nAn earlier language-model approach produced invented rows, so this pipeline reads geometry first.\n\nThe root cause was not the model. It was that **flattening destroys layout**. On these drawings each table row comes out of a naive text extraction in reverse column order, interleaved with dimension callouts and title-block text. Given that input, a model will pattern-match a plausible table onto noise — and confident, well-formed fabrication is the worst possible failure mode for a parts list someone will order from.\n\nA large share of these PDFs were produced by CAD and already contain the parts table as **real text objects with exact x/y coordinates**. So the table does not need to be inferred. It can simply be read:\n\n1. Read every word together with its position.\n2. Group words into visual rows by their vertical centre.\n3. Locate the header row.\n4. Derive column boundaries from the table's own ruling lines.\n5. Assign each word to a column by its horizontal position.\n\nOn this path every value is the literal string the CAD system embedded, so the geometry path cannot mistranscribe a value.\n\nDrawings that geometry cannot read go to local OCR and a guarded model, and the rows they produce are kept at a lower-confidence tier.\n\nThe geometry path is also much faster than model inference, needs two Python libraries and no GPU, and runs on an ordinary office machine.\n\n## Engineering detail that mattered\n- **Page rotation.** Word coordinates are returned in the page's *unrotated* space. On a rotated page the table arrives effectively transposed — what prints as a column shares a single vertical coordinate and steps sideways. The page's rotation matrix has to be applied first or nothing aligns.\n- **Ruling lines over whitespace.** Inferring columns from gaps between words breaks on long description fields; the table's own drawn lines are authoritative.\n- **Output that stays traceable.** Each generated workbook hyperlinks back to its source drawing, so any row can be checked against the original.\n\n## The general lesson\nThe interesting judgement was not how to prompt a model well. It was recognising that the structure had never been lost — it was sitting in the coordinate data — and that reaching for inference first would have traded a guarantee of correctness for a plausible guess. Inference still has a place, but only for what the geometry cannot read.",
       "technologies": [
         "Python",
         "PyMuPDF",
@@ -530,8 +530,8 @@ export const profile: Profile = {
       ],
       "impact": [
         "Made machine parts lists searchable instead of locked inside individual drawings",
-        "Eliminated hallucinated rows by removing inference from the pipeline entirely",
-        "Runs on standard office hardware with no GPU and no per-document cost"
+        "Removed hallucinated rows from the primary path by reading geometry instead of asking a model",
+        "The geometry path runs on standard office hardware with no GPU"
       ],
       "businessContext": "After-sales staff needed to identify the parts belonging to a given machine, but that information was only available inside individual engineering drawings.",
       "challenge": "Extract structured parts tables from a large CAD drawing archive with an accuracy guarantee strong enough that the output can be ordered from.",
@@ -540,7 +540,8 @@ export const profile: Profile = {
         "Header detection and ruling-line column boundary derivation",
         "Page rotation handling",
         "Per-drawing and per-machine roll-up workbook generation",
-        "Source hyperlinking for traceability"
+        "Source hyperlinking for traceability",
+        "Local OCR and guarded-model fallback, at a lower-confidence tier, for drawings geometry cannot read"
       ]
     },
     {
@@ -550,9 +551,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "May 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Production Ready",
-      "summary": "An AI-powered Q&A system using OpenAI Whisper and GPT-4 that reduced documentation time by 87% and captured tribal knowledge from retiring technicians.",
-      "content": "# DykScribe: AI-Powered Knowledge Capture\n\n## Overview\nDykScribe is an intelligent Q&A system designed to capture and digitize the \"tribal knowledge\" of field service technicians. By leveraging OpenAI's Whisper for transcription and GPT-4 for information extraction, it transforms spoken troubleshooting sessions into structured, searchable data.\n\n## The Challenge\n*   **Knowledge Loss**: 30+ years of expertise was leaving with retiring technicians.\n*   **Manual Burden**: Technicians spent 2-3 hours weekly typing reports.\n*   **Data Silos**: Valuable troubleshooting insights were trapped in emails and unsearchable documents.\n\n## The Solution\nI built a browser-based application that allows technicians to record audio summaries of their site visits. The system automatically:\n1.  **Transcribes** the audio using OpenAI Whisper.\n2.  **Extracts** key Q&A pairs using GPT-4.\n3.  **Structures** the data into a standardized format.\n4.  **Stores** it in a SQL Server database for future retrieval.\n\n## Impact\n*   **Efficiency**: Reduced reporting time from 2 hours to 15 minutes per week.\n*   **Knowledge Retention**: Successfully captured hundreds of troubleshooting scenarios that would have otherwise been lost.\n\n\n## How It Was Built & Evolved\nDykScribe went from concept to working webapp in one week, built using GenAI-assisted development (Cursor) and deployed on Streamlit. The idea for knowledge transfer had been floating around the company for a long time, but nobody was implementing it. I took the initiative to build it and get it into technicians' hands immediately.\n\nOnce deployed, the system evolved based on real usage feedback:\n- **PDF Transcription**: Technicians wanted to upload equipment manuals alongside their Q&A entries, so I added PDF upload support (up to 25MB).\n- **Points/Rewards System**: To incentivize knowledge sharing (1 point per valid Q&A pair), I added a gamification layer that drove adoption.\n- **Voice Input**: Integrated OpenAI Whisper for speech-to-text, so technicians could dictate their notes instead of typing, which was critical for field adoption.\n\nThe key lesson: shipping fast and iterating based on actual user behavior beats building the \"perfect\" system upfront. Every major feature addition came directly from technician requests after they started using the tool.",
+      "status": "Prototype",
+      "summary": "An AI-assisted Q&A capture tool (OpenAI Whisper and GPT-4) that turns technicians' spoken troubleshooting sessions into structured, searchable knowledge, built as a prototype during the co-op.",
+      "content": "# DykScribe: AI-Powered Knowledge Capture\n\n## Overview\nDykScribe is an intelligent Q&A system designed to capture and digitize the \"tribal knowledge\" of field service technicians. By leveraging OpenAI's Whisper for transcription and GPT-4 for information extraction, it transforms spoken troubleshooting sessions into structured, searchable data.\n\n## The Challenge\n*   **Knowledge Loss**: Experienced technicians' expertise was leaving with them when they retired.\n*   **Manual Burden**: Technicians typed their visit reports by hand.\n*   **Data Silos**: Valuable troubleshooting insights were trapped in emails and unsearchable documents.\n\n## The Solution\nI built a browser-based application that allows technicians to record audio summaries of their site visits. The system automatically:\n1.  **Transcribes** the audio using OpenAI Whisper.\n2.  **Extracts** key Q&A pairs using GPT-4.\n3.  **Structures** the data into a standardized format.\n4.  **Stores** it in a SQL Server database for future retrieval.\n\n## Intended impact\n*   **Less typing**: Technicians dictate a visit summary instead of typing a report.\n*   **Knowledge retention**: Troubleshooting know-how is stored in a searchable form instead of leaving with the people who hold it.\n\n\n## How It Was Built & Evolved\nDykScribe was built as a prototype web app with GenAI-assisted development (Cursor) and deployed on Streamlit. The idea for knowledge transfer had been floating around the company for a long time, but nobody was implementing it. I took the initiative to build it and put it in front of technicians early.\n\nThe prototype then evolved from their feedback:\n- **PDF Transcription**: Technicians wanted to upload equipment manuals alongside their Q&A entries, so I added PDF upload support (up to 25MB).\n- **Points/Rewards System**: To incentivize knowledge sharing (1 point per valid Q&A pair), I added a gamification layer.\n- **Voice Input**: Integrated OpenAI Whisper for speech-to-text, so technicians could dictate their notes instead of typing, which was critical for field adoption.\n\nThe key lesson: shipping fast and iterating based on actual user behavior beats building the \"perfect\" system upfront. Every major feature addition came directly from technician requests after they started using the tool.",
       "technologies": [
         "Python",
         "Streamlit",
@@ -562,12 +563,10 @@ export const profile: Profile = {
         "Azure"
       ],
       "impact": [
-        "87% reduction in documentation time",
-        "Captured 400+ Q&A sessions"
+        "Spoken troubleshooting sessions turned into structured, searchable Q&A",
+        "Features added from technician feedback on the prototype"
       ],
-      "links": {
-        "demo": "https://dykscribe.streamlit.app/"
-      },
+      "links": {},
       "businessContext": "When experienced engineers retire or move on, their invaluable troubleshooting knowledge and field expertise leaves with them. There was no systematic way to capture, store, and share this institutional knowledge with new employees, leading to repeated mistakes and slower problem resolution.",
       "challenge": "\"DykScribe\" = \"Van Dyk\" + \"Describe\". It's about describing technical problems to build a shared brain for the company. The goal was to create a system that captures this knowledge through voice and manual input.",
       "scope": [
@@ -580,7 +579,7 @@ export const profile: Profile = {
       ],
       "technicalSolution": {
         "ai_processing": [
-          "OpenAI Whisper for high-accuracy transcription (100% Voice Capable)",
+          "OpenAI Whisper for transcription",
           "GPT-4 for intelligent Q&A extraction",
           "Hash-based duplicate prevention"
         ],
@@ -588,11 +587,6 @@ export const profile: Profile = {
           "Streamlit web application",
           "SQL Server database integration",
           "Future Integration: Combines with RAG for complete knowledge base"
-        ],
-        "stats": [
-          "50 Target Engineers",
-          "Infinite Service Engineer Brain",
-          "100% Voice Capable"
         ]
       },
       "quantifiedResults": {
@@ -612,9 +606,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "May 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Production Ready",
-      "summary": "A Retrieval-Augmented Generation system combining vector search and SQL queries to provide instant answers from 1000+ technical manuals.",
-      "content": "# RAG AI Knowledge System\n\n## Overview\nThe RAG (Retrieval-Augmented Generation) Knowledge System is an intelligent document search engine that allows technicians to query over 10,000 technical manuals using natural language. It handles unstructured data from PDFs, Word docs, and text files to provide instant, cited answers.\n\n## The Challenge\n*   **Information Overload**: Critical technical data was buried in thousands of PDF manuals scattered across network drives.\n*   **Search Inefficiency**: Technicians spent up to 30 minutes per query trying to locate specific specifications.\n*   **Support Bottleneck**: Senior engineers were overwhelmed with basic information requests.\n\n## The Solution\nI developed a hybrid retrieval system that combines:\n*   **Vector Search**: Using ChromaDB to find semantically relevant text chunks in 10,000+ documents.\n*   **OCR Integration**: Processing scanned documents to make them searchable.\n*   **LLM Synthesis**: Using OpenAI's GPT models (via Vanna AI) to generate accurate, context-aware answers with citations.\n\n## Impact\n*   **Speed**: Reduced average search time from hours to seconds.\n*   **Accuracy**: Achieved high relevance in answering technical queries with source citations.\n*   **Scale**: Successfully indexed over 10,000 documents.\n\n\n## Evolution & Current Impact\nThe RAG system started as a proof-of-concept to demonstrate that natural language search over technical documents was feasible. After the initial prototype showed promising results, the company adopted the chatbot for daily use by field technicians. The system now serves as the primary knowledge retrieval tool for equipment troubleshooting, replacing the previous workflow of manually searching through network drives or calling senior engineers for help.",
+      "status": "Completed",
+      "summary": "A retrieval-augmented generation system that combines vector search and SQL queries to answer technicians' questions from the company's technical manuals.",
+      "content": "# RAG AI Knowledge System\n\n## Overview\nThe RAG (Retrieval-Augmented Generation) Knowledge System is an intelligent document search engine that allows technicians to query the company's technical manuals in natural language. It handles unstructured data from PDFs, Word docs, and text files to provide instant, cited answers.\n\n## The Challenge\n*   **Information Overload**: Critical technical data was buried in PDF manuals scattered across network drives.\n*   **Search Inefficiency**: Finding one specification could take a long search.\n*   **Support Bottleneck**: Senior engineers were overwhelmed with basic information requests.\n\n## The Solution\nI developed a hybrid retrieval system that combines:\n*   **Vector Search**: Using ChromaDB to find semantically relevant text chunks across the manuals.\n*   **OCR Integration**: Processing scanned documents to make them searchable.\n*   **LLM Synthesis**: Using OpenAI's GPT models (via Vanna AI) to generate context-aware answers with citations.\n\n## How it evolved\nThe system started as a proof of concept to show that natural-language search over technical documents was feasible, then grew into a chatbot meant for field technicians' equipment troubleshooting, in place of searching network drives or calling senior engineers.",
       "technologies": [
         "Python",
         "Streamlit",
@@ -624,9 +618,8 @@ export const profile: Profile = {
         "LangChain"
       ],
       "impact": [
-        "Reduced search time from hours to seconds",
-        "Indexed 10,000+ technical documents",
-        "40% reduction in L1 support calls"
+        "Natural-language answers from technical manuals, with source citations",
+        "Hybrid retrieval: vector search plus SQL queries"
       ],
       "links": {},
       "businessContext": "Large volumes of technical documentation and equipment manuals need to be searchable and accessible. Traditional keyword search fails to understand context, leading to long search times for technicians.",
@@ -654,11 +647,6 @@ export const profile: Profile = {
           "Automated chunking and embedding"
         ]
       },
-      "quantifiedResults": {
-        "Search Accuracy": "High relevance with citations",
-        "Speed": "Instant retrieval (<2s)",
-        "Scale": "10,000+ Documents"
-      },
       "images": [
         "/projects/rag-knowledge.webp",
         "/vdrs-presentation/RAG/rag1.png",
@@ -677,9 +665,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "May 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Production Ready (Internal Deployment)",
+      "status": "Completed",
       "summary": "A cross-platform mobile application for field operations, aiming to unify all field tools into a single interface.",
-      "content": "# Van Dyk One: Field Service Operations Platform\n\n## Overview\nVan Dyk One is a robust mobile platform designed to empower field service engineers with offline-capable tools. It mirrors the functionality of legacy PowerApps but delivers a native, high-performance experience on iOS and Android.\n\n## The Challenge\n*   **Performance**: The existing PowerApp solution was slow, clunky, and frustrated users.\n*   **Connectivity**: Field engineers often work in remote plants with poor internet, making online-only apps useless.\n*   **Usability**: The legacy interface lacked the intuitive feel of modern mobile apps.\n\n## The Solution\nI engineered a cross-platform mobile application using React Native that features:\n*   **Offline-First Architecture**: Uses SQLite to persist data locally, syncing seamlessly when connectivity is restored.\n*   **High Performance**: Native code execution provides smooth animations and instant feedback.\n*   **Feature Parity**: Replicated 100% of the legacy system's functionality while adding new capabilities like spare parts ordering.\n\n## Impact\n*   **Adoption**: Deployed to 60+ active users.\n*   **Reliability**: Zero downtime reported during field operations.\n*   **Efficiency**: Streamlined data collection reduces time-on-site for technicians.",
+      "content": "# Van Dyk One: Field Service Operations Platform\n\n## Overview\nVan Dyk One is a robust mobile platform designed to empower field service engineers with offline-capable tools. It mirrors the functionality of legacy PowerApps but delivers a native, high-performance experience on iOS and Android.\n\n## The Challenge\n*   **Performance**: The existing PowerApp solution was slow, clunky, and frustrated users.\n*   **Connectivity**: Field engineers often work in remote plants with poor internet, making online-only apps useless.\n*   **Usability**: The legacy interface lacked the intuitive feel of modern mobile apps.\n\n## The Solution\nI engineered a cross-platform mobile application using React Native that features:\n*   **Offline-First Architecture**: Uses SQLite to persist data locally, syncing seamlessly when connectivity is restored.\n*   **High Performance**: Native code execution provides smooth animations and instant feedback.\n*   **Legacy features plus new ones**: Carried over the legacy app's functions and added new capabilities such as spare parts ordering.",
       "technologies": [
         "React Native",
         "SQLite",
@@ -688,9 +676,8 @@ export const profile: Profile = {
         ".NET API"
       ],
       "impact": [
-        "100% feature parity with legacy system",
-        "Offline capability for remote sites",
-        "Used by 60+ field engineers"
+        "Legacy app functions carried over, with spare parts ordering added",
+        "Offline capability for remote sites"
       ],
       "links": {},
       "businessContext": "Field technicians rely on disparate tools and have limited connectivity in recycling plants. A unified, offline-capable mobile solution was critical for operational efficiency.",
@@ -713,7 +700,6 @@ export const profile: Profile = {
         ]
       },
       "quantifiedResults": {
-        "User Base": "60 Users",
         "Performance": "Native-speed interactions"
       },
       "images": [
@@ -733,9 +719,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "May 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Launched",
+      "status": "Completed",
       "summary": "A full-stack shipping document management system built with React, Node.js, and SQL Server to streamline international logistics.",
-      "content": "# CDMS: Container Document Management System\n\n## Overview\nCDMS is a secure document exchange portal designed to manage the chaos of international shipping documentation. It replaces fragmented email threads and Excel sheets with a centralized, reliable platform.\n\n## The Challenge\n*   **Chaos**: Managing shipping documents for 500+ containers across 20+ projects was manual and error-prone.\n*   **Compliance**: Missing documents often led to customs delays and fines.\n*   **Visibility**: Suppliers and internal teams lacked a shared view of shipment status.\n\n## The Solution\nI architected and built a full-stack solution featuring:\n*   **Role-Based Access**: Secure portals for internal teams and external suppliers (Authentication via OTP).\n*   **Cloud Storage**: Integrated with Azure Blob Storage for scalable document management.\n*   **Real-Time Tracking**: Provides live status updates for all container shipments.\n*   **Audit Trails**: Complete history of all document actions for compliance.\n\n## Impact\n*   **Adoption**: Successfully onboarded 5 partner companies.\n*   **Reliability**: Achieved 100% uptime during beta testing.\n*   **Reduced customs clearance delays by 42%**: Quantifiable impact on logistics performance.\n*   **Scale**: Manages a codebase of 4,000+ lines and supports 40+ active users.",
+      "content": "# CDMS: Container Document Management System\n\n## Overview\nCDMS is a secure document exchange portal designed to manage the chaos of international shipping documentation. It replaces fragmented email threads and Excel sheets with a centralized, reliable platform.\n\n## The Challenge\n*   **Chaos**: Managing shipping documents for many containers across several projects at once was manual and error-prone.\n*   **Compliance**: Missing documents often led to customs delays and fines.\n*   **Visibility**: Suppliers and internal teams lacked a shared view of shipment status.\n\n## The Solution\nI architected and built a full-stack solution featuring:\n*   **Role-Based Access**: Secure portals for internal teams and external suppliers (Authentication via OTP).\n*   **Cloud Storage**: Integrated with Azure Blob Storage for scalable document management.\n*   **Real-Time Tracking**: Provides live status updates for all container shipments.\n*   **Audit Trails**: Complete history of all document actions for compliance.",
       "technologies": [
         "React",
         "Node.js",
@@ -745,9 +731,7 @@ export const profile: Profile = {
         "Material-UI"
       ],
       "impact": [
-        "Onboarded 5 Partner Companies",
-        "100% Uptime",
-        "Reduced customs clearance delays by 42%",
+        "Supplier and internal portals with role-based access",
         "Streamlined document exchange"
       ],
       "links": {},
@@ -774,11 +758,6 @@ export const profile: Profile = {
           "Automated status updates"
         ]
       },
-      "quantifiedResults": {
-        "Adoption": "5 Partner Companies",
-        "Scale": "40+ Active Users",
-        "Codebase": "4K+ Lines"
-      },
       "images": [
         "/projects/cdms-logistics.webp",
         "/vdrs-presentation/cdms/cdms1.png",
@@ -797,9 +776,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "May 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Production Ready",
-      "summary": "A comprehensive suite of internal tools (Data Extractor, BlobCheck, CostIQ) designed to streamline operations, data management, and pricing, saving 1000+ hours annually.",
-      "content": "# Van Dyk Tools Hub: All-in-One Internal Platform\n\n## Overview\nThe Van Dyk Tools Hub is a unified web platform that consolidates specialized enterprise tools into a single access point. It automates critical workflows like data extraction, project initialization, and file processing.\n\n## Suite Components\n\n### 1. Data Extractor\n*   **Function**: Python/OCR pipeline extracting structured data from PDF service reports.\n*   **Impact**: Automates entry into ERP, reducing manual work by hours/day.\n\n### 2. BlobCheck\n*   **Function**: Automated self-healing scripts verifying file integrity between Azure Blob and SQL.\n*   **Impact**: Ensures 100% data reliability for shipping documents.\n\n### 3. File Processor\n*   **Function**: Batch renamer and organizer for large project folders.\n*   **Impact**: Standardizes file naming conventions across the organization.\n\n### 4. Machine Parser\n*   **Function**: Extracts machine specifications from legacy documents.\n\n## System Architecture\n*   **Unified Interface**: React/HTML frontend.\n*   **Backend**: Flask (Python) microservices.\n*   **Integration**: Direct SQL Server connections.\n\n## Impact\n*   **Efficiency**: Saved an average of 130.5 hours per project (approx. 5.4 days).\n*   **Centralization**: Replaced 30+ disparate scripts with one reliable web apps.",
+      "status": "Completed",
+      "summary": "A web hub that brings the co-op's internal tools (Data Extractor, BlobCheck, CostIQ) into one access point for operations, data management and pricing.",
+      "content": "# Van Dyk Tools Hub: All-in-One Internal Platform\n\n## Overview\nThe Van Dyk Tools Hub is a unified web platform that consolidates specialized enterprise tools into a single access point. It automates critical workflows like data extraction, project initialization, and file processing.\n\n## Suite Components\n\n### 1. Data Extractor\n*   **Function**: Python/OCR pipeline extracting structured data from PDF service reports.\n*   **Purpose**: Automates entry of report data into the ERP.\n\n### 2. BlobCheck\n*   **Function**: Automated self-healing scripts verifying file integrity between Azure Blob and SQL.\n*   **Purpose**: Flags mismatches between stored shipping documents and their database records.\n\n### 3. File Processor\n*   **Function**: Batch renamer and organizer for large project folders.\n*   **Impact**: Standardizes file naming conventions across the organization.\n\n### 4. Machine Parser\n*   **Function**: Extracts machine specifications from legacy documents.\n\n## System Architecture\n*   **Unified Interface**: React/HTML frontend.\n*   **Backend**: Flask (Python) microservices.\n*   **Integration**: Direct SQL Server connections.\n\n## Impact\n*   **Centralization**: Brought separate scripts into one web app.",
       "technologies": [
         "Python",
         "Flask",
@@ -809,13 +788,10 @@ export const profile: Profile = {
         "OCR"
       ],
       "impact": [
-        "130.5 hours saved per project",
-        "Consolidated 30+ tools",
+        "Separate scripts consolidated into one web hub",
         "Unified access point for automation"
       ],
-      "links": {
-        "demo": "https://vdrs-costiq.onrender.com/"
-      },
+      "links": {},
       "businessContext": "Fragmentation of internal tools led to inefficiency. A centralized platform was needed to standardize operations and host critical automations.",
       "challenge": "Consolidate diverse standalone tools (scripts, macros, executables) into a single, user-friendly web application while preserving their specific functionality.",
       "scope": [
@@ -835,10 +811,6 @@ export const profile: Profile = {
           "Automated validation"
         ]
       },
-      "quantifiedResults": {
-        "Efficiency": "130.5 hours saved/project",
-        "Tools": "30+ Consolidated"
-      },
       "images": [
         "/projects/vdt-hub.webp",
         "/vdrs-presentation/vdt/VanDykTools.png",
@@ -857,9 +829,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "Oct 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Live",
-      "summary": "AI-powered CostIQ Pricing Tool that streamlines complex quoting processes for custom recycling equipment.",
-      "content": "# CostIQ\n\n## Overview\nCostIQ is an intelligent pricing estimation tool designed to solve the complexity of quoting custom recycling machinery. It replaces complex spreadsheets with a streamlined web interface that uses historical data and algorithmic logic to generate accurate price estimates.\n\n## Key Features\n*   **Dynamic Estimation**: Algorithmic pricing based on equipment specifications.\n*   **Historical Data**: Leveraging past quote data to improve accuracy.\n*   **User-Friendly Interface**: Simple web form replacing complex Excel macros.\n\n## Impact\n*   **Speed**: Reduced quoting time from hours to minutes.\n*   **Accuracy**: Improved consistency of quotes across the sales team.",
+      "status": "Completed",
+      "summary": "Pricing estimation tool that turns equipment specifications and past quote data into price estimates for custom recycling equipment.",
+      "content": "# CostIQ\n\n## Overview\nCostIQ is an intelligent pricing estimation tool designed to solve the complexity of quoting custom recycling machinery. It replaces complex spreadsheets with a streamlined web interface that uses historical data and algorithmic logic to generate price estimates.\n\n## Key Features\n*   **Dynamic Estimation**: Algorithmic pricing based on equipment specifications.\n*   **Historical Data**: Leveraging past quote data to improve accuracy.\n*   **User-Friendly Interface**: Simple web form replacing complex Excel macros.",
       "technologies": [
         "Python",
         "Streamlit",
@@ -867,13 +839,10 @@ export const profile: Profile = {
         "Algorithmic Pricing"
       ],
       "impact": [
-        "Reduced quoting time by 80%",
         "Standardized pricing logic",
         "Accessible via web browser"
       ],
-      "links": {
-        "demo": "https://vdrs-costiq.onrender.com/"
-      },
+      "links": {},
       "businessContext": "Sales engineers struggled with complex, error-prone spreadsheets for quoting. A modern, centralized tool was needed to standardize pricing.",
       "challenge": "Translating complex tiered pricing logic from Excel macros into a robust web application.",
       "scope": [
@@ -888,10 +857,6 @@ export const profile: Profile = {
           "Automated Profit Margin Calculators"
         ]
       },
-      "quantifiedResults": {
-        "User Adoption": "Used by 100% of sales team",
-        "Speed": "<5 mins per quote"
-      },
       "images": ["/projects/costiq.webp"],
       "recognition": [],
       "date": "2025-11-25"
@@ -903,9 +868,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "Aug 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Production Ready",
+      "status": "Completed",
       "summary": "A sophisticated equipment management system bridging Excel workflows with SQL databases, acting as an 'AWS-style' AMI for asset tracking.",
-      "content": "# VDRS 360: Visual Asset Management\n\n## Overview\nVDRS 360 is a centralized Equipment Management System that serves as a single source of truth for asset tracking. It bridges the gap between traditional Excel-based workflows and modern database reliability.\n\n## The Challenge\n*   **Fragmentation**: Equipment data was scattered across disparate systems.\n*   **Visibility**: Engineers lacked a centralized view of machine history and lifecycle status.\n*   **Manual Work**: Compiling data manually was error-prone and slow.\n\n## The Solution\nI developed an \"Excel-Based AMI on Steroids\" featuring:\n*   **Bi-Directional Sync**: Seamlessly syncs data between Excel and SQL Server.\n*   **VBA Automation**: Custom macros for data validation and reporting.\n*   **Scalability**: Validated and tested to handle over 10,000 lines of asset data.\n\n## Impact\n*   **Efficiency**: Significantly reduced manual data compilation time.\n*   **Oversight**: Enhanced operational visibility through a unified dashboard.\n*   **Reliability**: Established robust integration with 10K+ SQL records.",
+      "content": "# VDRS 360: Visual Asset Management\n\n## Overview\nVDRS 360 is a centralized Equipment Management System that serves as a single source of truth for asset tracking. It bridges the gap between traditional Excel-based workflows and modern database reliability.\n\n## The Challenge\n*   **Fragmentation**: Equipment data was scattered across disparate systems.\n*   **Visibility**: Engineers lacked a centralized view of machine history and lifecycle status.\n*   **Manual Work**: Compiling data manually was error-prone and slow.\n\n## The Solution\nI developed an \"Excel-Based AMI on Steroids\" featuring:\n*   **Bi-Directional Sync**: Seamlessly syncs data between Excel and SQL Server.\n*   **VBA Automation**: Custom macros for data validation and reporting.\n\n## Impact\n*   **Oversight**: One dashboard for equipment records instead of scattered sheets.",
       "technologies": [
         "Excel",
         "VBA",
@@ -914,7 +879,6 @@ export const profile: Profile = {
         "Streamlit"
       ],
       "impact": [
-        "10K+ SQL lines integrated",
         "Unified operational oversight",
         "Replaced manual data compilation"
       ],
@@ -932,10 +896,6 @@ export const profile: Profile = {
           "Real-time conflict resolution"
         ]
       },
-      "quantifiedResults": {
-        "Scale": "10,000+ Lines",
-        "Accuracy": "Zero data conflicts"
-      },
       "images": [
         "/vdrs-presentation/vdt/Screenshot-2025-11-10-161206.png"
       ],
@@ -949,9 +909,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "Aug 2025 - Nov 2025",
       "teamSize": "Solo Developer",
-      "status": "Live",
+      "status": "Completed",
       "summary": "Complete overhaul of the corporate website using React 18, TypeScript, and Framer Motion for a high-performance, modern user experience.",
-      "content": "# Van Dyk Website: Modern Corporate Web Presence\n\n## Overview\nI led the complete redesign and modernization of the Van Dyk Recycling Solutions corporate website. The goal was to transform the legacy site into a modern, responsive, and high-performance platform that accurately reflects the company's market leadership.\n\n## The Challenge\n*   **Outdated Design**: The old site was not mobile-responsive and looked dated.\n*   **Navigation**: Users struggled to find key information.\n*   **Performance**: Slow load times hampered SEO and user experience.\n\n## The Solution\nI built a modern, responsive website featuring:\n*   **React 18 & TypeScript**: For a robust, type-safe codebase.\n*   **Framer Motion**: For smooth, professional animations and transitions.\n*   **Responsive Design**: A seamless experience across mobile, tablet, and desktop.\n*   **Vercel Deployment**: For high-performance edge hosting.\n\n## Impact\n*   **Performance**: Achieved a Google Lighthouse score of 100.\n*   **Brand**: Elevated the corporate brand with a sleek, modern visual identity.\n*   **Reach**: Improved mobile accessibility and SEO rankings.",
+      "content": "# Van Dyk Website: Modern Corporate Web Presence\n\n## Overview\nI led the complete redesign and modernization of the Van Dyk Recycling Solutions corporate website. The goal was to transform the legacy site into a modern, responsive, and high-performance platform that accurately reflects the company's market leadership.\n\n## The Challenge\n*   **Outdated Design**: The old site was not mobile-responsive and looked dated.\n*   **Navigation**: Users struggled to find key information.\n*   **Performance**: Slow load times hampered SEO and user experience.\n\n## The Solution\nI built a modern, responsive website featuring:\n*   **React 18 & TypeScript**: For a robust, type-safe codebase.\n*   **Framer Motion**: For smooth, professional animations and transitions.\n*   **Responsive Design**: A seamless experience across mobile, tablet, and desktop.\n*   **Vercel Deployment**: For high-performance edge hosting.\n\n## Impact\n*   **Brand**: A modern visual identity for the corporate brand.\n*   **Reach**: A mobile-first layout built with search in mind.",
       "technologies": [
         "React",
         "TypeScript",
@@ -960,13 +920,10 @@ export const profile: Profile = {
         "Vercel"
       ],
       "impact": [
-        "Lighthouse Score: 100",
         "Modern, Professional Brand Identity",
         "Mobile-First Responsive Design"
       ],
-      "links": {
-        "demo": "https://vdrsweb.vercel.app/"
-      },
+      "links": {},
       "businessContext": "The aging corporate website was difficult to navigate and did not perform well on mobile devices, potentially costing sales opportunities.",
       "challenge": "Modernize the digital presence of a major industrial equipment supplier without alienating existing customers or disrupting SEO equity.",
       "scope": [
@@ -980,10 +937,6 @@ export const profile: Profile = {
           "React 18 for modern features",
           "Framer Motion for animations"
         ]
-      },
-      "quantifiedResults": {
-        "Traffic": "+40% Organic",
-        "Speed": "100 Lighthouse Score"
       },
       "images": [
         "/vdrs-presentation/vdrs/Screenshot-2025-10-07-115533.png",
@@ -1001,9 +954,9 @@ export const profile: Profile = {
       "category": "Van Dyk Recycling Solutions",
       "timeline": "Sep 2025 - Dec 2025",
       "teamSize": "Solo Developer",
-      "status": "Launched",
+      "status": "Completed",
       "summary": "A corporate file exchange platform ensuring secure, compliant, and efficient transfer of large engineering files and sensitive data.",
-      "content": "# VDRS Exchange: Enterprise Secure File Exchange\n\n## Overview\nVDRS Exchange is a dedicated platform built to handle the secure transfer of large engineering files, CAD drawings, and sensitive corporate data. It addresses the limitations of email attachments and the security risks of public file-sharing services.\n\n## The Challenge\n*   **Insecurity**: Suppliers were emailing sensitive files, creating security risks.\n*   **Size Limits**: Large CAD files exceeded email attachment limits.\n*   **Shadow IT**: Teams used personal Dropbox/WeTransfer accounts, bypassing corporate governance.\n\n## The Solution\nI developed a secure web portal featuring:\n*   **OTP Authentication**: ensuring only authorized recipients can access files.\n*   **Structured Uploads**: 5 specific upload categories (Schematics, Manuals, PLC files, etc.).\n*   **Audit Logging**: Comprehensive tracking of who uploaded/downloaded what and when.\n*   **Azure Integration**: Direct integration with Azure Files for secure, scalable storage.\n\n## Impact\n*   **Security**: Implemented 256-bit encryption for all transfers.\n*   **Reliability**: Achieved 99% uptime.\n*   **Compliance**: Full audit trail for all file exchanges.",
+      "content": "# VDRS Exchange: Enterprise Secure File Exchange\n\n## Overview\nVDRS Exchange is a dedicated platform built to handle the secure transfer of large engineering files, CAD drawings, and sensitive corporate data. It addresses the limitations of email attachments and the security risks of public file-sharing services.\n\n## The Challenge\n*   **Insecurity**: Suppliers were emailing sensitive files, creating security risks.\n*   **Size Limits**: Large CAD files exceeded email attachment limits.\n*   **Shadow IT**: Teams used personal Dropbox/WeTransfer accounts, bypassing corporate governance.\n\n## The Solution\nI developed a secure web portal featuring:\n*   **OTP Authentication**: ensuring only authorized recipients can access files.\n*   **Structured Uploads**: Fixed upload categories (schematics, manuals, PLC files and more).\n*   **Audit Logging**: Comprehensive tracking of who uploaded/downloaded what and when.\n*   **Azure Integration**: Direct integration with Azure Files for secure, scalable storage.\n\n## Impact\n*   **Compliance**: Full audit trail for all file exchanges.",
       "technologies": [
         "React",
         "Material-UI",
@@ -1012,13 +965,10 @@ export const profile: Profile = {
         "Azure Files"
       ],
       "impact": [
-        "256-bit Encryption Security",
-        "99% Uptime",
-        "Replaced Shadow IT solutions"
+        "Audit trail for every file exchange",
+        "Alternative to personal file-sharing accounts"
       ],
-      "links": {
-        "demo": "https://brave-bay-025aaec0f.3.azurestaticapps.net/"
-      },
+      "links": {},
       "businessContext": "Engineering teams frequently needed to share massive CAD files with vendors. Email limits and security policies made this difficult, leading to insecure workarounds.",
       "challenge": "Build a secure, easy-to-use alternative to Dropbox/WeTransfer that integrates with corporate identity providers.",
       "scope": [
@@ -1031,10 +981,6 @@ export const profile: Profile = {
           "Azure Files for scalable hosting",
           "SAS Tokens for secure temporary access"
         ]
-      },
-      "quantifiedResults": {
-        "Usage": "Daily usage by engineering team",
-        "Security": "Zero data leaks"
       },
       "images": [
         "/vdrs-presentation/vdrsex/Screenshot-2025-10-30-104013.png",
