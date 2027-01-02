@@ -30,9 +30,9 @@ async function extractTextFromPDF(filePath) {
     Hero MotoCorp, India (2022-2024)
     • Achieved 15% efficiency boost through PLC/HMI automation for robotic welding systems
     • Implemented IoT-enabled Smart Cell Dashboard with Limble CMMS, gaining 11% availability improvement
-    • Reduced downtime by 83% through predictive maintenance implementation
+    • Cut weld-shop breakdowns by 82.4% through predictive maintenance and Kaizen
     • Achieved ₹28 per EV cost reduction (~$0.5/vehicle) through tool cost optimization
-    • Contributed to ₹9M annual savings through supply chain efficiency and lean initiatives
+    • Contributed to annual savings through supply chain efficiency and lean initiatives
     
     Engineering Intern - Fluid Power Systems
     Bosch Rexroth, India (2019)
@@ -141,9 +141,9 @@ function parseResumeText(text) {
       bullets: [
         'Achieved 15% efficiency boost through PLC/HMI automation for robotic welding systems',
         'Implemented IoT-enabled Smart Cell Dashboard with Limble CMMS, gaining 11% availability improvement',
-        'Reduced downtime by 83% through predictive maintenance implementation',
+        'Cut weld-shop breakdowns by 82.4% through predictive maintenance and Kaizen',
         'Achieved ₹28 per EV cost reduction (~$0.5/vehicle) through tool cost optimization',
-        'Contributed to ₹9M annual savings through supply chain efficiency and lean initiatives'
+        'Contributed to annual savings through supply chain efficiency and lean initiatives'
       ]
     });
   }

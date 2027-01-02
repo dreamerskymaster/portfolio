@@ -14,7 +14,8 @@ interface HobbyItem {
 
 interface HobbyGameProps {
   hobbies: { id: string }[];
-  onHobbyUnlock: (id: string) => void;
+  /** Called with the hobby id of each item the snake collects. */
+  onHobbyUnlock?: (id: string) => void;
 }
 
 const GRID_SIZE = 20;
@@ -97,7 +98,7 @@ const HobbyGame: React.FC<HobbyGameProps> = ({ hobbies, onHobbyUnlock }) => {
 
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [gameState]);
+  }, [gameState, handleDirectionChange]);
 
   // Main Game Loop
   useEffect(() => {
@@ -129,7 +130,7 @@ const HobbyGame: React.FC<HobbyGameProps> = ({ hobbies, onHobbyUnlock }) => {
             return newScore;
           });
           setSpeed(s => Math.max(50, s - SPEED_INCREMENT));
-          onHobbyUnlock(food.id);
+          onHobbyUnlock?.(food.id);
           generateFood(newSnake);
         } else {
           newSnake.pop();
@@ -243,24 +244,28 @@ const HobbyGame: React.FC<HobbyGameProps> = ({ hobbies, onHobbyUnlock }) => {
               <Trophy className="w-4 h-4 text-amber-500" />
               <span className="font-mono text-white">{score.toString().padStart(4, '0')}</span>
             </div>
-            <div className="text-xs text-slate-500 uppercase tracking-widest font-bold">
+            <div className="text-xs text-slate-400 uppercase tracking-widest font-bold">
               Best: {highScore.toString().padStart(4, '0')}
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setGameState(s => s === 'PLAYING' ? 'PAUSED' : 'PLAYING')}
               disabled={gameState === 'IDLE' || gameState === 'GAMEOVER'}
-              className="p-2 hover:bg-slate-800 rounded-lg text-slate-400 disabled:opacity-30"
+              aria-label={gameState === 'PAUSED' ? 'Resume game' : 'Pause game'}
+              className="p-2 hover:bg-slate-800 rounded-lg text-slate-300 disabled:opacity-40"
             >
-              {gameState === 'PAUSED' ? <Play className="w-5 h-5" /> : <Pause className="w-5 h-5" />}
+              {gameState === 'PAUSED' ? <Play className="w-5 h-5" aria-hidden="true" /> : <Pause className="w-5 h-5" aria-hidden="true" />}
             </button>
             <button
+              type="button"
               onClick={resetGame}
-              className="p-2 hover:bg-slate-800 rounded-lg text-slate-400"
+              aria-label="Restart game"
+              className="p-2 hover:bg-slate-800 rounded-lg text-slate-300"
             >
-              <RotateCcw className="w-5 h-5" />
+              <RotateCcw className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -269,6 +274,8 @@ const HobbyGame: React.FC<HobbyGameProps> = ({ hobbies, onHobbyUnlock }) => {
         <div className="relative aspect-square bg-slate-950 rounded-2xl overflow-hidden border-2 border-slate-800/50">
           <canvas
             ref={canvasRef}
+            role="img"
+            aria-label="Hobby Snake game board"
             className="w-full h-full block"
           />
 
@@ -285,18 +292,19 @@ const HobbyGame: React.FC<HobbyGameProps> = ({ hobbies, onHobbyUnlock }) => {
                   <Gamepad2 className="w-12 h-12 text-white" />
                 </div>
                 <h3 className="text-3xl font-black text-white mb-2 italic">HOBBY SNAKE</h3>
-                <p className="text-slate-400 mb-8 max-w-xs">
-                  Collect items to grow your journey and unlock hobby details below!
+                <p className="text-slate-300 mb-8 max-w-xs">
+                  Steer the snake to collect items. Each one makes it longer and a little faster.
                 </p>
                 <div className="flex flex-col gap-4 w-full max-w-[200px]">
                   <button
+                    type="button"
                     onClick={resetGame}
                     className="w-full bg-white text-slate-900 font-bold py-4 rounded-2xl hover:scale-105 transition-transform active:scale-95"
                   >
-                    START QUEST
+                    START GAME
                   </button>
-                  <div className="flex items-center justify-center gap-3 text-slate-500 text-xs font-bold uppercase tracking-widest">
-                    <Keyboard className="w-4 h-4" />
+                  <div className="flex items-center justify-center gap-3 text-slate-300 text-xs font-bold uppercase tracking-widest">
+                    <Keyboard className="w-4 h-4" aria-hidden="true" />
                     WASD or Arrows
                   </div>
                 </div>
@@ -312,6 +320,7 @@ const HobbyGame: React.FC<HobbyGameProps> = ({ hobbies, onHobbyUnlock }) => {
                 <h3 className="text-5xl font-black text-white mb-2 tracking-tighter italic">GAME OVER</h3>
                 <p className="text-rose-200 mb-6 font-bold uppercase tracking-widest">Score: {score}</p>
                 <button
+                  type="button"
                   onClick={resetGame}
                   className="bg-white text-rose-950 px-12 py-4 rounded-2xl font-black hover:scale-105 transition-transform"
                 >

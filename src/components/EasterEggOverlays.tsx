@@ -155,7 +155,7 @@ const EasterEggOverlays: React.FC<EasterEggOverlaysProps> = ({
             initial={{ opacity: 0, y: 50, x: -50 }}
             animate={{ opacity: 1, y: 0, x: 0 }}
             exit={{ opacity: 0, y: 50, x: -50 }}
-            className="fixed bottom-4 left-4 z-[120] bg-slate-900 border border-slate-700 text-emerald-400 font-mono text-[10px] md:text-xs rounded-lg shadow-2xl p-4 w-60 md:w-64 backdrop-blur-xl"
+            className="fixed bottom-4 left-4 z-[120] bg-slate-900 border border-slate-700 text-emerald-400 font-mono text-xs rounded-lg shadow-2xl p-4 w-60 md:w-64 backdrop-blur-xl"
           >
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-700">
               <div className="flex items-center gap-2">

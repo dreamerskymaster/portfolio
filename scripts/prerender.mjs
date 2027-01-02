@@ -9,9 +9,10 @@
  * This writes a real HTML file per route with that route's title,
  * description, canonical, Open Graph tags and JSON-LD, plus the page's key
  * content inside <noscript> so a non-JS crawler has something to read.
- * Vercel matches the filesystem before applying the SPA rewrite, so
- * /about is served dist/about/index.html while unknown paths still fall
- * through to the SPA.
+ * Vercel serves /about from dist/about/index.html. There is no catch-all
+ * rewrite: every route the app has is written here, and any other path gets
+ * dist/404.html with a real 404 status (written at the end of this script).
+ * A new route in App.tsx therefore needs an entry in `routes` below.
  *
  * This is not full DOM prerendering: pages are React.lazy, so rendering them
  * server-side would emit the Suspense fallback rather than the page. Doing it
@@ -45,22 +46,22 @@ const experience = jsonSlice('experience');
 
 const NAME = 'Ajith Srikanth';
 const routes = [
-  { path: '/', title: `${NAME} | Manufacturing Engineer & Applied AI`, desc: 'Inventory Forecast Analyst at Van Dyk Recycling Solutions. Manufacturing engineering, spare parts forecasting and applied AI on the shop floor.' },
-  { path: '/about', title: `About ${NAME}`, desc: 'Background, experience and work authorization for Ajith Srikanth, manufacturing engineer working on inventory analytics and applied AI.' },
-  { path: '/projects', title: `Projects | ${NAME}`, desc: `${projects.length} engineering and applied-AI projects spanning inventory analytics, computer vision, PLC automation and manufacturing systems.` },
-  { path: '/writings', title: `Writings | ${NAME}`, desc: 'Field notes on applied AI in manufacturing operations, maintenance and spare parts.' },
-  { path: '/certifications', title: `Certifications | ${NAME}`, desc: 'Professional certifications in manufacturing, lean, automation and applied AI.' },
-  { path: '/career-artifacts', title: `Career Artifacts | ${NAME}`, desc: 'Reports, recommendations and documentation from manufacturing and AI engineering work.' },
-  { path: '/hobbies', title: `Hobbies | ${NAME}`, desc: 'Hiking, automotive work, music and cinema outside the shop floor.' },
-  { path: '/contact', title: `Contact ${NAME}`, desc: 'Get in touch about manufacturing engineering, forecasting and applied AI roles or collaboration.' },
-  { path: '/resume', title: `Resume | ${NAME}`, desc: 'Resume of Ajith Srikanth, Inventory Forecast Analyst and manufacturing engineer.' },
+  { path: '/', title: `${NAME} | Industrial Engineer Building AI Tools for Operations`, desc: 'Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions; previously manufacturing engineering at Hero MotoCorp; M.S. in Advanced and Intelligent Manufacturing, Northeastern University.' },
+  { path: '/about', title: `About ${NAME}`, desc: 'Explore the technical evolution of Ajith Srikanth, from Mechatronics foundations to leading about 30 direct reports at Hero MotoCorp and building AI tools for manufacturing operations.' },
+  { path: '/projects', title: `Projects | ${NAME}`, desc: `${projects.length} engineering and applied-AI projects spanning inventory analytics, AI agents and automation, computer vision, PLC control and manufacturing systems.` },
+  { path: '/writings', title: `Writings | ${NAME}`, desc: 'Articles, research papers and newsletter issues by Ajith Srikanth on manufacturing, automation and AI.' },
+  { path: '/certifications', title: `Certifications | ${NAME}`, desc: 'Certifications and courses by Ajith Srikanth in Six Sigma, project management, smart manufacturing, operations and supply chain.' },
+  { path: '/career-artifacts', title: `Career Artifacts | ${NAME}`, desc: 'Career Artifacts: an internship report and two industry visit reports written by Ajith Srikanth as an engineering undergraduate.' },
+  { path: '/hobbies', title: `Hobbies | ${NAME}`, desc: "Ajith Srikanth's interests outside work: travel, cooking, food, cycling, hiking, music, cinema and working on his car." },
+  { path: '/contact', title: `Contact ${NAME}`, desc: 'Contact Ajith Srikanth about manufacturing, operations analytics and applied-AI roles.' },
+  { path: '/resume', title: `Resume | ${NAME}`, desc: 'Resume of Ajith Srikanth, industrial engineer who builds AI tools for operations. View it here or download the PDF.' },
 ];
 
 for (const p of projects) {
   routes.push({
     path: `/projects/${p.id}`,
     title: `${p.title} | ${NAME}`,
-    desc: (p.summary || '').slice(0, 300),
+    desc: p.summary || '',
     project: p,
   });
 }
@@ -86,30 +87,54 @@ const bodyFor = (r) => {
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 let written = 0;
 
+// Tags that a page also sets through react-helmet-async carry data-rh="true".
+// Helmet treats tags with that attribute as its own, so on hydration it
+// replaces them instead of adding a second description or canonical.
+const setHead = (html, { title, desc, url, robots }) => {
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  html = html.replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${esc(desc)}" data-rh="true" />`);
+  html = html.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${esc(title)}" data-rh="true" />`);
+  html = html.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${esc(desc)}" />`);
+  html = html.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${esc(url)}" />`);
+  html = html.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${esc(title)}" />`);
+  html = html.replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${esc(desc)}" />`);
+  html = html.replace(/<meta name="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${esc(url)}" />`);
+  if (robots) html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="${esc(robots)}" />`);
+  return html;
+};
+
+// JSON inside <script> must not be able to close the tag.
+const jsonLd = (obj) => `<script type="application/ld+json" data-rh="true">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+
 for (const r of routes) {
   const canonical = `${SITE}${r.path}`;
-  let html = template;
+  let html = setHead(template, { title: r.title, desc: r.desc, url: canonical });
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`);
-  html = html.replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${esc(r.desc)}" />`);
-  html = html.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${esc(r.title)}" />`);
-  html = html.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${esc(r.desc)}" />`);
-  html = html.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${esc(canonical)}" />`);
-
-  const extra = [`<link rel="canonical" href="${esc(canonical)}" />`];
+  const extra = [`<link rel="canonical" href="${esc(canonical)}" data-rh="true" />`];
   if (r.project) {
-    extra.push(
-      `<script type="application/ld+json">${JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'CreativeWork',
-        name: r.project.title,
-        description: r.project.summary,
-        url: canonical,
-        dateCreated: r.project.date,
-        keywords: (r.project.technologies || []).join(', '),
-        author: { '@type': 'Person', name: NAME, url: SITE },
-      })}</script>`
-    );
+    // Same object src/components/StructuredData.tsx renders on the client.
+    const p = r.project;
+    extra.push(jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      name: p.title,
+      headline: p.title,
+      description: p.summary,
+      url: canonical,
+      dateCreated: p.date,
+      keywords: p.technologies?.join(', '),
+      author: { '@type': 'Person', name: NAME, url: SITE },
+      ...(p.images?.length ? { image: `${SITE}${p.images[0]}` } : {}),
+    }));
+  }
+  if (r.path === '/') {
+    extra.push(jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'ManuFX Portfolio',
+      url: SITE,
+      author: { '@type': 'Person', name: NAME },
+    }));
   }
   html = html.replace('</head>', `  ${extra.join('\n    ')}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    <noscript>\n${bodyFor(r)}\n    </noscript>`);
@@ -118,6 +143,23 @@ for (const r of routes) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'index.html'), html);
   written++;
+}
+
+// 404 page. Vercel serves dist/404.html with status 404 for any path that is
+// not a file, so unknown URLs are real 404s instead of the homepage with a 200.
+// It still boots the app, which renders the in-app "Page not found" screen.
+{
+  let html = setHead(template, {
+    title: `Page not found | ${NAME}`,
+    desc: `This page does not exist. Browse ${NAME}'s projects, writing and resume instead.`,
+    url: `${SITE}/`,
+    robots: 'noindex',
+  });
+  html = html.replace(
+    '<div id="root"></div>',
+    `<div id="root"></div>\n    <noscript>\n<h1>Page not found</h1>\n<p>This page does not exist. <a href="/">Go to the homepage</a> or <a href="/projects">see all projects</a>.</p>\n    </noscript>`
+  );
+  writeFileSync(join(dist, '404.html'), html);
 }
 
 // Regenerate sitemap.xml from the same route list so it can never drift

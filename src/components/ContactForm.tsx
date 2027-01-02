@@ -113,7 +113,7 @@ const ContactForm: React.FC = () => {
             name="message"
             rows={6}
             className="w-full px-4 py-3 border border-border bg-card rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-vertical"
-            placeholder="Tell me about your project, collaboration opportunity, or just say hello..."
+            placeholder="What would you like to talk about? A role, a question about my work, or just hello."
             disabled={state.submitting}
             required
           />

@@ -1,75 +1,39 @@
+/**
+ * LinkedIn recommendations shown on the Contact page, one entry per person.
+ *
+ * Quotes are the recommenders' own words. Shorten them only by cutting text
+ * and marking the cut with "…"; never reword them.
+ */
 export interface Testimonial {
   id: string;
   name: string;
   title: string;
   company: string;
-  relationship: string;
-  content: string;
-  rating: number;
-  verified: boolean;
   avatar: string;
-  date: string;
-  category: 'Professional' | 'Academic' | 'Leadership';
-  highlights?: string[];
+  quotes: string[];
 }
 
 export const testimonials: Testimonial[] = [
-
-
   {
     id: 'udit-vashistha',
     name: 'Udit Vashistha',
     title: 'Assistant General Manager',
     company: 'Hero MotoCorp',
-    relationship: 'Senior Colleague / Mentor',
-    content: 'Ajith had done internship in my team while pursuing engineering.. at Hero MotoCorp ltd gurgaon...Ajith has great potential... grasping power ...can analyse deeply and articulate well...i have seen him delivering consistently well...i wish all success to ajith in his professional growth!!',
-    rating: 5,
-    verified: true,
     avatar: 'UV',
-    date: 'February 6, 2024',
-    category: 'Professional',
-    highlights: [
-      'Deep analytical skills',
-      'Consistent top delivery',
-      'High grasping power',
-      'Great potential'
+    quotes: [
+      'Ajith has worked with me for Digitization Scale up / Smart factory implementation in Hero Motocorp Ltd. He has in-depth understanding and interest in IOT, Manufacturing processes digitization, Maintenance Processes and Tool Engineering. He has demonstrated his ability to deliver the results as required and very minimal Intervention / follow ups are required with him, once directed, he does the things on his own. He is a good team player, quick learner, and challenger of status quo. Any organization / team would always like to have a person like him.',
+      '…Ajith has great potential... grasping power ...can analyse deeply and articulate well…'
     ]
   },
   {
     id: 'mahesh-babu-valleru',
-    name: 'Mahesh babu valleru',
+    name: 'Mahesh Babu Valleru',
     title: 'Deputy General Manager',
     company: 'Hero MotoCorp',
-    relationship: 'Direct Manager',
-    content: 'Ajith had joined hero MotoCorp as GET, later on seeing his enthusiasm & fast learning, i put him in Vida - Electric vehicle project from equipment installation & commissioning side under ME.\nSince team was new & Vida team was short on manpower, Ajith had stepped-up took additional responsibilities beyond ME to ensure Vida SOP happens on time without any delay.\nI highly recommend him as he will be a asset to any organisation he works.',
-    rating: 5,
-    verified: true,
-    avatar: 'MB',
-    date: 'February 3, 2024',
-    category: 'Professional',
-    highlights: [
-      'Enthusiastic and fast learner',
-      'Took additional responsibilities',
-      'Ensured on-time project delivery',
-      'Asset to any organization'
-    ]
-  },
-  {
-    id: 'anoop-gupta',
-    name: 'Anoop Gupta',
-    title: 'Senior Manager',
-    company: 'Hero MotoCorp',
-    relationship: 'Manager',
-    content: 'Very hard working, well behaved person. Gives his 100% to everything he does.',
-    rating: 5,
-    verified: true,
-    avatar: 'AG',
-    date: 'February 2, 2024',
-    category: 'Professional',
-    highlights: [
-      'Very hard working',
-      'Well behaved',
-      'Gives 100%'
+    avatar: 'MV',
+    quotes: [
+      'Ajith had joined hero MotoCorp as GET, later on seeing his enthusiasm & fast learning, i put him in Vida - Electric vehicle project from equipment installation & commissioning side under ME. Since team was new & Vida team was short on manpower, Ajith had stepped-up took additional responsibilities beyond ME to ensure Vida SOP happens on time without any delay. I highly recommend him…',
+      'Ajith is Passionate and dynamic professional… he has a commendable knowledge on IOT and Digitization with hands on experience in mechanics of the shop… As an individual he is a continuous learner, where ever the opportunity comes, he will grab and try to learn the new things…'
     ]
   },
   {
@@ -77,30 +41,21 @@ export const testimonials: Testimonial[] = [
     name: 'Vivekanand Singh',
     title: 'Manufacturing Engineer',
     company: 'Hero MotoCorp',
-    relationship: 'Colleague',
-    content: 'One of the best human to associate. A good and supportive friend and excellent colleague. Dedicated to the work with a positive and helpful character towards others. Always keep smile on his face 😊 which is the strongest character i like in him.',
-    rating: 5,
-    verified: true,
     avatar: 'VS',
-    date: 'February 2, 2024',
-    category: 'Professional',
-    highlights: [
-      'Excellent colleague',
-      'Dedicated to work',
-      'Positive and supportive',
-      'Helpful character'
+    quotes: [
+      'I had the pleasure of working closely with Ajith Srikanth in Hero Motocorp, Haridwar Plant. He consistently impressed me with his exceptional professionalism, dedication and talent. He demonstrated a remarkable ability towards new learnings and initiatives, often exceeding expectations and delivering high-quality results under tight deadlines.',
+      '…A good and supportive friend and excellent colleague. Dedicated to the work with a positive and helpful character towards others…'
+    ]
+  },
+  {
+    id: 'anoop-gupta',
+    name: 'Anoop Gupta',
+    title: 'Senior Manager',
+    company: 'Hero MotoCorp',
+    avatar: 'AG',
+    quotes: [
+      'Ajith is a very talented & hardworking person. In hero motocorp he has contributed a lot in Tool Engineering & Digitization projects. he has a good learning ability & agile. He delivers projects on time.',
+      'Very hard working, well behaved person. Gives his 100% to everything he does.'
     ]
   }
 ];
-
-export const getTestimonialsByCategory = (category: string) => {
-  if (category === 'All') return testimonials;
-  return testimonials.filter(testimonial => testimonial.category === category);
-};
-
-export const getFeaturedTestimonials = (limit: number = 3) => {
-  return testimonials
-    .filter(t => t.verified)
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, limit);
-};

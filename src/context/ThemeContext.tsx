@@ -13,14 +13,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [theme, setThemeState] = useState<Theme>(getInitialTheme());
 
   useEffect(() => {
-    // Initial apply
-    applyTheme(theme);
+    // Initial apply (not persisted: an unset preference keeps following the OS)
+    applyTheme(theme, false);
 
     // Watch for system changes
     const unwatch = watchSystemTheme((newTheme) => {
       if (!localStorage.getItem('theme')) {
         setThemeState(newTheme);
-        applyTheme(newTheme);
+        applyTheme(newTheme, false);
       }
     });
 

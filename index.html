@@ -2,31 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ajith Srikanth - Advanced Manufacturing Engineer & AI Innovation Specialist. Bridging smart manufacturing, supply chain optimization, and AI-driven automation for Industry 4.0 transformation." />
-    <meta name="keywords" content="Ajith Srikanth, Inventory Forecast Analyst, Advanced Manufacturing Engineer, AI Innovation, Van Dyk Recycling Solutions, Smart Manufacturing, Supply Chain Optimization, Predictive Maintenance, Industry 4.0, Northeastern University, Applied AI, Spare Parts Forecasting" />
+    <meta name="description" content="Ajith Srikanth, industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions; previously manufacturing engineering at Hero MotoCorp; M.S., Northeastern University." />
+    <meta name="keywords" content="Ajith Srikanth, Industrial Engineer, Inventory Forecast Analyst, Van Dyk Recycling Solutions, Supply Chain Planning, Demand Forecasting, Spare Parts Inventory, Manufacturing Engineering, Lean, Simio, Python, SQL, Computer Vision, LLM, RAG, Claude Code, AI Agents, Northeastern University" />
     <meta name="author" content="Ajith Srikanth" />
     <meta name="robots" content="index, follow" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Summary" />
-    <meta name="google-site-verification" content="googled2da2ffa5502e466" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://manufx.vercel.app/" />
-    <meta property="og:title" content="ManuFX - Ajith Srikanth | Advanced Manufacturing Engineer & AI Innovation Specialist" />
-    <meta property="og:description" content="Bridging smart manufacturing, supply chain optimization, and AI-driven automation for Industry 4.0 transformation." />
+    <meta property="og:title" content="Ajith Srikanth | Industrial Engineer Building AI Tools for Operations" />
+    <meta property="og:description" content="Industrial engineer who builds AI tools for operations: inventory planning, manufacturing engineering and production AI and data tools." />
     <meta property="og:image" content="https://manufx.vercel.app/logo/ManuFX.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="ManuFX logo" />
     <meta property="og:site_name" content="ManuFX Portfolio" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://manufx.vercel.app/" />
-    <meta property="twitter:title" content="ManuFX - Ajith Srikanth | Advanced Manufacturing Engineer & AI Innovation Specialist" />
-    <meta property="twitter:description" content="Bridging smart manufacturing, supply chain optimization, and AI-driven automation for Industry 4.0 transformation." />
-    <meta property="twitter:image" content="https://manufx.vercel.app/logo/ManuFX.jpg" />
+    <!-- Square logo, so "summary" (a large-image card would crop it to 1.91:1) -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://manufx.vercel.app/" />
+    <meta name="twitter:title" content="Ajith Srikanth | Industrial Engineer Building AI Tools for Operations" />
+    <meta name="twitter:description" content="Industrial engineer who builds AI tools for operations: inventory planning, manufacturing engineering and production AI and data tools." />
+    <meta name="twitter:image" content="https://manufx.vercel.app/logo/ManuFX.jpg" />
+    <meta name="twitter:image:alt" content="ManuFX logo" />
     
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -35,6 +41,7 @@
       "@type": "Person",
       "name": "Ajith Srikanth",
       "jobTitle": "Inventory Forecast Analyst",
+      "description": "Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions since July 2026, planning spare parts inventory and building Claude Code automations. Previously two years in manufacturing engineering at Hero MotoCorp (new product introduction, OEE and maintenance), then a co-op at Van Dyk Recycling Solutions that built 13 AI and data tools. M.S. in Advanced and Intelligent Manufacturing, Northeastern University (GPA 3.95).",
       "email": "ajithsrikanth.f@northeastern.edu",
       "url": "https://manufx.vercel.app",
       "sameAs": [
@@ -48,7 +55,7 @@
           "location": "Boston, MA"
         },
         {
-          "@type": "CollegeOrUniversity", 
+          "@type": "CollegeOrUniversity",
           "name": "SRM Institute of Science and Technology",
           "location": "Chennai, India"
         }
@@ -59,35 +66,35 @@
         "url": "https://vdrs.com"
       },
       "knowsAbout": [
-        "Manufacturing Engineering",
-        "Artificial Intelligence",
-        "Supply Chain Optimization",
-        "Industrial Automation",
-        "Smart Manufacturing",
-        "Industry 4.0",
-        "Spare Parts Forecasting",
+        "Supply Chain Planning",
+        "Demand Forecasting",
         "Inventory Optimization",
-        "Demand Planning",
-        "Applied Machine Learning",
-        "Computer Vision",
-        "Retrieval Augmented Generation",
+        "Spare Parts Planning",
+        "Manufacturing Engineering",
         "Lean Manufacturing",
-        "Total Productive Maintenance"
+        "Total Productive Maintenance",
+        "Simio Simulation",
+        "Python",
+        "SQL",
+        "Computer Vision",
+        "Large Language Models",
+        "Retrieval-Augmented Generation",
+        "Claude Code",
+        "AI Agents"
       ]
     }
     </script>
 
-    <!-- Preload crucial assets -->
-    <link rel="preload" href="/logo/ManuFX.jpg" as="image" />
-
-    <!-- Preconnect to external domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fonts: only the two web fonts the site uses (body text is the system
+         stack). Loaded without blocking first paint; display=swap shows
+         fallback text immediately. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
     
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <title>Ajith Srikanth - Advanced Manufacturing Engineer & AI Innovation Specialist</title>
+    <title>Ajith Srikanth | Industrial Engineer Building AI Tools for Operations</title>
   </head>
   <body>
     <div id="root"></div>

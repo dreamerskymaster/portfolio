@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -7,14 +7,14 @@ import {
   Download,
   Calendar,
   ChevronDown,
-  Zap,
   Heart,
 } from 'lucide-react';
 
 import { profile } from '../data/profile';
+import { sortProjectsForDisplay } from '../data/featured';
 import Button from '../components/ui/Button';
+import StatusChip from '../components/ui/StatusChip';
 
-import IntroOverlay from '../components/IntroOverlay';
 import FeaturedArticle from '../components/FeaturedArticle';
 import WritingsSection from '../components/WritingsSection';
 import PageTransition from '../components/PageTransition';
@@ -22,10 +22,72 @@ import Chip from '../components/ui/Chip';
 import ImpactDashboard from '../components/ImpactDashboard';
 import { TiltWrapper, TiltImage } from '../components/TiltWrapper';
 import ParallaxHeading from '../components/ParallaxHeading';
+import { supportsWebGL } from '../utils/webgl';
+
+// three.js (~126 KB gzip) is only ever fetched through this import.
+const Globe3D = lazy(() => import('../components/Globe3D'));
+
+const GLOBE_QUERIES = ['(min-width: 1024px)', '(pointer: coarse)', '(prefers-reduced-motion: reduce)'];
+
+/**
+ * True where the hero has room for the 3D globe beside its copy: a desktop-
+ * width screen with a fine pointer, and no request for reduced motion.
+ * Phones, tablets and reduced-motion visitors get the plain hero.
+ */
+const readGlobeArea = (): boolean => {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  const [wide, coarse, reduced] = GLOBE_QUERIES.map(q => window.matchMedia(q).matches);
+  return wide && !coarse && !reduced;
+};
+
+const useGlobeArea = (): boolean => {
+  const [enabled, setEnabled] = useState(readGlobeArea);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const lists = GLOBE_QUERIES.map(q => window.matchMedia(q));
+    const update = () => setEnabled(readGlobeArea());
+    lists.forEach(mq => (mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update)));
+    return () => lists.forEach(mq => (mq.removeEventListener ? mq.removeEventListener('change', update) : mq.removeListener(update)));
+  }, []);
+
+  return enabled;
+};
+
+/**
+ * Loads the globe once the browser is idle after first paint, and only if
+ * WebGL works (the probe also runs on idle). Without WebGL the column stays
+ * empty and the page is unaffected.
+ */
+const HeroGlobe: React.FC = () => {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const load = () => { if (supportsWebGL()) setReady(true); };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(load, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(load, 1200);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <Globe3D />
+    </Suspense>
+  );
+};
 
 const Home: React.FC = () => {
   const [showNamaskaramModal, setShowNamaskaramModal] = useState(false);
-  const [showIntro, setShowIntro] = useState(true);
+  const globeArea = useGlobeArea();
+  const selectedWork = sortProjectsForDisplay(profile.projects).slice(0, 4);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -54,12 +116,11 @@ const Home: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Ajith Srikanth | Engineering & AI Innovation Portfolio</title>
-        <meta name="description" content="Portfolio of Ajith Srikanth — bridging Manufacturing Excellence, AI Innovation, and Industrial IoT. Building high-efficiency systems and deploying intelligent automation solutions that deliver measurable business value." />
-        <meta property="og:title" content="Ajith Srikanth | Engineering & AI Innovation Portfolio" />
-        <meta property="og:description" content="Building high-efficiency systems and AI-driven industrial solutions." />
+        <title>Ajith Srikanth | Industrial Engineer Building AI Tools for Operations</title>
+        <meta name="description" content="Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions; previously manufacturing engineering at Hero MotoCorp; M.S. in Advanced and Intelligent Manufacturing, Northeastern University." />
+        <meta property="og:title" content="Ajith Srikanth | Industrial Engineer Building AI Tools for Operations" />
+        <meta property="og:description" content="Industrial engineer who builds AI tools for operations: inventory planning, manufacturing engineering and production AI and data tools." />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <div className="min-h-screen">
 
@@ -73,6 +134,14 @@ const Home: React.FC = () => {
             <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:32px_32px] opacity-20 dark:opacity-5"></div>
           </div>
 
+          {/* 3D globe: its own column on the right of the hero, behind nothing
+              and under no text. It scrolls away with the hero. */}
+          {globeArea && (
+            <div className="absolute inset-y-0 right-0 w-[42%] z-0 pointer-events-none" aria-hidden="true">
+              <HeroGlobe />
+            </div>
+          )}
+
           <div className="container mx-auto px-6 relative z-10">
             <motion.div
               variants={containerVariants}
@@ -80,15 +149,16 @@ const Home: React.FC = () => {
               animate="visible"
               className="flex flex-col items-start w-full mx-auto"
             >
-              <div className="max-w-4xl">
+              {/* With the globe beside it, the copy keeps to the left 55%. */}
+              <div className={globeArea ? 'max-w-[55%]' : 'max-w-4xl'}>
                 {/* Status Badge */}
                 <motion.div variants={itemVariants} className="mb-6">
                   <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full border border-primary/20">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                      <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                     </span>
-                    Currently: Inventory Forecast Analyst at VAN DYK Recycling Solutions | OPT through Jul 2027, STEM OPT eligible
+                    Currently: Inventory Forecast Analyst at Van Dyk Recycling Solutions · OPT through Jul 2027, STEM OPT eligible
                   </span>
                 </motion.div>
 
@@ -97,14 +167,18 @@ const Home: React.FC = () => {
                   variants={itemVariants}
                   className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground mb-8 leading-[1.1] font-serif"
                 >
-                  <motion.span
-                    className="cursor-pointer hover:text-primary transition-colors inline-block group"
+                  <motion.button
+                    type="button"
+                    className="cursor-pointer hover:text-primary transition-colors inline-block group text-left font-[inherit] leading-[inherit] tracking-[inherit]"
                     onClick={() => setShowNamaskaramModal(true)}
                     whileHover={{ scale: 1.02 }}
+                    aria-haspopup="dialog"
                   >
-                    <Heart className="w-10 h-10 md:w-16 md:h-16 text-primary fill-primary/20 inline-block mr-4 align-middle transition-transform group-hover:scale-110" />
+                    <Heart aria-hidden="true" className="w-10 h-10 md:w-16 md:h-16 text-primary fill-primary/20 inline-block mr-4 align-middle transition-transform group-hover:scale-110" />
                     Namaskaram
-                  </motion.span>, I'm Ajith.
+                  </motion.button>,{' '}
+                  {/* Keeps "I'm Ajith." together when the heading wraps. */}
+                  <span className="whitespace-nowrap">I'm Ajith.</span>
                 </motion.h1>
 
                 {/* Tagline */}
@@ -112,7 +186,7 @@ const Home: React.FC = () => {
                   variants={itemVariants}
                   className="text-xl md:text-3xl text-muted-foreground mb-10 font-light leading-relaxed max-w-4xl"
                 >
-                  "Bridging the physical and digital worlds. I build intelligent systems, optimize complex operations, and deploy AI-driven solutions that solve real-world challenges with measurable impact."
+                  I'm an industrial engineer who builds AI tools for operations: inventory planning, manufacturing engineering, and the data and agent tools behind them.
                 </motion.p>
 
                 {/* CTAs */}
@@ -137,7 +211,7 @@ const Home: React.FC = () => {
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="flex items-center gap-2 px-8 py-4 bg-transparent border-2 border-transparent text-muted-foreground hover:text-foreground rounded-2xl font-medium transition-all duration-300 text-lg"
+                    className="flex items-center gap-2 px-8 py-4 bg-transparent border-2 border-border text-foreground hover:bg-muted/50 hover:border-foreground/20 rounded-2xl font-medium transition-all duration-300 text-lg"
                   >
                     <Calendar className="w-5 h-5" />
                     Book a Call
@@ -153,7 +227,7 @@ const Home: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 1 }}
-            className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
+            className="hidden md:block absolute bottom-10 left-1/2 transform -translate-x-1/2"
           >
             <motion.button
               onClick={() => scrollToSection('impact-dashboard')}
@@ -187,49 +261,33 @@ const Home: React.FC = () => {
               <ParallaxHeading distance={30}>
                 <div>
                   <h2 className="text-3xl font-bold mb-2">Selected Work</h2>
-                  <p className="text-muted-foreground">Recent breakdown of my engineering journey.</p>
+                  <p className="text-muted-foreground">Recent work, from the shop floor to the data stack.</p>
                 </div>
               </ParallaxHeading>
               <Button to="/projects" variant="outline">View All</Button>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
-              {profile.projects.slice(0, 4).map((project, index) => (
+              {selectedWork.map((project) => (
                 <TiltWrapper key={project.id} className="rounded-3xl">
                   <Link
                     to={`/projects/${project.id}`}
-                    className="group block bg-card border border-border dark:border-white/5 rounded-3xl h-full overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+                    className="group block bg-card border border-border rounded-3xl h-full overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
                   >
-                    <div className="aspect-video overflow-hidden relative">
-                      {project.images && project.images.length > 0 ? (
-                        <TiltImage src={project.images[0]} alt={project.title} />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary/10 to-accent-1/10 flex items-center justify-center">
-                          <Zap className="w-8 h-8 text-primary/40" />
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent"></div>
-                    </div>
-                    <div className="p-8 pt-4">
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-2">
+                    {/* Image only when the project has one; otherwise a compact text card. */}
+                    {project.images && project.images.length > 0 && (
+                      <div className="aspect-video overflow-hidden relative">
+                        <TiltImage src={project.images[0]} alt="" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent"></div>
+                      </div>
+                    )}
+                    <div className={`p-8 ${project.images && project.images.length > 0 ? 'pt-4' : ''}`}>
+                      <div className="flex justify-between items-start mb-4 gap-3">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-mono text-primary bg-primary/10 px-3 py-1 rounded-full">{project.category}</span>
-                          {project.status && (
-                            <motion.span
-                              animate={project.status === 'In Progress' ? {
-                                opacity: [0.7, 1, 0.7],
-                              } : {}}
-                              transition={{ duration: 2, repeat: Infinity }}
-                              className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border ${project.status === 'In Progress'
-                                ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                                : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                                }`}
-                            >
-                              {project.status}
-                            </motion.span>
-                          )}
+                          {project.status && <StatusChip status={project.status} />}
                         </div>
-                        <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                        <ArrowRight aria-hidden="true" className="w-5 h-5 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                       </div>
                       <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
                       <p className="text-muted-foreground mb-6 line-clamp-2 text-sm">{project.summary}</p>

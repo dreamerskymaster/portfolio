@@ -17,7 +17,9 @@ interface ParallaxHeadingProps {
  */
 const ParallaxHeading: React.FC<ParallaxHeadingProps> = ({
     children,
-    direction = 'horizontal',
+    // Vertical by default: a horizontal shift inside overflow-hidden clipped
+    // the first letter ("elected Work").
+    direction = 'vertical',
     distance = 50,
     className = ''
 }) => {
@@ -35,8 +37,10 @@ const ParallaxHeading: React.FC<ParallaxHeadingProps> = ({
 
     const shouldReduceMotion = useReducedMotion();
 
+    // No overflow clipping: the shift is small and decorative, and clipping it
+    // cut letters off the heading ("elected Work") or its first/last line.
     return (
-        <div ref={ref} className={`relative overflow-hidden ${className}`}>
+        <div ref={ref} className={`relative ${className}`}>
             <motion.div
                 style={{
                     x: (direction === 'horizontal' && !shouldReduceMotion) ? smoothValue : 0,

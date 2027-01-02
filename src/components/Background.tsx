@@ -3,11 +3,11 @@ import { useLocation } from 'react-router-dom';
 import DotGridBackground from './DotGridBackground';
 
 /**
- * Heavy, animated backgrounds are lazy-loaded so their chunks (notably
- * Three.js for Globe3D) are never fetched on devices that will not render
- * them.
+ * Animated page backgrounds, lazy-loaded so their chunks are never fetched on
+ * devices that will not render them. All three are 2D canvas: three.js is
+ * loaded only by the home hero's globe (see pages/Home.tsx), so no other
+ * page downloads it.
  */
-const Globe3D = lazy(() => import('./Globe3D'));
 const Starfield = lazy(() => import('./Starfield'));
 const MatrixRain = lazy(() => import('./MatrixRain'));
 const Bokeh = lazy(() => import('./Bokeh'));
@@ -44,19 +44,45 @@ const useLightweightBackground = (): boolean => {
     return lightweight;
 };
 
+/**
+ * Becomes true once the browser is idle after first paint, so the effect
+ * chunks never compete with the page's own content for bandwidth or
+ * main-thread time.
+ */
+const useIdleReady = (): boolean => {
+    const [ready, setReady] = useState(false);
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const w = window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+            cancelIdleCallback?: (id: number) => void;
+        };
+        if (w.requestIdleCallback) {
+            const id = w.requestIdleCallback(() => setReady(true), { timeout: 2500 });
+            return () => w.cancelIdleCallback?.(id);
+        }
+        const id = window.setTimeout(() => setReady(true), 1200);
+        return () => window.clearTimeout(id);
+    }, []);
+
+    return ready;
+};
+
 const Background = () => {
     const { pathname } = useLocation();
     const lightweight = useLightweightBackground();
+    const idleReady = useIdleReady();
 
     const renderBackground = () => {
-        // Home Page: Globe
-        if (pathname === '/') {
-            return <Globe3D />;
-        }
-
         // Projects & Resume: Matrix Rain
         if (pathname.startsWith('/projects') || pathname === '/resume') {
             return <MatrixRain />;
+        }
+
+        // Home: the dot grid only; the hero draws its own globe beside the copy.
+        if (pathname === '/') {
+            return null;
         }
 
         // Hobbies & Contact: Bokeh
@@ -71,7 +97,7 @@ const Background = () => {
     return (
         <>
             <DotGridBackground />
-            {!lightweight && (
+            {!lightweight && idleReady && (
                 <Suspense fallback={null}>
                     {renderBackground()}
                 </Suspense>

@@ -26,7 +26,7 @@ const Footer: React.FC = () => {
     <footer className="relative bg-card/40 backdrop-blur-lg border-t border-border mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
 
-        {/* Hire Me CTA */}
+        {/* Contact call to action */}
         <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-transparent to-accent-1/10 p-6 sm:p-8 mb-12">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="max-w-xl">
@@ -34,8 +34,8 @@ const Footer: React.FC = () => {
                 Let&apos;s build something that ships.
               </h2>
               <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                Manufacturing engineer working at the intersection of operations and applied AI
-                &mdash; forecasting, automation, and systems that survive a real shop floor.
+                Industrial engineer who builds AI tools for operations: forecasting, automation
+                and systems that hold up on a real shop floor.
               </p>
             </div>
 
@@ -44,14 +44,14 @@ const Footer: React.FC = () => {
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-contrast font-semibold text-sm shadow-lg shadow-primary/25 hover:brightness-110 active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Hire Me
-                <ArrowUpRight className="w-4 h-4" />
+                Get in touch
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/resume"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-border text-fg font-semibold text-sm hover:border-primary/40 hover:text-primary active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4" aria-hidden="true" />
                 View Resume
               </Link>
             </div>
@@ -65,7 +65,7 @@ const Footer: React.FC = () => {
           <div className="col-span-2 md:col-span-1 space-y-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent-1 rounded-xl flex items-center justify-center font-bold text-lg shadow-lg shadow-primary/20">
-                <span className="text-white">AS</span>
+                <span className="text-primary-contrast">AS</span>
               </div>
               <div className="flex flex-col">
                 <span className="text-lg font-bold text-fg">{profile.name}</span>
@@ -89,12 +89,12 @@ const Footer: React.FC = () => {
             <h3 className="text-sm font-semibold text-fg uppercase tracking-wider mb-4">Status</h3>
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                <span>Open to opportunities</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-500 motion-safe:animate-pulse shrink-0" aria-hidden="true" />
+                <span>Open to conversations about new roles</span>
               </div>
 
               <div className="flex items-start gap-2 text-muted-foreground">
-                <ShieldCheck className="w-4 h-4 text-accent-1 mt-0.5 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-accent-1 mt-0.5 shrink-0" aria-hidden="true" />
                 <span>
                   Work authorized on <strong className="text-fg font-medium">OPT through July 2027</strong>,
                   then eligible for the 24-month <strong className="text-fg font-medium">STEM OPT</strong> extension.

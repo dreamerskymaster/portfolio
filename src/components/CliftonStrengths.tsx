@@ -18,7 +18,7 @@ const strengths: Strength[] = [
     rank: 1,
     name: 'Discipline',
     domain: 'EXECUTING',
-    domainColor: 'text-violet-400',
+    domainColor: 'text-violet-700 dark:text-violet-300',
     domainBg: 'bg-violet-500/10 border-violet-500/20',
     tagline: 'Create structure, and keep things organized.',
     description: 'Thrives in structured environments. Expert planner who breaks large problems into manageable steps with timelines. The dependable partner in any group — meticulous, organized, and always has a plan.',
@@ -28,7 +28,7 @@ const strengths: Strength[] = [
     rank: 2,
     name: 'Learner',
     domain: 'STRATEGIC THINKING',
-    domainColor: 'text-emerald-400',
+    domainColor: 'text-emerald-700 dark:text-emerald-300',
     domainBg: 'bg-emerald-500/10 border-emerald-500/20',
     tagline: 'Passion for learning to add value.',
     description: 'Loves the process of learning itself. Faces each day with renewed energy wondering what new knowledge awaits. Naturally skilled at helping others reach learning outcomes.',
@@ -38,7 +38,7 @@ const strengths: Strength[] = [
     rank: 3,
     name: 'Input',
     domain: 'STRATEGIC THINKING',
-    domainColor: 'text-emerald-400',
+    domainColor: 'text-emerald-700 dark:text-emerald-300',
     domainBg: 'bg-emerald-500/10 border-emerald-500/20',
     tagline: 'Keep exploring; always be curious.',
     description: 'Research is always thorough — believes you can never have too much information. Enjoys searching for and finding new information and categorizing topics.',
@@ -48,7 +48,7 @@ const strengths: Strength[] = [
     rank: 4,
     name: 'Restorative',
     domain: 'EXECUTING',
-    domainColor: 'text-violet-400',
+    domainColor: 'text-violet-700 dark:text-violet-300',
     domainBg: 'bg-violet-500/10 border-violet-500/20',
     tagline: 'Every problem has a solution.',
     description: 'Complex problems are energizing. Strong desire to fix things through critical thinking. Notices problems before others do and asks thoughtful questions.',
@@ -58,7 +58,7 @@ const strengths: Strength[] = [
     rank: 5,
     name: 'Analytical',
     domain: 'STRATEGIC THINKING',
-    domainColor: 'text-emerald-400',
+    domainColor: 'text-emerald-700 dark:text-emerald-300',
     domainBg: 'bg-emerald-500/10 border-emerald-500/20',
     tagline: 'Logical, objective decision making.',
     description: 'Asks great questions and goes deep. Work is well-researched and accurate. Enjoys tasks with definitive answers and needs everything proven with data.',
@@ -94,42 +94,27 @@ const CliftonStrengths: React.FC = () => {
           {/* Animated Strands */}
           {[...Array(20)].map((_, i) => {
             const x = i * 60;
+            const a = Math.sin(i * 0.5) * 150;
+            // The strand flips vertically around y=400 by animating the group's
+            // scaleY. Animating raw SVG attributes (y1/y2/cy) with keyframe arrays
+            // logged ~80 "Expected length" console errors on /about.
             return (
-              <motion.g key={i}>
-                <motion.line
+              <motion.g
+                key={i}
+                animate={{ scaleY: [1, -1, 1] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
+              >
+                <line
                   x1={x}
-                  y1={400 + Math.sin(i * 0.5) * 150}
+                  y1={400 + a}
                   x2={x}
-                  y2={400 - Math.sin(i * 0.5) * 150}
+                  y2={400 - a}
                   stroke="white"
                   strokeWidth="0.5"
                   strokeOpacity="0.3"
-                  animate={{
-                    y1: [400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150],
-                    y2: [400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150],
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
                 />
-                <motion.circle
-                  cx={x}
-                  cy={400 + Math.sin(i * 0.5) * 150}
-                  r="2"
-                  fill="var(--primary)"
-                  animate={{
-                    cy: [400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150],
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
-                />
-                <motion.circle
-                  cx={x}
-                  cy={400 - Math.sin(i * 0.5) * 150}
-                  r="2"
-                  fill="var(--accent-1)"
-                  animate={{
-                    cy: [400 - Math.sin(i * 0.5) * 150, 400 + Math.sin(i * 0.5) * 150, 400 - Math.sin(i * 0.5) * 150],
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
-                />
+                <circle cx={x} cy={400 + a} r="2" fill="var(--primary)" />
+                <circle cx={x} cy={400 - a} r="2" fill="var(--accent-1)" />
               </motion.g>
             );
           })}
@@ -149,7 +134,7 @@ const CliftonStrengths: React.FC = () => {
           </motion.div>
 
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-foreground mb-6 tracking-tight">
-            My <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent-1">Strengths DNA</span>
+            My <span className="text-primary">Strengths DNA</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             A specialized blueprint of my innate cognitive patterns, mapped through Gallup's CliftonStrengths assessment to identify high-performance behaviors.
@@ -183,7 +168,7 @@ const CliftonStrengths: React.FC = () => {
                         <Shield className="w-10 h-10 md:w-12 md:h-12" />
                       </div>
                       <div>
-                        <span className="text-sm font-black text-primary/60 uppercase tracking-tighter">Rank 01</span>
+                        <span className="text-sm font-black text-primary uppercase tracking-tight"><span className="sr-only">Rank </span>#1</span>
                         <h3 className="text-4xl md:text-5xl font-black text-foreground tracking-tight">
                           {strengths[0].name}
                         </h3>
@@ -222,12 +207,12 @@ const CliftonStrengths: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent-1/5 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
 
                 <div className="relative rounded-3xl border border-white/10 bg-card/40 backdrop-blur-xl p-8 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:-translate-y-1">
-                  <div className="flex items-start justify-between mb-8">
-                    <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border transition-colors ${strength.domainBg} ${strength.domainColor} shadow-sm`}>
-                      {strength.domain === 'STRATEGIC THINKING' ? <Brain className="w-3 h-3" /> : <Shield className="w-3 h-3" />}
+                  <div className="flex items-center justify-between gap-3 mb-8">
+                    <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider border transition-colors ${strength.domainBg} ${strength.domainColor} shadow-sm`}>
+                      {strength.domain === 'STRATEGIC THINKING' ? <Brain className="w-3 h-3" aria-hidden="true" /> : <Shield className="w-3 h-3" aria-hidden="true" />}
                       {strength.domain}
                     </div>
-                    <span className="text-xs font-black text-white/20 uppercase tracking-widest">Domain Rank 0{strength.rank}</span>
+                    <span className="shrink-0 text-sm font-black text-muted-foreground"><span className="sr-only">Rank </span>#{strength.rank}</span>
                   </div>
 
                   <div className="flex items-center gap-4 mb-6">
@@ -257,19 +242,19 @@ const CliftonStrengths: React.FC = () => {
           className="mt-16 grid md:grid-cols-3 gap-6"
         >
           <div className="p-6 rounded-2xl bg-violet-500/5 border border-violet-500/10 backdrop-blur-md">
-            <div className="text-violet-400 font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-2">
+            <div className="text-violet-700 dark:text-violet-300 font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-2">
               <Shield className="w-4 h-4" /> Executing
             </div>
             <p className="text-sm text-muted-foreground">High capability in turning ideas into action and maintaining rigorous structural integrity.</p>
           </div>
           <div className="p-6 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 backdrop-blur-md">
-            <div className="text-emerald-400 font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-2">
+            <div className="text-emerald-700 dark:text-emerald-300 font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-2">
               <Brain className="w-4 h-4" /> Strategic Thinking
             </div>
             <p className="text-sm text-muted-foreground">Natural aptitude for analyzing complex data and predicting future manufacturing trends.</p>
           </div>
           <div className="p-6 rounded-2xl bg-blue-500/5 border border-blue-500/10 backdrop-blur-md">
-            <div className="text-blue-400 font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-2">
+            <div className="text-blue-700 dark:text-blue-300 font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-2">
               <Zap className="w-4 h-4" /> Core Synthesis
             </div>
             <p className="text-sm text-muted-foreground">The balanced DNA of persistent execution and deep analytical foresight across engineering projects.</p>

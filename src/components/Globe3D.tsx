@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 import { useTheme } from '../context/ThemeContext';
@@ -30,6 +30,11 @@ const PATHS = [
 
 const TOTAL_SIM_DURATION = PATHS.reduce((acc, p) => acc + p.duration, 0) + 2000;
 
+// closest-side: the ellipse ends exactly at the container's edges, so the
+// canvas is fully transparent there even while the camera is zoomed in on the
+// surface (no hard edge next to the hero copy at any width).
+const GLOBE_MASK = 'radial-gradient(ellipse closest-side at 50% 50%, #000 50%, transparent 100%)';
+
 const latLonToVector3 = (lat: number, lon: number, radius: number) => {
   const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lon + 180) * (Math.PI / 180);
@@ -50,8 +55,9 @@ const Globe3D = () => {
   useEffect(() => {
     if (!containerRef.current || !canvasRef.current) return;
 
-    const width = containerRef.current.clientWidth;
-    const height = containerRef.current.clientHeight;
+    const container = containerRef.current;
+    const width = Math.max(1, container.clientWidth);
+    const height = Math.max(1, container.clientHeight);
     const scene = new THREE.Scene();
 
     // Theme-based background - Use transparent to let CSS background show through, or specific color
@@ -60,22 +66,30 @@ const Globe3D = () => {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
     camera.position.set(0, 15, 40); // Zoomed in more
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      antialias: true,
-      powerPreference: "high-performance",
-      alpha: true
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvasRef.current,
+        antialias: true,
+        powerPreference: "high-performance",
+        alpha: true
+      });
+    } catch {
+      // No WebGL context: leave the CSS background rather than crash the page.
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(width, height);
+    // CSS sizes the canvas (w-full h-full); only the drawing buffer is set here.
+    renderer.setSize(width, height, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
     const globeRadius = 10;
     const textureLoader = new THREE.TextureLoader();
 
-    // Use reliable texture URLs (or local if available, but these are standard)
-    const earthMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
-    const earthBump = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png');
+    // Self-hosted WebP copies of the three-globe example textures (NASA Blue
+    // Marble). The unpkg originals were ~2.5 MB hot-linked from a third party.
+    const earthMap = textureLoader.load('/globe/earth-blue-marble.webp');
+    const earthBump = textureLoader.load('/globe/earth-topology.webp');
 
     // Stars
     const starCount = 5000; // Increased from 3000
@@ -140,7 +154,7 @@ const Globe3D = () => {
     const moonGroup = new THREE.Group();
     const moonRadius = 2.5;
     const moonGeom = new THREE.SphereGeometry(moonRadius, 32, 32);
-    const moonMap = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-night.jpg'); // Moonlight map
+    const moonMap = textureLoader.load('/globe/earth-night.webp'); // Moonlight map
     const moonMat = new THREE.MeshStandardMaterial({
       map: isDark ? moonMap : null,
       color: isDark ? 0xffffff : 0x2A2825,
@@ -192,8 +206,6 @@ const Globe3D = () => {
     // Markers
     const markers = new THREE.Group();
     earth.add(markers);
-
-    const citySprites: THREE.Sprite[] = [];
 
     Object.values(CITIES).forEach((city) => {
       const pos = latLonToVector3(city.lat, city.lon, globeRadius);
@@ -287,37 +299,8 @@ const Globe3D = () => {
       monumentGroup.userData.halo = halo;
       markers.add(halo);
 
-      // Label
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        canvas.width = 256;
-        canvas.height = 64;
-        ctx.font = 'Bold 40px Inter, sans-serif';
-        ctx.fillStyle = isDark ? 'white' : '#181614';
-        ctx.textAlign = 'center';
-        if (isDark) {
-          ctx.shadowColor = 'black';
-          ctx.shadowBlur = 8;
-        }
-        ctx.fillText(city.label, 128, 48);
-
-        const texture = new THREE.CanvasTexture(canvas);
-        const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
-        const sprite = new THREE.Sprite(spriteMat);
-        const labelPos = pos.clone().multiplyScalar(1.08);
-        if (city.labelOffset) {
-          // Calculate local axis for offset (simple approximation using lon/lat)
-          // We'll just shift it world-space Y slightly for now, which works well for these specific pairs
-          labelPos.y += city.labelOffset.y * 3;
-          labelPos.x += city.labelOffset.x * 3;
-        }
-        sprite.position.copy(labelPos);
-        sprite.scale.set(1.5, 0.4, 1);
-        sprite.userData = { city: city.label, pos: pos.clone(), baseScale: { x: 1.5, y: 0.4 } };
-        citySprites.push(sprite);
-        markers.add(sprite);
-      }
+      // City name labels (text sprites) were removed: they drifted across the
+      // hero copy ("Delhi" over the status line, "Mumbai" over the tagline).
     });
 
     // Aircraft
@@ -416,7 +399,8 @@ const Globe3D = () => {
     const pathGlow = new THREE.Line(trailGeometry, pathGlowMat);
     earth.add(pathGlow);
 
-    let frameId: number;
+    let frameId = 0;
+    let running = false;
     const startTime = performance.now();
 
     // Reusable objects for animation loop to avoid GC pressure
@@ -437,12 +421,10 @@ const Globe3D = () => {
     const vehiclePos = new THREE.Vector3();
     const dirToTarget = new THREE.Vector3();
     const up = new THREE.Vector3();
-    const worldPos = new THREE.Vector3();
-    const normalizedPos = new THREE.Vector3();
-    const normalizedCameraPos = new THREE.Vector3();
 
 
     const animate = (time: number) => {
+      if (!running) return;
       frameId = requestAnimationFrame(animate);
       const elapsedTotal = (time - startTime) % TOTAL_SIM_DURATION;
       const pulse = 1 + Math.sin(time * 0.005) * 0.2;
@@ -577,44 +559,51 @@ const Globe3D = () => {
       mars.position.x += Math.sin(time * 0.0001) * 0.1;
       mars.position.z += Math.cos(time * 0.0001) * 0.1;
 
-      citySprites.forEach((sprite) => {
-        sprite.getWorldPosition(worldPos);
-        normalizedPos.copy(worldPos).normalize();
-        normalizedCameraPos.copy(camera.position).normalize();
-
-        // Dot product to check if label is on the camera-facing hemisphere
-        const dot = normalizedPos.dot(normalizedCameraPos);
-
-        // Only show if it's on the front side (dot > 0.2 provides a nice fade/buffer)
-        if (dot > 0.15) {
-          sprite.visible = true;
-          sprite.material.opacity = THREE.MathUtils.smoothstep(dot, 0.15, 0.4);
-
-          // Distance scale: make it slightly larger when camera is far, smaller when camera is close to avoid clutter
-          const dist = camera.position.distanceTo(worldPos);
-          const scaleFactor = THREE.MathUtils.clamp(dist / 40, 0.6, 1.2);
-          const base = sprite.userData.baseScale || { x: 1.5, y: 0.4 };
-          sprite.scale.set(base.x * scaleFactor, base.y * scaleFactor, 1);
-        } else {
-          sprite.visible = false;
-        }
-      });
-
       renderer.render(scene, camera);
     };
 
-    frameId = requestAnimationFrame(animate);
-
-    const handleResize = () => {
-      if (!containerRef.current) return;
-      camera.aspect = containerRef.current.clientWidth / containerRef.current.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+    // Render only while the globe is on screen and the tab is visible: once the
+    // hero scrolls away the loop stops, so it costs nothing further down the page.
+    let inView = true;
+    const startLoop = () => {
+      if (running) return;
+      running = true;
+      frameId = requestAnimationFrame(animate);
     };
-    window.addEventListener('resize', handleResize);
+    const stopLoop = () => {
+      running = false;
+      cancelAnimationFrame(frameId);
+    };
+    const sync = () => (inView && !document.hidden ? startLoop() : stopLoop());
+    sync();
+
+    const intersection = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      })
+      : null;
+    intersection?.observe(container);
+    document.addEventListener('visibilitychange', sync);
+
+    // Follow the size of the globe's own box, not the window.
+    const handleResize = () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    };
+    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    if (resize) resize.observe(container);
+    else window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stopLoop();
+      intersection?.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      resize?.disconnect();
       window.removeEventListener('resize', handleResize);
       renderer.dispose();
       scene.clear();
@@ -628,11 +617,17 @@ const Globe3D = () => {
     };
   }, [isDark]); // Re-run when theme changes to update star colors
 
+  // Fills its parent: Home places it in the hero's right-hand column, beside
+  // the copy, so nothing it draws can reach the text. The edges fade out
+  // into the page background.
   return (
-    <div ref={containerRef} className={`fixed inset-0 -z-10 w-full h-full ${isDark ? 'bg-[#020617]' : 'bg-bg'} pointer-events-none transition-colors duration-500`}>
-      {/* Dark overlay to make content readable, Light overlay subtle tint */}
-      <div className={`absolute inset-0 bg-gradient-to-b ${isDark ? 'from-[#020617]/80 via-[#020617]/40 to-[#020617]/80' : 'from-bg/60 via-transparent to-bg/90'} z-0`}></div>
-      <canvas ref={canvasRef} className="w-full h-full opacity-60" />
+    <div
+      ref={containerRef}
+      className="absolute inset-0 pointer-events-none"
+      style={{ maskImage: GLOBE_MASK, WebkitMaskImage: GLOBE_MASK }}
+      aria-hidden="true"
+    >
+      <canvas ref={canvasRef} className="block w-full h-full opacity-70" />
     </div>
   );
 };

@@ -21,7 +21,7 @@ export function getInitialTheme(): Theme {
  * Sets the active theme by updating the DOM and LocalStorage.
  * @param {Theme} theme - The theme to set ('light' or 'dark').
  */
-export function setTheme(theme: Theme): void {
+export function setTheme(theme: Theme, persist = true): void {
   if (typeof window === 'undefined') return;
   
   const root = document.documentElement;
@@ -32,7 +32,9 @@ export function setTheme(theme: Theme): void {
     root.classList.remove('dark');
   }
   
-  localStorage.setItem('theme', theme);
+  // Only an explicit choice is stored. Persisting on every load froze the
+  // first-visit OS theme and made later OS theme changes ignored.
+  if (persist) localStorage.setItem('theme', theme);
 }
 
 /**

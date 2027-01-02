@@ -6,7 +6,7 @@ const philosophyData = {
   headline: "From Breaking Toys to Building AI Systems",
   story: `At age 4, I broke my toy bicycle. Instead of telling my parents, I grabbed glue and fixed it myself—establishing a lifelong approach to problem-solving. My mother's advice still guides me: "If you break stuff, try fixing it." This childhood curiosity evolved into a career philosophy: understand the mechanics, identify the problem, and engineer the solution.`,
   
-  approach: `AI should amplify human capability, not replace it. As I learned during my Van Dyk co-op: "AI can only be used to help you, not build you stuff. Building stuff is upon your brain and how you compute it." The key is knowing how to use AI to your benefit—neither avoiding it entirely nor relying on it so heavily that it costs you your job.`,
+  approach: `AI should amplify human capability, not replace it. My co-op at Van Dyk Recycling Solutions taught me that AI can help with the work, but the thinking and the building still have to come from you. The key is knowing how to use AI to your benefit—neither avoiding it entirely nor relying on it so heavily that it costs you your job.`,
   
   vision: `Manufacturing isn't just assembly lines and machines anymore. It's AI-driven optimization, sustainable recycling systems, and intelligent automation. I've transformed from seeing "manufacturing as this one thing" to envisioning "manufacturing with AI, with recycling, with sustainability—a much bigger picture." My mission: bring AI innovation to traditional manufacturing operations, making industrial processes smarter, safer, and more sustainable.`
 };

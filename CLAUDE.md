@@ -1,14 +1,25 @@
 # CLAUDE.md
 
 Guidance for Claude Code when working in this repository.
-Last verified against the code: **2026-10-23**.
+Last verified against the code: **2027-01-02**.
 
-## Current status (2026-10-23)
-- One branch: `main`. **34 projects.**
-- PRs #4–#6 merged 2026-10-22 but **not yet deployed**: live site still
-  404s on `/favicon-32.png` and serves a 34-URL sitemap instead of 43.
-- Work from a fresh clone (e.g. `~/Projects/portfolio-work`). The three
-  OneDrive copies have **no `.git`** after the Oct 2026 relocation.
+## Current status (2027-01-02)
+- `main` is **not deployed** since Oct 2026: the live bundle is still the
+  October build.
+- **Open PR: `fix/site-test-2026-12-31`**. It fixes the 2026-12-31 site test
+  and already contains #10, #11 and #12: merge it alone, then close those
+  three. Deploy right after (see Deployment); check a preview first.
+- Project covers: one per project at `public/projects/<id>.webp`, an
+  illustrative diagram or a screenshot of the live public site. Keep that
+  rule for new projects.
+- **Figures:** Ajith keeps the decided list of figures outside this repo.
+  Don't re-add a figure from `content/`, old PDFs or git history; ask him.
+- Van Dyk (VDRS) work is **method-only** on the site: no figures, customer,
+  vendor or colleague names, part numbers or internal links. Add no new
+  VDRS cards or screenshots without Ajith's explicit go-ahead.
+- Theme colours need `color-mix` (Chrome/Edge 111+, Safari 16.2+, Firefox 113+).
+- Work from a fresh clone. The three OneDrive copies have **no `.git`**
+  after the Oct 2026 relocation.
 - `MLOpsAjith` is a fork of `raminmohammadi/MLOps` — never list it.
 
 ## What this is
@@ -56,8 +67,10 @@ and `vite build` are noticeably slow on first run. That is I/O, not a hang.
 `src/App.tsx` is the root. Pages in `src/pages/` are **lazy-loaded** via
 `React.lazy` + `Suspense`, wrapped in Framer Motion's `AnimatePresence`.
 Routes: `/`, `/about`, `/projects`, `/projects/:slug`, `/hobbies`, `/writings`,
-`/certifications`, `/career-artifacts`, `/contact`, `/resume`, `/presentation`,
-plus a `*` 404. SPA fallback is handled by `vercel.json` rewrites.
+`/certifications`, `/career-artifacts`, `/contact`, `/resume`, plus a `*`
+404. There is **no SPA rewrite**: every route is a prerendered file, and
+anything else gets `dist/404.html` with a real 404 status. A new route needs
+an entry in `scripts/prerender.mjs`. Old slugs redirect in `vercel.json`.
 
 Provider order in `App.tsx`: `ThemeProvider` → `ErrorBoundary` →
 `HelmetProvider` → `BrowserRouter`.
@@ -86,12 +99,13 @@ Other hand-maintained data in `src/data/`: `certificates.ts`, `skills.ts`,
 `newsletter.json`.
 
 #### What is actually dead (verified by grep, 2026-09-16)
-- `src/data/timeline.ts` — **no importers**. `About.tsx` instead defines
-  `professionalStatus`, `currentWork` and `technicalEvolution` as inline consts
-  (lines ~39-72) and renders the timeline with
+- `src/data/timeline.ts` — deleted 2026-12-30 (no importers). `About.tsx`
+  defines `professionalStatus`, `currentWork` and `technicalEvolution` as
+  inline consts and renders the timeline with
   `react-vertical-timeline-component`.
 - `content/experience/*.md` — referenced **only** by the stale generator;
-  never rendered. Experience comes from `profile.ts`.
+  never rendered. Experience comes from `profile.ts`. These files are
+  stale; never copy from them.
 - `content/writing/*.md` — **not rendered**. The Writings page reads
   `profile.ts` + `src/data/newsletter.json`. `loadWriting()` in
   `src/utils/content.ts` is an unused export.
@@ -129,8 +143,8 @@ resume PDF and markdown there are still archival source material.
 
 ### `src/internship/`
 - `Presentation.tsx` — the live `/presentation` route (TypeScript).
-- `vdrspresentation-ref/` — a vendored **reference copy of a separate Vite
-  app**, all `.jsx`. Do not refactor it or count it as app code.
+- `vdrspresentation-ref/` — an unused reference copy of the co-op Vite app.
+  The privacy-cleanup PR deletes it; don't restore it.
 
 ## Media / assets
 Everything is served from `public/` at the site root. Formats matter here:
@@ -143,9 +157,11 @@ with faststart. Do not add PNG/JPEG heroes or `.MOV`/HEIC files back:
 - `public/` is the deploy payload. It was 462MB and is now ~214MB; the deploy
   step stalled for hours at the larger size.
 
-Current layout: `public/projects/` (17 WebP heroes named `<project-id>.webp`),
-`public/hobbies/` (16 WebP + 12 MP4), `public/documents/`, `public/certificates/`,
-`public/vdrs-presentation/`, `public/hero-motocorp/`.
+Current layout (2027-01, `public/` ~34 MB): `public/projects/` (44 WebP
+covers named `<project-id>.webp`), `public/hobbies/` (15 WebP + 9 MP4, all
+lowercase `.mp4`: Vercel is case-sensitive), `public/documents/`,
+`public/certificates/`, `public/hero-motocorp/`, `public/press/`,
+`public/globe/`.
 
 Image paths live in the `images` arrays in `src/data/profile.ts` (projects) and
 `src/data/hobbies.ts` (hobbies). **Anything in `public/` that nothing
@@ -182,8 +198,9 @@ payload size or `--archive`. Full history in `VERCEL_SETUP.md`.
 Vercel also **blocks commits whose author email is not verified on GitHub**
 (`ajithsri3103@gmail.com`).
 
-`vercel.json` adds the SPA rewrite and security headers. Vercel matches the
-filesystem **before** the rewrite, which is what makes prerendered routes work.
+`vercel.json` holds `trailingSlash: false`, redirects for old slugs and the
+security headers. It has **no rewrites**, so an unknown URL serves
+`404.html` with status 404.
 
 `dist/` is gitignored and untracked.
 
@@ -192,9 +209,11 @@ Runs automatically after `vite build`. The app is a client-rendered SPA, so
 without this every route serves the same `index.html` with an empty `#root`
 and non-JS crawlers (GPTBot, ClaudeBot, PerplexityBot) see nothing.
 
-It writes one HTML file per route (43: 9 static pages + 34 project pages) with
-that route's title, description, canonical, Open Graph tags, JSON-LD and the
-page's content in `<noscript>`. It also **regenerates `public/`-equivalent
+It writes one HTML file per route (53: 9 static pages + 44 project pages),
+plus `404.html`, with that route's title, description, canonical, Open Graph
+tags, JSON-LD and the page's content in `<noscript>`. The title and
+description must equal the page's own `<Helmet>` text (all 53 matched on
+2027-01-02); canonical and JSON-LD carry `data-rh` so Helmet replaces them. It also **regenerates `public/`-equivalent
 `dist/sitemap.xml`** from the same route list, so the sitemap cannot drift.
 
 It reads content out of `src/data/profile.ts` by brace-matching the JSON

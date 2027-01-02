@@ -23,10 +23,7 @@ import {
   Linkedin,
   Github,
   Mail,
-  BarChart,
-  RefreshCw,
-  Rocket,
-  Info
+  Rocket
 } from 'lucide-react';
 import { profile } from '../data/profile';
 import PersonalPhilosophy from '../components/PersonalPhilosophy';
@@ -37,34 +34,33 @@ import ParallaxHeading from '../components/ParallaxHeading';
 
 const About: React.FC = () => {
   const professionalStatus = {
-    workAuthorization: "F-1 OPT, work authorized through July 2027, with 24-month STEM OPT extension eligibility",
-    availability: "Currently working full-time at VAN DYK Recycling Solutions",
-    location: "Boston, MA with relocation flexibility nationwide",
-    clearanceEligible: "Eligible for security clearance processes if required"
+    workAuthorization: "F-1 OPT, work authorized through July 2027; eligible to apply for the 24-month STEM OPT extension with an E-Verify employer",
+    availability: "Working full-time as an Inventory Forecast Analyst at Van Dyk Recycling Solutions.",
+    location: "Norwalk, CT, with relocation flexibility nationwide"
   };
 
   const currentWork = {
     primary: {
       title: "Inventory Forecast Analyst",
-      company: "VAN DYK Recycling Solutions",
+      company: "Van Dyk Recycling Solutions",
       location: "Norwalk, Connecticut",
-      period: "June 2026 - Present",
-      focus: "Spare parts inventory optimization, intermittent demand forecasting, and ERP-integrated analytics",
+      period: "July 2026 - Present",
+      focus: "Spare parts inventory planning, demand forecasting, and analytics on ERP and inventory-optimizer data",
       icon: Building
     },
     academic: {
-      title: "Teaching Assistant - IE4350/4351 & IE7215",
+      title: "Teaching Assistant - IE 4530/4531 & IE 7215",
       company: "Northeastern University",
-      course: "Capstone & Simulation Analysis (Simio)",
-      period: "January 2025 - Present",
-      focus: "Mentoring engineers on discrete-event simulation, manufacturing systems, and scale-up design",
+      course: "Manufacturing Systems Lab & Simulation Analysis (Simio)",
+      period: "Jan–Apr 2025 and Jan–Apr 2026",
+      focus: "Supported students in discrete-event simulation (Simio) and the manufacturing systems lab",
       icon: GraduationCap
     },
     leadership: {
       title: "Off-Campus Ambassador",
       company: "Northeastern University",
       period: "January 2026 - April 2026",
-      focus: "Supporting the off-campus student community and advocating for student needs",
+      focus: "Supported the off-campus student community and advocated for student needs",
       icon: Users
     }
   };
@@ -75,11 +71,11 @@ const About: React.FC = () => {
       period: "2018-2022",
       focus: "Mechatronics Engineering & Core Systems",
       achievements: [
-        "B.Tech in Mechatronics Engineering (GPA 3.68) - SRM Institute of Science and Technology",
+        "B.Tech in Mechatronics Engineering (CGPA 9.18/10) - SRM Institute of Science and Technology",
         "Merit-based scholarship recipient for academic excellence",
         "Published research in EDM controllers (IJRASET) and PLC elevator systems (IRJET)",
         "Fluid power and hydraulic systems engineering training at Bosch Rexroth (Sanand, Gujarat)",
-        "Active leadership in techno-management fest Aaruush and national engineering symposiums"
+        "Volunteer and committee member for the techno-management fest Aaruush, SRMMUN and SRMIEC"
       ],
       technologies: ["MATLAB", "SolidWorks", "PLC Ladder Logic", "Control Systems", "Hydraulics", "C++", "Python"],
       icon: BookOpen,
@@ -88,16 +84,16 @@ const About: React.FC = () => {
     {
       phase: "Industrial Application & Scale-Up",
       period: "2022-2024",
-      focus: "Manufacturing Excellence & Operations Leadership at Hero MotoCorp",
+      focus: "Manufacturing Engineering & Operations Leadership at Hero MotoCorp",
       achievements: [
-        "Led 25+ member cross-functional engineering and operator teams at Hero's high-volume plants (Haridwar & Tirupati)",
-        "Led NPI for Vida EV launch across two plants, reaching 85% OEE in 6 weeks with custom fixtures & tooling",
+        "Led about 30 direct reports across CNC, PLC and robotic welding lines at the Haridwar and Tirupati plants",
+        "Led NPI for the Vida EV launch at Tirupati (with Haridwar support), reaching 85% OEE within 6 weeks of line installation",
         <TechnicalTooltip key="oee" term="OEE (Overall Equipment Effectiveness)" definition="Standard metric measuring manufacturing productivity by multiplying Availability, Performance, and Quality." example="A plant running at 85% OEE is considered world-class benchmark." industry="Manufacturing" icon="wrench">
-          Raised OEE by 38.9% and cut unplanned equipment downtime by 82.4% across CNC and robotic welding lines
+          Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%
         </TechnicalTooltip>,
-        "Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%",
-        <TechnicalTooltip key="tpm" term="TPM (Total Productive Maintenance)" definition="A systematic approach to equipment maintenance that aims to maximize equipment effectiveness and eliminate breakdowns." example="Root cause analysis and redesigned preventive maintenance cut weld-shop breakdowns 82.4% and laser-marking breakdowns 75.7%." industry="Manufacturing" icon="wrench">
-          Awarded corporate TPM Special Award; instituted Daily Management Systems with 97% PM adherence
+        "Worked on the team that deployed Cognex and Keyence vision inspection on assembly lines",
+        <TechnicalTooltip key="tpm" term="TPM (Total Productive Maintenance)" definition="A systematic approach to equipment maintenance that aims to maximize equipment effectiveness and eliminate breakdowns." example="TPM and maintenance work cut weld-shop breakdowns 82.4%." industry="Manufacturing" icon="wrench">
+          Received the TPM Special Award; instituted Daily Management Systems with 97% PM adherence
         </TechnicalTooltip>
       ],
       technologies: ["SolidWorks", "AutoCAD", "SAP ERP", "Cognex Vision", "Keyence", "Mitsubishi PLC", "TPM", "Six Sigma", "Kaizen"],
@@ -107,28 +103,28 @@ const About: React.FC = () => {
     {
       phase: "Graduate Engineering & Simulation",
       period: "2024-2026",
-      focus: "Master of Science in Advanced and Intelligent Manufacturing (GPA 3.90)",
+      focus: "Master of Science in Advanced and Intelligent Manufacturing (GPA 3.95)",
       achievements: [
-        "Master of Science in Advanced and Intelligent Manufacturing at Northeastern University (GPA: 3.90/4.0)",
-        "Manufacturing Line Optimization (Simio): Cut cycle time by 18.4% and raised throughput from 7,800 to 9,800 units",
-        "Course Assistant & TA for IE7215 Simulation Analysis (Simio) and IE4350/4351 Industrial Engineering Capstone",
+        "Master of Science in Advanced and Intelligent Manufacturing at Northeastern University (GPA: 3.95/4.0)",
+        "Manufacturing Line Optimization (Simio): built the team's Simio model of a seven-station connecting-rod line; simulated 15-20% shorter cycle time and 8-10% higher machine availability",
+        "Teaching Assistant for IE 7215 Simulation Analysis (Simio) and the IE 4530/4531 Manufacturing Systems & Techniques lab",
         "LEAD360 Teaching Assistant for leadership development across engineering cohorts",
-        "Specialization in scale-up to controlled production, SPC, and digital manufacturing systems"
+        "Concentration in AI-enabled manufacturing and human factors"
       ],
-      technologies: ["Simio", "Digital Manufacturing", "SPC", "DOE", "Minitab", "Python", "MLOps"],
+      technologies: ["Simio", "Digital Manufacturing", "Lean", "Python", "MLOps"],
       icon: Brain,
       color: "bg-purple-500"
     },
     {
-      phase: "VDRS Co-op & Production AI",
+      phase: "Engineering Co-op: AI & Data Tools",
       period: "2025",
-      focus: "13 Production Systems & Enterprise AI at Van Dyk Recycling Solutions",
+      focus: "13 AI and data tools built at Van Dyk Recycling Solutions",
       achievements: [
-        "Shipped 13 production tools & AI systems still in use after the co-op ended",
-        "Built AI data-extraction pipeline (Python, GPT-4 Vision, OpenCV) at 91.5% accuracy, cutting manual entry by 76%",
-        "Developed web equipment management suite (Flask, SQL Server) with real-time tracking, raising decision efficiency by 32.6%",
-        "Deployed enterprise RAG knowledge system on Azure indexing 10,000+ manuals; Northeastern featured the co-op work",
-        "Engineered Container Document Management System (CDMS) reducing customs clearance delays by 42%"
+        "Built 13 AI and data tools during the co-op",
+        "Built an AI document-extraction pipeline (Python, GPT-4 Vision, OpenCV) that reads technical PDFs into structured tables",
+        "Developed a web equipment management suite (Flask, SQL Server) with tracking dashboards",
+        "Deployed a RAG knowledge system on Azure over the company's technical manuals; Northeastern featured the co-op work",
+        "Built a container document management system (CDMS) for shipping documents"
       ],
       technologies: ["Python", "Flask", "OpenAI GPT-4", "Whisper", "ChromaDB", "Azure Blob Storage", "SQL Server", "React"],
       icon: Zap,
@@ -137,15 +133,15 @@ const About: React.FC = () => {
     {
       phase: "Inventory Forecast Analyst",
       period: "2026-Present",
-      focus: "Full-Time Operations Research & Supply Chain Optimization at Van Dyk",
+      focus: "Full-time spare parts planning and demand forecasting at Van Dyk Recycling Solutions",
       achievements: [
-        "Lead demand forecasting and inventory optimization for recycling equipment service and spare parts",
-        "Testing quantitative models for intermittent, lumpy demand where standard moving averages fail",
-        "Engineered production Python/SQL analytics pipelines integrated with Acumatica ERP and NetStock optimizer",
-        "Conducted Lean A3 root-cause investigation across ERP and optimizer data lineage, eliminating stockout risks",
-        "Replaced default supplier lead times with measured receipt-history analytics to prevent late replenishment"
+        "Forecast demand and plan inventory for recycling equipment service and spare parts",
+        "Set part criticality from OEM per-machine spares recommendations and service-team field checks",
+        "Built Python and SQL analytics on ERP and inventory-optimizer data",
+        "Ran a Lean A3 study of data lineage between the ERP and the inventory optimizer",
+        "Validated measured supplier lead times against receipt history, keeping measured, planned and quoted lead times separate"
       ],
-      technologies: ["Acumatica ERP", "NetStock", "Python", "SQL", "A3 Problem Solving", "Lean", "Intermittent Demand Modeling"],
+      technologies: ["ERP data", "Inventory optimization", "Python", "SQL", "A3 Problem Solving", "Lean"],
       icon: Globe,
       color: "bg-emerald-500"
     }
@@ -154,8 +150,8 @@ const About: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>About Ajith Srikanth | Manufacturing & Automation Journey</title>
-        <meta name="description" content="Explore the technical evolution of Ajith Srikanth, from Mechatronics foundations to leading 25-member teams at Hero MotoCorp and developing AI solutions for manufacturing excellence." />
+        <title>About Ajith Srikanth</title>
+        <meta name="description" content="Explore the technical evolution of Ajith Srikanth, from Mechatronics foundations to leading about 30 direct reports at Hero MotoCorp and building AI tools for manufacturing operations." />
       </Helmet>
       <div className="min-h-screen relative overflow-hidden">
 
@@ -184,7 +180,7 @@ const About: React.FC = () => {
             >
               <div className="flex items-center gap-2 text-muted-foreground">
                 <MapPin className="w-5 h-5" />
-                Boston, MA
+                Norwalk, CT
               </div>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <Linkedin className="w-5 h-5" />
@@ -219,8 +215,8 @@ const About: React.FC = () => {
                 }}
                 className="w-3 h-3 bg-emerald-500 rounded-full"
               />
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                Working full-time at VAN DYK Recycling Solutions | OPT through Jul 2027, STEM OPT eligible
+              <span className="text-emerald-800 dark:text-emerald-300 font-semibold">
+                Inventory Forecast Analyst at Van Dyk Recycling Solutions · OPT through Jul 2027, STEM OPT eligible
               </span>
               <motion.span
                 animate={{ rotate: [0, 10, -10, 0] }}
@@ -251,7 +247,7 @@ const About: React.FC = () => {
           >
             <ParallaxHeading direction="vertical" distance={20} className="mb-0">
               <h2 className="text-2xl font-bold text-foreground mb-8 text-center">
-                Current Focus & Leadership
+                Current Role & Recent Leadership
               </h2>
             </ParallaxHeading>
             <div className="grid md:grid-cols-3 gap-6">
@@ -297,14 +293,14 @@ const About: React.FC = () => {
               </h2>
             </ParallaxHeading>
             <VerticalTimeline lineColor="rgba(99, 102, 241, 0.2)">
-              {technicalEvolution.map((phase, index) => {
+              {technicalEvolution.map((phase) => {
                 const IconComponent = phase.icon;
                 return (
                   <VerticalTimelineElement
                     key={phase.phase}
                     className="vertical-timeline-element--work"
-                    contentStyle={{ background: 'rgba(26, 26, 26, 0.8)', border: '1px solid rgba(255, 255, 255, 0.1)', color: '#fff', borderRadius: '1rem', boxShadow: 'none' }}
-                    contentArrowStyle={{ borderRight: '7px solid  rgba(26, 26, 26, 0.8)' }}
+                    contentStyle={{ background: 'var(--card)', border: '1px solid var(--border)', color: 'var(--foreground)', borderRadius: '1rem', boxShadow: 'none' }}
+                    contentArrowStyle={{ borderRight: '7px solid var(--border)' }}
                     date={phase.period}
                     iconStyle={{ background: '#3B82F6', color: '#fff' }} // Default blue, specific colors handled by CSS if needed
                     icon={<IconComponent />}
@@ -313,10 +309,10 @@ const About: React.FC = () => {
                     <h4 className="vertical-timeline-element-subtitle text-primary text-sm mt-1">{phase.focus}</h4>
 
                     <div className="mt-4">
-                      <h5 className="font-medium text-sm mb-2 text-gray-300">Key Achievements:</h5>
+                      <h5 className="font-medium text-sm mb-2 text-foreground">Key Achievements:</h5>
                       <ul className="space-y-2">
                         {phase.achievements.map((achievement, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-400">
+                          <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
                             <CheckCircle className="w-4 h-4 text-accent-1 mt-0.5 flex-shrink-0" />
                             <span>{achievement}</span>
                           </li>
@@ -324,16 +320,18 @@ const About: React.FC = () => {
                       </ul>
                     </div>
 
-                    {phase.technologies.slice(0, 5).map((tech, techIdx) => (
-                      <Chip
-                        key={typeof tech === 'string' ? tech : `tech-${techIdx}`}
-                        variant="primary"
-                        size="sm"
-                        className="mr-2 mb-2"
-                      >
-                        {tech}
-                      </Chip>
-                    ))}
+                    <div className="mt-4">
+                      {phase.technologies.slice(0, 5).map((tech, techIdx) => (
+                        <Chip
+                          key={typeof tech === 'string' ? tech : `tech-${techIdx}`}
+                          variant="primary"
+                          size="sm"
+                          className="mr-2 mb-2"
+                        >
+                          {tech}
+                        </Chip>
+                      ))}
+                    </div>
                   </VerticalTimelineElement>
                 );
               })}
@@ -368,11 +366,7 @@ const About: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-accent-1" />
-                    <span>Eligible for the 24-month STEM OPT extension after July 2027</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-accent-1" />
-                    <span>Security clearance eligible if required</span>
+                    <span>Eligible to apply for the 24-month STEM OPT extension after July 2027 (with an E-Verify employer)</span>
                   </div>
                 </div>
               </div>
@@ -385,11 +379,11 @@ const About: React.FC = () => {
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-primary" />
-                    <span>Boston, MA with nationwide relocation flexibility</span>
+                    <span>Norwalk, CT, with nationwide relocation flexibility</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-accent-2" />
-                    <span>No sponsorship required through the OPT and STEM OPT period</span>
+                    <span>No visa sponsorship needed during OPT; STEM OPT extension available with an E-Verify employer</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-accent-1" />
@@ -397,7 +391,7 @@ const About: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="w-4 h-4 text-accent-1" />
-                    <span>Open to full-time and contract roles in manufacturing, automation, and AI</span>
+                    <span>Open to conversations about manufacturing, operations analytics and applied-AI roles</span>
                   </div>
                 </div>
               </div>

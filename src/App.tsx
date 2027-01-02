@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from "@vercel/analytics/react";
 
@@ -9,7 +9,6 @@ import { Analytics } from "@vercel/analytics/react";
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Background from './components/Background';
-import PreLoader from './components/PreLoader';
 import ScrollProgress from './components/ScrollProgress';
 import ScrollToTop from './components/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -26,7 +25,6 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Certifications = lazy(() => import('./pages/Certifications'));
 const CareerArtifacts = lazy(() => import('./pages/CareerArtifacts'));
 const Resume = lazy(() => import('./pages/Resume'));
-const Presentation = lazy(() => import('./internship/Presentation'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 import { ThemeProvider } from './context/ThemeContext';
@@ -40,6 +38,8 @@ function App() {
 
   return (
     <ThemeProvider>
+      {/* Framer Motion honours the OS "reduce motion" setting app-wide. */}
+      <MotionConfig reducedMotion="user">
       <ErrorBoundary>
         <HelmetProvider>
           <Router>
@@ -49,7 +49,6 @@ function App() {
             >
               Skip to content
             </a>
-            <PreLoader />
             <ScrollToTop />
             <StructuredData />
             <Background />
@@ -69,6 +68,7 @@ function App() {
           </Router>
         </HelmetProvider >
       </ErrorBoundary >
+      </MotionConfig>
     </ThemeProvider>
   );
 }
@@ -78,14 +78,9 @@ function AnimatedRoutes() {
 
   return (
     <AnimatePresence mode="wait">
-      <Suspense fallback={
-        <div className="min-h-screen flex items-center justify-center bg-bg">
-          <div className="text-center">
-            <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Loading ManuFX Portfolio...</p>
-          </div>
-        </div>
-      }>
+      {/* Quiet placeholder while a page chunk loads: keeps the footer below
+          the fold, no spinner or text flash on every hard load. */}
+      <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -97,7 +92,6 @@ function AnimatedRoutes() {
           <Route path="/career-artifacts" element={<CareerArtifacts />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/resume" element={<Resume />} />
-          <Route path="/presentation" element={<Presentation />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

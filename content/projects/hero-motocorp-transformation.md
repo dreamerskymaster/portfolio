@@ -8,7 +8,7 @@ status: "Completed"
 summary: "Led a portfolio of 7 manufacturing optimization projects at Hero MotoCorp, including PLC upgrades for 70 machines, SAP automation (30hrs → 2hrs/month planning), and material flow redesign achieving 65% NRR."
 tech: ["SAP ERP", "SCADA", "PLC Programming", "IoT Dashboards", "TPM", "Six Sigma", "AGV Systems"]
 impact:
-  - "83% downtime reduction across CNC & PLC"
+  - "Weld-shop breakdowns cut 82.4%"
   - "₹5L cost savings through CAPEX negotiations"
   - "70 machines upgraded to FX5U PLCs"
   - "65% Net Resource Reduction in material flow"
@@ -37,7 +37,7 @@ technicalSolution:
     - "CAPEX vendor negotiations"
     - "Material flow redesign (NRR 65%)"
 quantifiedResults:
-  "Downtime": "83% reduction"
+  "Downtime": "Weld-shop breakdowns cut 82.4%"
   "PM Planning": "30hrs → 2hrs/month"
   "Machine Life": "Extended to 5 years"
   "NRR": "65% improvement"

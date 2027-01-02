@@ -1,28 +1,94 @@
 # Ajith Srikanth — Portfolio Summary for LLMs & AI Answer Engines
 
-> Advanced Manufacturing Engineer & AI Innovation Specialist. Currently serving as Inventory Forecast Analyst at Van Dyk Recycling Solutions (Norwalk, CT). Work authorized on F-1 OPT through July 2027, with 24-month STEM OPT extension eligibility through July 2029.
+> Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions (Norwalk, CT) since July 2026. Work authorized on F-1 OPT through July 2027, and eligible to apply for the 24-month STEM OPT extension after that (with an E-Verify employer).
 
 ## Professional Summary
 
-Ajith Srikanth bridges physical manufacturing systems with modern artificial intelligence. With foundational training in Mechatronics and a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.90), he designs and deploys machine learning models, retrieval-augmented generation (RAG) systems, computer vision inspection, and inventory forecasting pipelines directly onto industrial operations.
+Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.95), and built 13 AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work.
 
 ## Core Metrics & Verified Achievements
 
-- **Production Systems Deployed**: 13 industrial AI & software systems architected and launched (including DykScribe, Enterprise RAG Knowledge System, Corporate Drawing Management, and Spare Parts Forecasting).
-- **Breakdown Reduction**: Weld-shop breakdowns cut 82.4% and laser-marking breakdowns cut 75.7% at Hero MotoCorp through root cause analysis and redesigned preventive maintenance.
-- **Cross-Functional Leadership**: Led 25+ engineer teams across plants at Hero MotoCorp; trained 200+ engineers across 36+ instructional hours.
+- **Co-op Tools**: 13 software and AI tools built during the Van Dyk Recycling Solutions co-op, including DykScribe, the RAG knowledge system and CDMS (container document management).
+- **Breakdown Reduction**: Weld-shop breakdowns cut 82.4% and laser-marking breakdowns cut 75.7% at Hero MotoCorp.
+- **Team Leadership**: Led about 30 direct reports across CNC, PLC and robotic welding lines at Hero MotoCorp.
 
 ## Current Employment & Affiliations
 
-- **Current Full-Time Role**: Inventory Forecast Analyst at **Van Dyk Recycling Solutions** (June 2026 – Present), Norwalk, CT. Leads inventory optimization, intermittent demand forecasting, and NetStock/Acumatica Python and SQL analytics.
-- **Previous Co-op**: Manufacturing Engineering Co-op at Van Dyk Recycling Solutions (May 2025 – Dec 2025). Shipped 13 production tools and AI systems still in use; featured by [Northeastern University News](https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/).
-- **Previous Industrial Experience**: Team Manager — Manufacturing Excellence at **Hero MotoCorp Ltd.** (Haridwar & Tirupati, Jul 2022 – Aug 2024). Led Vida EV NPI launch to 85% OEE in 6 weeks, raised OEE 38.9% on a connecting-rod line, cut weld-shop breakdowns 82.4%, worked on the team that put Cognex/Keyence vision inspection on assembly lines (defects from 5% to 2%), and received the TPM Special Award.
-- **Academic Roles**: Teaching Assistant for IE4350/IE4351 & IE7215 at Northeastern University; Off-Campus Ambassador (concluded April 2026).
+- **Current Full-Time Role**: Inventory Forecast Analyst at **Van Dyk Recycling Solutions** (July 2026 – Present), Norwalk, CT. Plans spare parts inventory, forecasts demand, and builds Python, SQL and Claude Code automations around the ERP and the inventory optimizer.
+- **Previous Co-op**: Engineering Co-op at Van Dyk Recycling Solutions (May 2025 – Dec 2025). Built 13 software and AI tools; featured in a [Northeastern University news article](https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/).
+- **Previous Industrial Experience**: Team Manager at **Hero MotoCorp Ltd.** (Haridwar & Tirupati, Jul 2022 – Aug 2024). Led the Vida EV NPI at Tirupati to 85% OEE within 6 weeks of line installation, raised OEE 38.9% on a connecting-rod line, cut weld-shop breakdowns 82.4%, worked on the team that deployed Cognex/Keyence vision inspection on assembly lines, and received the TPM Special Award.
+- **Academic Roles**: Teaching Assistant at Northeastern University for IE 7215 (Jan–Apr 2025) and IE 4530/4531 (Jan–Apr 2026); Off-Campus Ambassador (concluded April 2026).
+
+## Projects
+
+One line per project. Each has a full write-up at https://manufx.vercel.app/projects/<id>.
+
+### Full-time work at Van Dyk Recycling Solutions (2026)
+
+- [Measuring Real Supplier Lead Times](https://manufx.vercel.app/projects/lead-time-measurement): Validating supplier lead times against receipt history
+- [Deterministic BOM Extraction from Engineering Drawings](https://manufx.vercel.app/projects/drawing-bom-extraction): Reading parts tables out of CAD drawings geometrically first, with local OCR and a guarded model only for what geometry cannot read
+- [Spare Parts Criticality Classification](https://manufx.vercel.app/projects/parts-classification-engine): Seven iterations to learn that demand data cannot identify a critical part
+- [Spare Parts Inventory Data Quality](https://manufx.vercel.app/projects/spare-parts-data-quality): An A3 study of the data behind replenishment recommendations
+
+### Co-op at Van Dyk Recycling Solutions (2025)
+
+- [Van Dyk One Mobile App](https://manufx.vercel.app/projects/van-dyk-one): Enterprise Mobile Operations Hub & Offline Data Sync
+- [VDRS Exchange](https://manufx.vercel.app/projects/vdrs-exchange): Secure Document & Data Exchange Platform
+- [CostIQ](https://manufx.vercel.app/projects/costiq): Intelligent Pricing Estimation Tool
+- [Van Dyk Tools: Internal Productivity Suite](https://manufx.vercel.app/projects/van-dyk-tools): Centralized Enterprise Automation & Pricing Platform
+- [VDRS 360](https://manufx.vercel.app/projects/vdrs360): Equipment records system that keeps the team's Excel workflow and syncs it with SQL Server
+- [DykScribe: AI-Powered Knowledge Capture](https://manufx.vercel.app/projects/dykscribe): Intelligent Audio Processing & Knowledge Capture for Service Technicians
+- [Van Dyk Recycling Solutions Website Revamp](https://manufx.vercel.app/projects/vdrs-website): Modern Corporate Web Presence
+- [RAG AI Knowledge System](https://manufx.vercel.app/projects/rag-knowledge-system): Vector-Based Document Retrieval & AI-Powered Knowledge Management
+- [CDMS - Container Management System](https://manufx.vercel.app/projects/cdms): Full-Stack Shipping Document Management System
+
+### AI agents, automation and personal tools
+
+- [Read-Only OBD-II Diagnostic Tool](https://manufx.vercel.app/projects/passat-obd-diagnostics): Local car diagnostics with an allow-list that makes writing to the vehicle impossible
+- [Costco Price-Match Watcher](https://manufx.vercel.app/projects/costco-price-match-watch): A nightly receipt-to-price-drop pipeline with five fail-soft sources
+- [Maya: Personal Agent Gateway](https://manufx.vercel.app/projects/maya-agent-gateway): A Telegram and Alexa front door to a home agent stack, with approvals and a replay eval
+- [Home-PC Agent Supervisor](https://manufx.vercel.app/projects/home-agent-supervisor): Handing real work to free AI agents, and measuring whether they delivered
+- [Job Hunter History: An Encrypted Static Dashboard](https://manufx.vercel.app/projects/job-hunter-history): Publishing a private dataset on a public CDN without exposing it
+- [Readiness Check: Evidence-Grounded Practice Interviews](https://manufx.vercel.app/projects/readiness-check-chatbot): An LLM-graded practice bot that can only quote what the student actually said
+- [Fuel Price & Rewards Notifier](https://manufx.vercel.app/projects/fuel-rewards-notifier): Forecasting pipelines that publish their own track record, and hide any model that does not beat its baseline
+- [Vanna Reverie: Art Portfolio](https://manufx.vercel.app/projects/vanna-reverie-art-portfolio): A gallery site whose owner publishes by dropping files in Google Drive
+- [Consulting Practice Website](https://manufx.vercel.app/projects/srikanth-consulting-site): Marketing site for a campus-to-corporate and HR advisory practice
+- [career-ops, Customized: A Guarded Job-Search Pipeline](https://manufx.vercel.app/projects/career-ops-customization): Extending an open-source AI job-search agent with pre-fill that stops at Submit, a wage-level gate and a careful outreach sender
+- [HustleSync](https://manufx.vercel.app/projects/hustlesync): Job and invoice tracking for a four-trade field service operation
+- [Mail Data Cleaner](https://manufx.vercel.app/projects/mail-data-cleaner): A Claude Code skill for cleaning every inbox, with a reversible path at each step
+- [Half Marathon Pace Simulator](https://manufx.vercel.app/projects/half-marathon-pace-simulator): Is the weekly pace improvement a training plan needs actually safe?
+- [Car Deal Hunter](https://manufx.vercel.app/projects/car-deal-hunter): A listing monitor that stays silent until a car crosses the bar
+- [WageGate: H1B Prevailing Wage Checker](https://manufx.vercel.app/projects/wagegate-h1b-wage-checker): Chrome extension estimating H1B wage levels from BLS wage data on any job posting
+
+### Manufacturing engineering at Hero MotoCorp (2022 to 2024)
+
+- [Hero MotoCorp: Plant Improvement Projects](https://manufx.vercel.app/projects/hero-motocorp-transformation): PLC upgrades, machine reliability, EV tooling and SAP planning at the Haridwar and Tirupati plants
+
+### Coursework, research and publications
+
+- [DecisionTrail: AI-Assisted Decision Capture](https://manufx.vercel.app/projects/decisiontrail-decision-capture): Logging engineering decisions in plain language and getting back a classified, searchable record (team project)
+- [IE 4531 Cyber-Physical Manufacturing Labs](https://manufx.vercel.app/projects/ie4351-cyber-physical-labs): Interactive laboratory materials built as teaching assistant
+- [IE 7374 MLOps Laboratory Work](https://manufx.vercel.app/projects/ie7374-mlops-labs): Machine learning operations coursework at Northeastern
+- [F1 Race Strategy Predictor: MLOps Pipeline](https://manufx.vercel.app/projects/f1-race-strategy-predictor): End-to-End ML Pipeline for Formula 1 Race Strategy Prediction
+- [Vigilance Decrement in Visual Inspection](https://manufx.vercel.app/projects/vigilance-decrement-research): Team study of whether an AI cue helps or hurts human visual inspection over a sustained task
+- [ManoAI - Manufacturing AI Agent](https://manufx.vercel.app/projects/mano-ai): Secure, Local & Intelligent Troubleshooting for Manufacturing
+- [Streamlining Airport Operations with Lean Management](https://manufx.vercel.app/projects/airport-operations-lean): Case-study analysis of Lean at Frankfurt Airport
+- [Manufacturing Line Optimization (Simio)](https://manufx.vercel.app/projects/connecting-rod-assembly): Simio and Factory Physics study of a connecting-rod machining line
+- [Python STL Slicer and G-code Generator](https://manufx.vercel.app/projects/python-stl-slicer-gcode): Digital Manufacturing (IE 5360) coursework: from a mesh to G-code in my own code
+- [EDM Controllers Study - MATLAB Simulation Analysis](https://manufx.vercel.app/projects/edm-controllers-study): Bang-Bang, PID and LQR control of the EDM spark gap, in Simulink and on a dry-EDM prototype (IJRASET, 2022)
+- [PLC Elevator Control Simulation](https://manufx.vercel.app/projects/plc-elevator-simulation): Three-floor elevator controller in Siemens TIA Portal, tested with PLCSIM and a WinCC HMI (IRJET, 2022)
+
+### Earlier projects and internships
+
+- [Digital Supply Chain Strategy - Schneider Electric](https://manufx.vercel.app/projects/schneider-digital-strategy): Digital supply chain roadmap from Schneider Electric's Global Student Experience program
+- [DIY LiFi Communication System](https://manufx.vercel.app/projects/diy-lifi-communication): Audio and Data Transmission using Light
+- [Industrial Hydraulics & Component Manufacturing](https://manufx.vercel.app/projects/bosch-rexroth-hydraulics): Engineering traineeship on hydraulic components, machining and assembly at Bosch Rexroth
+- [Piezoelectric Energy Harvesting Bag](https://manufx.vercel.app/projects/piezoelectric-bag): Energy Harvesting from Structural Deformation
 
 ## Education
 
-- **Master of Science (MS) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA (GPA: 3.90 / 4.0, 2024–2026).
-- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India (GPA: 3.68 / 4.0, 2018–2022).
+- **Master of Science (MS) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA (GPA: 3.95 / 4.0, 2024–2026).
+- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India (CGPA: 9.18 / 10, 2018–2022).
 
 ## Key Links & Authoritative Sources
 

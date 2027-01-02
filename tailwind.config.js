@@ -1,3 +1,17 @@
+/**
+ * Theme colours live in CSS variables (src/styles/theme.css) so light/dark is a
+ * class switch. A bare `var(--primary)` has no alpha channel, so Tailwind
+ * silently dropped every opacity-modified class (`bg-primary/10`,
+ * `border-border/50`, ...). Wrapping the variable in color-mix with
+ * `<alpha-value>` makes those classes compile while keeping hex tokens.
+ */
+const themeColor = (name) => `color-mix(in srgb, var(--${name}) calc(<alpha-value> * 100%), transparent)`;
+
+const systemSans = [
+  '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Oxygen', 'Ubuntu',
+  'Cantarell', '"Fira Sans"', '"Droid Sans"', '"Helvetica Neue"', 'system-ui', 'sans-serif',
+];
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -8,23 +22,25 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Satoshi', 'system-ui', 'sans-serif'],
+        // Body text has always rendered in the system stack; no web sans is loaded.
+        sans: systemSans,
         serif: ['Instrument Serif', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'Menlo', 'monospace'],
       },
       colors: {
         // CSS variable-based colors
-        bg: 'var(--bg)',
-        fg: 'var(--fg)',
-        muted: 'var(--muted)',
-        primary: 'var(--primary)',
-        'primary-contrast': 'var(--primary-contrast)',
-        'accent-1': 'var(--accent-1)',
-        'accent-2': 'var(--accent-2)',
-        card: 'var(--card)',
-        border: 'var(--border)',
-        'muted-foreground': 'var(--muted-foreground)',
-        foreground: 'var(--foreground)',
+        bg: themeColor('bg'),
+        background: themeColor('bg'),
+        fg: themeColor('fg'),
+        muted: themeColor('muted'),
+        primary: themeColor('primary'),
+        'primary-contrast': themeColor('primary-contrast'),
+        'accent-1': themeColor('accent-1'),
+        'accent-2': themeColor('accent-2'),
+        card: themeColor('card'),
+        border: themeColor('border'),
+        'muted-foreground': themeColor('muted-foreground'),
+        foreground: themeColor('foreground'),
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
@@ -50,6 +66,13 @@ export default {
           css: {
             maxWidth: '72ch',
             color: 'inherit',
+            // List markers in the theme colours. The plugin defaults (gray-300
+            // bullets in light, gray-600 in prose-invert) were ~1.5:1 and
+            // ~2.4:1 on the cards, so bulleted lists read as plain paragraphs.
+            '--tw-prose-bullets': 'var(--primary)',
+            '--tw-prose-invert-bullets': 'var(--primary)',
+            '--tw-prose-counters': 'var(--muted-foreground)',
+            '--tw-prose-invert-counters': 'var(--muted-foreground)',
             a: {
               color: '#3b82f6',
               '&:hover': {

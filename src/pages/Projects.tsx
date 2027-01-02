@@ -1,221 +1,295 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   ArrowRight,
-  ExternalLink,
   Github,
   Award,
-  Zap,
   Clock,
   Layers,
-  Lock
+  Lock,
+  ChevronDown,
+  Factory,
+  Cog,
+  GraduationCap,
+  FlaskConical,
+  Wrench,
+  type LucideIcon,
 } from 'lucide-react';
 import Chip from '../components/ui/Chip';
+import StatusChip from '../components/ui/StatusChip';
+import ProjectCover from '../components/ui/ProjectCover';
 
 import { profile, Project } from '../data/profile';
+import { sortProjectsForDisplay } from '../data/featured';
 import PageTransition from '../components/PageTransition';
-import { TiltWrapper, TiltImage } from '../components/TiltWrapper';
+import { TiltWrapper } from '../components/TiltWrapper';
+
+/** Cards shown before "Show all" when no filter is active (even: 2 columns). */
+const INITIAL_COUNT = 8;
+
+/**
+ * Filter groups, mapped from each project's free-text `category` in
+ * profile.ts (so the data file needs no new field). A category this table
+ * does not know lands in "Other", so a new project never disappears.
+ */
+const GROUPS = [
+  { id: 'vdrs', label: 'Van Dyk Recycling Solutions', icon: Factory },
+  { id: 'hero', label: 'Hero MotoCorp', icon: Cog },
+  { id: 'northeastern', label: 'Northeastern University', icon: GraduationCap },
+  { id: 'undergrad', label: 'Research & undergraduate', icon: FlaskConical },
+  { id: 'personal', label: 'Personal projects', icon: Wrench },
+  { id: 'other', label: 'Other', icon: Layers },
+] as const satisfies ReadonlyArray<{ id: string; label: string; icon: LucideIcon }>;
+
+type GroupId = (typeof GROUPS)[number]['id'];
+type Filter = 'all' | GroupId;
+
+const UNDERGRAD_CATEGORIES = ['research', 'undergraduate projects', 'mechanical engineering', 'supply chain'];
+const PERSONAL_CATEGORIES = ['personal tools', 'ai agents & automation', 'web development', 'job search tooling'];
+
+const groupOf = (project: Project): GroupId => {
+  const category = (project.category || '').trim().toLowerCase();
+  if (category.startsWith('van dyk')) return 'vdrs';
+  if (category.startsWith('hero motocorp')) return 'hero';
+  if (category.startsWith('northeastern')) return 'northeastern';
+  if (UNDERGRAD_CATEGORIES.includes(category)) return 'undergrad';
+  if (PERSONAL_CATEGORIES.includes(category)) return 'personal';
+  return 'other';
+};
+
+const groupById = (id: GroupId) => GROUPS.find(g => g.id === id) ?? GROUPS[GROUPS.length - 1];
 
 const Projects: React.FC = () => {
+  // Filter and "show all" live in the URL (?group=, ?all=1), so Back from a
+  // project returns to the same list and scroll position (ScrollToTop).
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('group');
+  const filter: Filter = GROUPS.some(g => g.id === requested) ? (requested as GroupId) : 'all';
+  const showAll = params.get('all') === '1';
+
+  const update = (next: { group?: Filter; all?: boolean }) => {
+    const p = new URLSearchParams(params);
+    const group = next.group ?? filter;
+    if (group === 'all') p.delete('group'); else p.set('group', group);
+    if (next.all) p.set('all', '1'); else p.delete('all');
+    setParams(p, { replace: true });
+  };
+
+  // Strongest work first (src/data/featured.ts), then newest.
+  const ordered = useMemo(() => sortProjectsForDisplay(profile.projects), []);
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: ordered.length };
+    ordered.forEach(p => {
+      const g = groupOf(p);
+      c[g] = (c[g] || 0) + 1;
+    });
+    return c;
+  }, [ordered]);
+
+  const filtered = filter === 'all' ? ordered : ordered.filter(p => groupOf(p) === filter);
+  const visible = filter === 'all' && !showAll ? filtered.slice(0, INITIAL_COUNT) : filtered;
+  const hiddenCount = filtered.length - visible.length;
+
+  const filters: Array<{ id: Filter; label: string }> = [
+    { id: 'all', label: 'All' },
+    ...GROUPS.filter(g => counts[g.id]).map(g => ({ id: g.id as Filter, label: g.label })),
+  ];
+
   return (
     <PageTransition>
       <Helmet>
-        <title>Engineering Projects | Ajith Srikanth Portfolio</title>
-        <meta name="description" content="A curated collection of intelligent systems, automation architectures, and digital transformations. Featuring work from Hero MotoCorp, VDRS, and academic research." />
+        <title>Projects | Ajith Srikanth</title>
+        <meta
+          name="description"
+          content={`${profile.projects.length} engineering and applied-AI projects spanning inventory analytics, AI agents and automation, computer vision, PLC control and manufacturing systems.`}
+        />
       </Helmet>
       <div className="min-h-screen relative overflow-hidden">
 
-        <div className="container mx-auto px-4 md:px-6 relative z-10 py-24">
+        <div className="container mx-auto px-4 md:px-6 relative z-10 py-16 md:py-24">
 
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-4xl mx-auto text-center mb-24"
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto text-center mb-10 md:mb-14"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-md mb-8">
-              <Layers className="w-4 h-4 text-primary" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-md mb-6 md:mb-8">
+              <Layers className="w-4 h-4 text-primary" aria-hidden="true" />
               <span className="text-sm font-semibold text-primary uppercase tracking-wider">Engineering Portfolio</span>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/60 tracking-tight font-serif">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 md:mb-8 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/60 tracking-tight font-serif">
               Selected Works
             </h1>
 
-            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              A curated collection of intelligent systems, automation architectures, and digital transformations.
+            <p className="text-lg md:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+              {profile.projects.length} projects from work, study and my own time: inventory analytics, AI agents
+              and automation, computer vision, PLC control and manufacturing systems.
             </p>
           </motion.div>
 
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 gap-20 max-w-6xl mx-auto">
-            {profile.projects
-              .slice()
-              .sort((a, b) => {
-                if (!a.date) return 1;
-                if (!b.date) return -1;
-                return new Date(b.date).getTime() - new Date(a.date).getTime();
-              })
-              .map((project, index) => (
-                <EnhancedProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                />
-              ))}
+          {/* Filter chips */}
+          <div
+            role="group"
+            aria-label="Filter projects"
+            className="flex gap-2 overflow-x-auto pb-2 mb-8 md:mb-12 md:flex-wrap md:justify-center md:overflow-visible max-w-6xl mx-auto"
+          >
+            {filters.map(f => {
+              const active = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => update({ group: f.id, all: false })}
+                  className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${active
+                    ? 'bg-primary text-primary-contrast border-primary'
+                    : 'bg-card/60 text-foreground border-border hover:border-primary/40 hover:bg-primary/5'
+                    }`}
+                >
+                  {f.label}
+                  <span className={`text-xs tabular-nums ${active ? 'opacity-80' : 'text-muted-foreground'}`}>{counts[f.id]}</span>
+                </button>
+              );
+            })}
           </div>
+
+          {/* Projects grid: two columns from tablet width up */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            {visible.map(project => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+
+          {hiddenCount > 0 && (
+            <div className="text-center mt-10">
+              <button
+                type="button"
+                onClick={() => update({ all: true })}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-border text-foreground font-semibold hover:bg-muted/50 hover:border-primary/40 transition-colors"
+              >
+                Show all {filtered.length} projects
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </PageTransition>
   );
 };
 
-const EnhancedProjectCard: React.FC<{
-  project: Project;
-  index: number;
-}> = ({ project, index }) => {
-  const isEven = index % 2 === 0;
+const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
+  const group = groupById(groupOf(project));
+  const cover = project.images?.[0];
+  const isNda = project.category === 'Van Dyk Recycling Solutions' && (!project.links?.repo || project.links.repo === '#');
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group relative"
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.4 }}
+      className="group relative h-full"
     >
-      <TiltWrapper className="rounded-[2rem]">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent-1/10 rounded-[2.5rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+      <TiltWrapper className="rounded-3xl h-full" maxTilt={3}>
+        <div className="relative h-full flex flex-col bg-card/70 backdrop-blur-xl border border-border rounded-3xl overflow-hidden hover:border-primary/40 transition-colors duration-300 hover:shadow-xl">
 
-        <div className="relative bg-card/40 backdrop-blur-xl border border-white/10 rounded-[2rem] overflow-hidden hover:border-primary/30 transition-all duration-500 hover:shadow-2xl">
-          <div className="grid lg:grid-cols-2 gap-0">
+          {/* Cover image, or a compact themed band for a project without one;
+              the band, not the text, takes up any extra row height. */}
+          <ProjectCover image={cover} icon={group.icon} className={cover ? '' : 'flex-1'} />
 
-            {/* Visual Side */}
-            <div className={`relative h-64 lg:h-auto min-h-[400px] overflow-hidden ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-              <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-black z-10 flex items-center justify-center">
-                {/* Decorative Tech Pattern */}
-                <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-
-                {/* Dynamic Content Preview or Icon */}
-                {project.images && project.images.length > 0 ? (
-                  <TiltImage src={project.images[0]} alt={project.title} className="opacity-90 transition-transform duration-700" />
-                ) : (
-                  <div className="text-center p-8">
-                    <div className="w-24 h-24 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-primary/20 to-accent-1/20 flex items-center justify-center backdrop-blur-md border border-white/10 group-hover:scale-110 transition-transform duration-500">
-                      <Zap className="w-10 h-10 text-primary" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-white/20 uppercase tracking-widest">{project.category || 'Engineering'}</h3>
-                  </div>
-                )}
-
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent lg:hidden"></div>
-              </div>
+          <div className={`p-6 flex flex-col ${cover ? 'flex-1' : ''}`}>
+            <div className="mb-3 flex items-center gap-2 flex-wrap">
+              {project.category && (
+                <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 rounded-full border border-primary/20">{project.category}</span>
+              )}
+              {project.status && <StatusChip status={project.status} />}
             </div>
 
-            {/* Content Side */}
-            <div className={`p-8 md:p-12 flex flex-col justify-center ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-              <div className="mb-6 flex items-center gap-3 flex-wrap">
-                <span className="px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 rounded-full border border-primary/20">{project.category}</span>
-
-                {project.status && (
-                  <motion.span
-                    initial={project.status === 'In Progress' ? { opacity: 0.8, scale: 0.95 } : {}}
-                    animate={project.status === 'In Progress' ? {
-                      opacity: [0.8, 1, 0.8],
-                      scale: [0.95, 1, 0.95],
-                    } : {}}
-                    transition={project.status === 'In Progress' ? {
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    } : {}}
-                    className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full border flex items-center gap-1.5 ${project.status === 'In Progress'
-                      ? 'bg-amber-500/10 text-amber-400 border-amber-500/20 shadow-[0_0_10px_rgba(245,158,11,0.1)]'
-                      : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                      }`}
-                  >
-                    <span className={project.status === 'In Progress' ? 'animate-spin-slow' : ''}>
-                      {project.status === 'In Progress' ? '🔄' : '📄'}
-                    </span>
-                    {project.status}
-                  </motion.span>
-                )}
-
-                <span className="px-3 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> {project.timeline}
-                </span>
-              </div>
-
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">
-                {project.title}
-              </h2>
-
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                {project.summary}
+            {project.timeline && (
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Clock className="w-3 h-3" aria-hidden="true" /> {project.timeline}
               </p>
+            )}
 
-              {/* Tech Stack Bubbles */}
-              <div className="flex flex-wrap gap-2 mb-8">
-                {project.technologies.slice(0, 6).map(tech => (
-                  <Chip key={tech} variant="secondary" size="sm">
-                    {tech}
-                  </Chip>
-                ))}
-                {project.technologies.length > 6 && (
-                  <Chip variant="muted" size="sm" className="opacity-60">
-                    +{project.technologies.length - 6} more
-                  </Chip>
-                )}
-              </div>
+            <h2 className="text-xl md:text-2xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+              {/* Stretched link: the whole card opens the case study. The state
+                  tells the project page the visitor came from this list. */}
+              <Link
+                to={`/projects/${project.id}`}
+                state={{ from: 'projects' }}
+                className="after:absolute after:inset-0 after:content-[''] after:rounded-3xl"
+              >
+                {project.title}
+              </Link>
+            </h2>
 
-              {/* Impact Stats */}
-              {project.impact && project.impact.length > 0 && (
-                <div className="mb-8 p-4 rounded-xl bg-white/5 border border-white/5">
-                  <div className="flex items-start gap-3">
-                    <Award className="w-5 h-5 text-accent-1 shrink-0 mt-0.5" />
-                    <p className="text-sm text-foreground/80 italic">"{project.impact[0]}"</p>
-                  </div>
-                </div>
+            <p className="text-base text-muted-foreground leading-relaxed mb-4 line-clamp-3">
+              {project.summary}
+            </p>
+
+            {/* Tech stack */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              {project.technologies.slice(0, 4).map(tech => (
+                <Chip key={tech} variant="secondary" size="sm">
+                  {tech}
+                </Chip>
+              ))}
+              {project.technologies.length > 4 && (
+                <Chip variant="muted" size="sm">
+                  +{project.technologies.length - 4} more
+                </Chip>
               )}
+            </div>
 
-              <div className="flex items-center gap-4 mt-auto">
-                <Link
-                  to={`/projects/${project.id}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-contrast rounded-xl font-bold hover:bg-primary-dark transition-all transform hover:-translate-y-1 shadow-lg shadow-primary/20"
-                >
-                  View Case Study <ArrowRight className="w-4 h-4" />
-                </Link>
+            {/* Headline impact: tablet and up only, keeps phone cards short */}
+            {project.impact && project.impact.length > 0 && (
+              <div className="hidden md:block mb-4 p-3 rounded-xl bg-muted/40 border border-border/60">
+                <div className="flex items-start gap-2.5">
+                  <Award className="w-4 h-4 text-accent-1 shrink-0 mt-0.5" aria-hidden="true" />
+                  <p className="text-sm text-foreground/80 line-clamp-2">{project.impact[0]}</p>
+                </div>
+              </div>
+            )}
 
+            <div className="flex items-center gap-3 mt-auto pt-1">
+              <span className="inline-flex items-center gap-2 text-sm font-bold text-primary" aria-hidden="true">
+                View case study <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+
+              <span className="ml-auto flex items-center gap-2">
                 {project.links?.repo && project.links.repo !== '#' && (
                   <a
                     href={project.links.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-card border border-border hover:bg-muted transition-colors text-foreground"
-                    title="View Source Code"
+                    className="relative z-10 p-2.5 rounded-xl bg-card border border-border hover:bg-muted transition-colors text-foreground"
+                    title="View source code"
+                    aria-label={`Source code for ${project.title} on GitHub`}
                   >
-                    <Github className="w-5 h-5" />
+                    <Github className="w-4 h-4" aria-hidden="true" />
                   </a>
                 )}
 
-                {/* NDA Badge for Van Dyk projects with no public repo */}
-                {project.category === 'Van Dyk Recycling Solutions' && (!project.links?.repo || project.links.repo === '#') && (
-                  <div className="flex items-center gap-2 px-3 py-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-                    <Lock className="w-3.5 h-3.5" />
+                {/* NDA badge for Van Dyk projects with no public repo */}
+                {isNda && (
+                  <span className="flex items-center gap-1.5 px-2.5 py-1.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
+                    <Lock className="w-3 h-3" aria-hidden="true" />
                     NDA
-                  </div>
+                  </span>
                 )}
-              </div>
+              </span>
             </div>
-
           </div>
         </div>
       </TiltWrapper>
-    </motion.div>
+    </motion.article>
   );
 };
 

@@ -6,6 +6,11 @@ import { profile } from '../data/profile';
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://manufx.vercel.app').replace(/\/$/, '');
 
+/** Routes from App.tsx. Anything else is a 404 and gets no canonical. */
+const STATIC_ROUTES = new Set([
+    '/', '/about', '/projects', '/hobbies', '/writings', '/certifications', '/career-artifacts', '/contact', '/resume',
+]);
+
 /**
  * Emits the per-page canonical URL and page-specific JSON-LD.
  *
@@ -26,6 +31,9 @@ const StructuredData: React.FC = () => {
     const project = projectMatch
         ? profile.projects.find((p) => p.id === projectMatch[1])
         : undefined;
+
+    const path = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+    if (!project && !STATIC_ROUTES.has(path)) return null;
 
     const graph: Record<string, unknown>[] = [];
 

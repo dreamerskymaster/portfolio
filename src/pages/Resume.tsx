@@ -1,20 +1,23 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Download, Printer, Eye, EyeOff } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 
 import { profile } from '../data/profile';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import PageTransition from '../components/PageTransition';
 
-const Resume: React.FC = () => {
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const RESUME_URL = '/Ajith_Srikanth_Resume_M.pdf';
+const RESUME_FILE = 'Ajith_Srikanth_Resume.pdf';
 
-  const resumeUrl = '/Ajith_Srikanth_Resume_M.pdf';
-  const googleDocsUrl = `https://docs.google.com/gview?url=${encodeURIComponent(window.location.origin + resumeUrl)}&embedded=true`;
-  const pdfSource = isDev ? resumeUrl : googleDocsUrl;
+const linkClass =
+  'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+
+const Resume: React.FC = () => {
+  // Phones (Android Chrome, for one) report no built-in PDF viewer; they get
+  // the two buttons above instead of an empty frame.
+  const canShowPdf = typeof navigator === 'undefined' || navigator.pdfViewerEnabled !== false;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -37,24 +40,11 @@ const Resume: React.FC = () => {
     }
   };
 
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = '/Ajith_Srikanth_Resume_M.pdf';
-    link.download = 'Ajith_Srikanth_Resume_M.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handlePrint = () => {
-    window.open('/Ajith_Srikanth_Resume_M.pdf', '_blank');
-  };
-
   return (
     <PageTransition>
       <Helmet>
-        <title>Resume - {profile.name}</title>
-        <meta name="description" content="Download Ajith Srikanth's resume and professional experience." />
+        <title>Resume | {profile.name}</title>
+        <meta name="description" content="Resume of Ajith Srikanth, industrial engineer who builds AI tools for operations. View it here or download the PDF." />
       </Helmet>
 
       <motion.div
@@ -66,95 +56,82 @@ const Resume: React.FC = () => {
         <div className="container mx-auto px-6">
           {/* Header */}
           <motion.div variants={itemVariants} className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               Resume
             </h1>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Download my resume or view it online. Feel free to reach out if you'd like to discuss opportunities.
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              View my resume below or download the PDF. Feel free to reach out if you'd like to discuss opportunities.
             </p>
           </motion.div>
 
-          {/* Actions */}
+          {/* Actions: plain links, so they work without JavaScript and can be
+              opened in a new tab or saved from the context menu. */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button
-              onClick={handleDownload}
-              size="lg"
-              className="flex items-center"
+            <a
+              href={RESUME_URL}
+              download={RESUME_FILE}
+              className={`${linkClass} bg-primary text-primary-contrast hover:opacity-90`}
             >
-              <Download className="w-5 h-5 mr-2" />
+              <Download className="w-5 h-5" aria-hidden="true" />
               Download PDF
-            </Button>
-            <Button
-              onClick={handlePrint}
-              variant="outline"
-              size="lg"
-              className="flex items-center"
+            </a>
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${linkClass} border border-border text-foreground hover:border-primary/60`}
             >
-              <Printer className="w-5 h-5 mr-2" />
-              Print Resume
-            </Button>
-            <Button
-              onClick={() => setIsFullscreen(!isFullscreen)}
-              variant="ghost"
-              size="lg"
-              className="flex items-center"
-            >
-              {isFullscreen ? (
-                <>
-                  <EyeOff className="w-5 h-5 mr-2" />
-                  Exit Fullscreen
-                </>
-              ) : (
-                <>
-                  <Eye className="w-5 h-5 mr-2" />
-                  Fullscreen
-                </>
-              )}
-            </Button>
+              <ExternalLink className="w-5 h-5" aria-hidden="true" />
+              Open in new tab
+            </a>
           </motion.div>
 
-          {/* PDF Viewer */}
+          {/* PDF viewer. The file is served from this site, so the browser's own
+              viewer shows it; phones that cannot show a PDF inline get the
+              fallback inside <object> instead of a blank box. */}
+          {canShowPdf && (
           <motion.div variants={itemVariants}>
-            <Card className={`${isFullscreen ? 'fixed inset-4 z-50' : ''}`}>
-              <div className={`${isFullscreen ? 'h-full' : 'h-96 md:h-[800px]'} relative`}>
-                <iframe
-                  src={pdfSource}
-                  className="w-full h-full rounded-lg bg-white/50"
-                  title="Ajith Srikanth Resume"
-                  onLoad={(e) => {
-                    // Modern browsers handle PDF natively, no special scripts needed
-                    console.log('PDF Loaded');
-                  }}
-                />
-                {/* Fallback link if iframe fails */}
-                <div className="absolute bottom-4 right-4">
-                  <a
-                    href="/Ajith_Srikanth_Resume_M.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-muted-foreground hover:text-primary underline transition-colors"
-                  >
-                    Open PDF directly ↗
-                  </a>
+            <Card className="overflow-hidden">
+              <object
+                data={`${RESUME_URL}#view=FitH`}
+                type="application/pdf"
+                aria-label="Ajith Srikanth resume (PDF)"
+                className="block w-full h-[70vh] md:h-[900px] bg-white"
+              >
+                <div className="flex flex-col items-center justify-center gap-4 p-10 text-center">
+                  <p className="text-foreground font-semibold">
+                    This browser can't show the PDF here.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={`${linkClass} border border-border text-foreground`}>
+                      <ExternalLink className="w-5 h-5" aria-hidden="true" />
+                      Open the resume
+                    </a>
+                    <a href={RESUME_URL} download={RESUME_FILE} className={`${linkClass} bg-primary text-primary-contrast`}>
+                      <Download className="w-5 h-5" aria-hidden="true" />
+                      Download PDF
+                    </a>
+                  </div>
                 </div>
-              </div>
+              </object>
             </Card>
           </motion.div>
+          )}
 
           {/* Contact Info */}
           <motion.div variants={itemVariants} className="mt-12 text-center">
             <Card>
               <div className="p-8">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                <h2 className="text-2xl font-bold text-foreground mb-4">
                   Interested in Working Together?
                 </h2>
-                <p className="text-gray-600 dark:text-gray-300 mb-6">
+                <p className="text-muted-foreground mb-6">
                   I'm always open to discussing new opportunities and collaborations.
                   Feel free to reach out if you'd like to connect.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button href="https://calendly.com/d/cqp7-3p3-jwq/30-minute-meeting" target="_blank" size="lg">
-                    Get In Touch
+                    Book a call
                   </Button>
                   <Button href={profile.linkedin} target="_blank" variant="outline" size="lg">
                     Connect on LinkedIn
@@ -170,5 +147,3 @@ const Resume: React.FC = () => {
 };
 
 export default Resume;
-
-

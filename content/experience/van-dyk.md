@@ -5,7 +5,7 @@ location: "Norwalk, CT"
 start: "May 2025"
 end: "Dec 2025"
 bullets:
-  - "Spearheaded digital transformation initiatives, deploying 7 intelligent systems that generated $153K+ in annual savings with an 819% average ROI."
+  - "Spearheaded digital transformation initiatives, building 13 tools including DykScribe, a RAG knowledge system and CDMS."
   - "Developed 'DykScribe', an AI-powered Q&A system using OpenAI Whisper and GPT-4, reducing documentation time by 87% and capturing tribal knowledge."
   - "Built a RAG (Retrieval-Augmented Generation) Knowledge System to instantly retrieve technical data from 1000+ manuals, reducing search time by 93%."
   - "Implemented 'BlobCheck', an Azure-SQL integrity monitoring tool, and a Data Extractor Suite for automated OCR processing."
@@ -18,9 +18,9 @@ At Van Dyk Recycling Solutions, I operated at the intersection of manufacturing 
 
 ## Key Achievements
 
-*   **$153K+ Annual Savings**: Delivered quantifiable value through productivity improvements and error reduction.
-*   **7 Systems Deployed**: Architected and launched a suite of tools including DykScribe, RAG Knowledge System, and CDMS.
-*   **819% Average ROI**: Demonstrated exceptional return on investment for developed solutions.
+*   **Productivity Gains**: Delivered value through productivity improvements and error reduction.
+*   **13 Tools Built**: Architected and launched a suite of tools including DykScribe, RAG Knowledge System, and CDMS.
+*   **Return on Investment**: Demonstrated return on investment for developed solutions.
 
 ## Core Responsibilities
 
