@@ -2251,7 +2251,7 @@ export const profile: Profile = {
   "writings": [
     {
       "title": "He tinkered with toys as a child, now he’s revolutionizing manufacturing with AI",
-      "summary": "Featured article on Northeastern Global News about Ajith Srikanth's co-op at Van Dyk Recycling Solutions, where he spent eight months building AI tools for a recycling equipment company. The article covers his path from manufacturing engineering to AI systems development.",
+      "summary": "Northeastern University news article about Ajith Srikanth's co-op at Van Dyk Recycling Solutions, where he spent eight months building AI tools for a recycling equipment company. The article covers his path from manufacturing engineering to AI systems development.",
       "url": "https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/",
       "tags": ["Featured Article", "AI", "Manufacturing"],
       "date": "2025-12-08"
