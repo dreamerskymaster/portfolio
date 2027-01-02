@@ -2,20 +2,22 @@
 
 **Canonical URL**: https://manufx.vercel.app  
 **Subject**: Ajith Srikanth  
-**Title**: Inventory Forecast Analyst & Advanced Manufacturing Engineer  
-**Work Authorization**: F-1 OPT valid through July 2027; eligible for 24-month STEM OPT extension through July 2029.  
+**Title**: Industrial engineer who builds AI tools for operations; Inventory Forecast Analyst at Van Dyk Recycling Solutions  
+**Work Authorization**: F-1 OPT valid through July 2027; eligible to apply for the 24-month STEM OPT extension after that (with an E-Verify employer).  
 **Contact**: ajithsrikanth.f@northeastern.edu | LinkedIn: https://linkedin.com/in/as31 | GitHub: https://github.com/dreamerskymaster
 
 ---
 
 ## 1. Professional Identity & Core Specializations
 
-Ajith Srikanth is an Advanced Manufacturing Engineer and AI Innovation Specialist operating at the convergence of Industry 4.0, predictive maintenance, operations research, and applied machine learning. He translates shop-floor operational bottlenecks into software and AI solutions that deliver measurable financial and efficiency gains.
+Ajith Srikanth is an industrial engineer who builds AI tools for operations. He spent two years at Hero MotoCorp in manufacturing engineering (new product introduction, OEE and maintenance), earned a Master of Science in Advanced and Intelligent Manufacturing from Northeastern University (GPA 3.95), and built 13 AI and data tools as a co-op at Van Dyk Recycling Solutions. Since July 2026 he has been an Inventory Forecast Analyst there, planning spare parts inventory and building Claude Code automations around the planning work.
 
 ### Core Competencies:
-- **Operations & Manufacturing**: Total Productive Maintenance (TPM), Kaizen, Lean Six Sigma, Root Cause Analysis (5-Why, Fishbone), FMEA, OEE Optimization, Value Stream Mapping, 5S Methodology.
-- **AI & Data Science**: Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), Computer Vision (YOLO, OpenCV), Intermittent Demand Forecasting, Predictive Maintenance (PdM), Python (pandas, numpy, scikit-learn, PyTorch).
-- **Automation & Engineering Systems**: PLC (Siemens, Allen-Bradley), SCADA, IIoT Sensors, MATLAB/Simulink, SolidWorks CAD, Microcontroller Architectures (Raspberry Pi, Arduino).
+- **Supply Chain & Planning**: Demand forecasting, spare parts inventory planning, supplier lead-time analysis, Lean A3 problem solving, ERP and inventory optimizer data.
+- **Operations & Manufacturing**: Total Productive Maintenance (TPM), Kaizen, Lean Six Sigma, Root Cause Analysis (5-Why, Fishbone), FMEA, OEE Optimization, 5S Methodology.
+- **AI & Data Science**: Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), Computer Vision (OpenCV), Predictive Maintenance (PdM), Python (pandas, numpy, scikit-learn, PyTorch).
+- **AI Agents & Automation**: Claude Code, Claude Code skills, delegating work to several AI agents with checked results, LLM tools behind human approval gates.
+- **Automation & Engineering Systems**: PLC (Siemens, Mitsubishi), IIoT Sensors, MATLAB/Simulink, SolidWorks CAD, Microcontroller Architectures (Raspberry Pi, Arduino).
 - **Software & Cloud**: React, TypeScript, Node.js, SQL Server, Azure Files, Git, CI/CD, Vite.
 
 ---
@@ -24,68 +26,157 @@ Ajith Srikanth is an Advanced Manufacturing Engineer and AI Innovation Specialis
 
 ### Van Dyk Recycling Solutions | Norwalk, CT
 **Role**: Inventory Forecast Analyst  
-**Period**: June 2026 – Present (Full-Time)  
-- Manages spare parts inventory optimization and intermittent demand forecasting for North America's leading recycling systems provider.
-- Conducts Lean A3 investigations across ERP (Acumatica) and inventory optimization engines (NetStock), mapping data lineage and eliminating stockouts.
-- Formulates multi-echelon safety stock algorithms for high-criticality, intermittent-demand replacement components.
+**Period**: July 2026 – Present (Full-Time)  
+- Plans spare parts inventory and forecasts demand for recycling and sorting equipment service parts.
+- Ran a Lean A3 study of data lineage between the ERP and the inventory optimizer, and measured supplier lead times from receipt history.
+- Builds Python, SQL and Claude Code automations around the planning work.
 
 ### Northeastern University | Boston, MA
-**Role**: Teaching Assistant — IE4350/4351 & IE7215  
-**Period**: January 2025 – April 2026  
-- Mentored undergraduate and graduate engineers on manufacturing simulation (Simio) and industrial systems design.
-- Evaluated engineering capstone projects and led hands-on technical labs.
+**Role**: Teaching Assistant, IE 7215 and IE 4530/4531  
+**Period**: January–April 2025 (IE 7215) and January–April 2026 (IE 4530/4531)  
+- Supported IE 7215 Simulation Analysis (Simio) and the IE 4530/4531 Manufacturing Systems & Techniques lab.
+- Graded weekly lab assignments and built browsable web versions of the lab materials for use at the machines.
 
 **Role**: Off-Campus Ambassador  
 **Period**: January 2026 – April 2026  
 - Advocated for student housing, transit, and community resources across Greater Boston.
 
 ### Van Dyk Recycling Solutions | Norwalk, CT
-**Role**: Manufacturing Engineering Co-op  
+**Role**: Engineering Co-op  
 **Period**: May 2025 – December 2025  
 - Architected and launched 13 distinct digital and AI systems across field service, engineering drawings, and administrative workflows.
-- Featured by Northeastern University News: "How an AI Co-op Transformed Recycling Operations" (December 8, 2025).
+- Featured by Northeastern Global News: "He tinkered with toys as a child, now he’s revolutionizing manufacturing with AI" (December 8, 2025).
 
 ### Hero MotoCorp Ltd. | Haridwar & Tirupati, India
-**Role**: Team Manager — Manufacturing Excellence  
+**Role**: Team Manager  
 **Period**: July 2022 – August 2024  
-- Directed 25+ member cross-functional manufacturing teams across high-volume CNC, PLC and robotic welding lines.
-- Led NPI for Vida Electric Vehicle (EV) assembly across two plants, reaching 85% OEE within 6 weeks.
-- Raised OEE by 38.9% and cut unplanned equipment downtime by 82.4% across CNC and robotic welding lines.
-- Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%.
-- Received the corporate TPM Special Award; instituted Daily Management Systems with 97% PM adherence.
-- Delivered 36+ hours of technical standard training to 200+ technicians and junior engineers.
+- Led about 30 direct reports across high-volume CNC, PLC and robotic welding lines.
+- Led NPI for Vida Electric Vehicle (EV) assembly at Tirupati (with Haridwar support), reaching 85% OEE within 6 weeks of line installation.
+- Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%.
+- Worked on the team that deployed Cognex and Keyence vision inspection on assembly lines.
+- Received the TPM Special Award; instituted Daily Management Systems with 97% PM adherence.
 
 ---
 
 ## 3. Flagship Projects & Implementations
 
-1. **Spare Parts Inventory Data Quality & Demand Forecasting (2026)**
-   - Lean A3 operational study reconciling Acumatica ERP with NetStock optimization algorithms.
-   - Identified data collection latency as root cause for premature stockout triggers.
-2. **Manufacturing Line Optimization (Simio) (2024)**
-   - Discrete-event simulation and line balancing cutting cycle time by 18.4% and raising throughput from 7,800 to 9,800 units (+25.6%).
-3. **DykScribe AI (2025)**
-   - Custom speech-to-text and AI transcription tool converting technician voice notes from field visits into structured service reports, saving 15+ hours per technician monthly.
-4. **Enterprise RAG Knowledge System (2025)**
-   - Retrieval-Augmented Generation platform indexing thousands of equipment manuals and electrical schematics, allowing service techs to retrieve troubleshooting steps in seconds.
-5. **Corporate Drawing Management System (CDMS) (2025)**
-   - Centralized revision-controlled drawing repository eliminating legacy version confusion between fabrication shops and field teams.
-6. **Deterministic BOM Extraction from Engineering Drawings (2026)**
-   - Coordinate-geometry CAD table extraction pipeline achieving 91.5% accuracy without hallucination risk.
-7. **VDRS Secure File Exchange Platform (2025)**
-   - Azure Files and Node.js-based secure portal replacing shadow IT (unauthorized personal Dropbox accounts) for CAD transfer with 256-bit encryption.
+### Full-time work at Van Dyk Recycling Solutions (2026)
+
+1. **Measuring Real Supplier Lead Times (2026)**
+   - Derived true supplier lead times from purchase receipt history rather than trusting ERP defaults, and proved the defaults were wrong in both directions, some suppliers far slower than assumed, others considerably faster.
+2. **Deterministic BOM Extraction from Engineering Drawings (2026)**
+   - A pipeline that extracts the spare-parts table from a large archive of CAD-produced engineering drawings into searchable workbooks. It reads the text coordinate geometry first; local OCR and a guarded model handle only the leftover drawings, at a lower-confidence tier.
+3. **Spare Parts Criticality Classification (2026)**
+   - An iteratively rebuilt classification engine segmenting the spare parts catalog by criticality and demand pattern, where each discarded version taught something the next one depended on, and the decisive insight inverted the original approach.
+4. **Spare Parts Inventory Data Quality (2026)**
+   - A Lean A3 investigation into a two-system spare parts planning stack, an ERP as the system of record and an inventory optimizer producing the ordering recommendations, establishing which numbers were real, which were inherited, and which were being computed from bad inputs.
+
+### Co-op at Van Dyk Recycling Solutions (2025)
+
+1. **Van Dyk One Mobile App (2025)**
+   - A cross-platform mobile application for field operations, aiming to unify all field tools into a single interface.
+2. **VDRS Exchange (2025)**
+   - A corporate file exchange platform ensuring secure, compliant, and efficient transfer of large engineering files and sensitive data.
+3. **CostIQ (2025)**
+   - Pricing estimation tool that turns equipment specifications and past quote data into price estimates for custom recycling equipment.
+4. **Van Dyk Tools: Internal Productivity Suite (2025)**
+   - A web hub that brings the co-op's internal tools (Data Extractor, BlobCheck, CostIQ) into one access point for operations, data management and pricing.
+5. **VDRS 360 (2025)**
+   - A sophisticated equipment management system bridging Excel workflows with SQL databases, acting as an 'AWS-style' AMI for asset tracking.
+6. **DykScribe: AI-Powered Knowledge Capture (2025)**
+   - An AI-assisted Q&A capture tool (OpenAI Whisper and GPT-4) that turns technicians' spoken troubleshooting sessions into structured, searchable knowledge, built as a prototype during the co-op.
+7. **Van Dyk Recycling Solutions Website Revamp (2025)**
+   - Complete overhaul of the corporate website using React 18, TypeScript, and Framer Motion for a high-performance, modern user experience.
+8. **RAG AI Knowledge System (2025)**
+   - A retrieval-augmented generation system that combines vector search and SQL queries to answer technicians' questions from the company's technical manuals.
+9. **CDMS - Container Management System (2025)**
+   - A full-stack shipping document management system built with React, Node.js, and SQL Server to streamline international logistics.
+
+### AI agents, automation and personal tools
+
+1. **Read-Only OBD-II Diagnostic Tool (2026)**
+   - A standard-library Python tool that talks to a 2013 VW Passat through a Wi-Fi ELM327-type adapter: read-only scans, live data and drive logging, a scan of the car's control modules, and a local dashboard that turns readings into a cheapest-first checklist. Every frame passes an allow-list before it is sent, so the tool cannot clear codes, code modules or flash anything.
+2. **Costco Price-Match Watcher (2026)**
+   - A nightly pipeline on a home PC that turns warehouse-club receipts into line items, checks every item for 30 days against four price sources plus an AI look-alike check, and emails only new, claimable drops with the claim-by date. Credit receipts from the membership desk close the matching alerts automatically.
+3. **Maya: Personal Agent Gateway (2026)**
+   - A personal assistant gateway: messages sent from a phone over Telegram, or spoken to Alexa, are routed by Claude Code to a reply, a reminder, a file read, or a job for the home-PC agents. Anything outward-facing waits for a one-tap approval, and an offline replay suite of 70 scripted messages, including the real failures, guards the router.
+4. **Home-PC Agent Supervisor (2026)**
+   - A delegation layer that lets Claude Code on a laptop queue tasks for several free AI agents on a home Windows PC (Antigravity CLI, OpenCode on free hosted models, a free terminal agent, and small local Ollama models), collect a structured result for every run, rotate models when free quotas run out, and show agents, quotas and machine health on one local dashboard.
+5. **Job Hunter History: An Encrypted Static Dashboard (2026)**
+   - A self-updating dashboard of a personal job-search history, served from Cloudflare Pages, where the repository and the site hold only ciphertext. Data is gzipped and encrypted with AES-256-GCM on the laptop, decrypted in the browser with a passphrase, and designed to rebuild itself every 15 minutes when anything changes.
+6. **Readiness Check: Evidence-Grounded Practice Interviews (2026)**
+   - A practice-interview chatbot built for a campus-to-corporate training practice. In the demo, a student answers competency questions, a model on Cloudflare Workers AI asks at most one follow-up, then writes a per-competency report whose evidence must appear word for word in the student's own answers. The scoring guide never reaches the browser, and nothing the student types is stored.
+7. **Fuel Price & Rewards Notifier (2026)**
+   - A multi-pipeline automation suite that tracks fuel prices on a US commute corridor and in an Indian city, tracks USD-INR transfer costs, picks the best card and station perk for each fill, and emails short digests. Every forecast is printed beside its own walk-forward record, and a forecast that cannot beat its baseline is not shown at all.
+8. **Vanna Reverie: Art Portfolio (2026)**
+   - A static art portfolio whose gallery is generated by GitHub Actions directly from the artist's Google Drive folder, so she publishes new work by adding files to Drive rather than touching the site.
+9. **Consulting Practice Website (2026)**
+   - A marketing site for a campus-to-corporate, POSH, coaching and HR advisory practice, built in plain HTML, CSS and JavaScript with no framework, no build step and no dependencies.
+10. **career-ops, Customized: A Guarded Job-Search Pipeline (2026)**
+   - A personal customization of career-ops, the open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq (MIT). Added on top: ATS form pre-fill run in stage-and-review mode so a person makes the final submit, a prevailing-wage-level gate, a daily ATS scan that feeds an agent triage lane, and a timed outreach sender with address checks and hard send guards.
+11. **HustleSync (2026)**
+   - Phone-first job dispatch and two-step invoice tracking for a field service business running four trades out of one truck: a React web app with a Capacitor mobile shell, GPS address capture and an offline queue, designed for one-handed use outdoors.
+12. **Mail Data Cleaner (2026)**
+   - A published Claude Code skill that inventories, classifies, unsubscribes and cleans every account connected to Apple Mail on macOS (Gmail, Outlook, iCloud), and sends data-deletion requests grounded in the privacy law that applies, without API keys or OAuth apps and with approval required at every destructive step.
+13. **Half Marathon Pace Simulator (2026)**
+   - An interactive single-file visualiser that works out how much faster a runner must get each week to hit a half marathon goal, and flags whether that rate is safe, aggressive or high-risk using rule-of-thumb adaptation thresholds. Zero build tooling: one HTML file.
+14. **Car Deal Hunter (2026)**
+   - A scheduled used-car monitor that collects listings through pluggable marketplace adapters, remembers every car and its price history, decodes the VIN, identifies the engine, scores each listing out of 100 and alerts only when one crosses the buyer's bar. It moved from a laptop to Google Cloud Run jobs to a home PC without changing the pipeline.
+15. **WageGate: H1B Prevailing Wage Checker (2026)**
+   - A Chrome extension that estimates H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see roughly where the salary falls on a Level 1 to 4 scale built from BLS OES wage percentiles (an approximation, not the official DOL OFLC levels).
+
+### Manufacturing engineering at Hero MotoCorp (2022 to 2024)
+
+1. **Hero MotoCorp: Plant Improvement Projects (2024)**
+   - Manufacturing improvement projects across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production tooling, SAP-based planning, CAPEX procurement and material flow.
+
+### Coursework, research and publications
+
+1. **DecisionTrail: AI-Assisted Decision Capture (2026)**
+   - A web tool that lets a field project coordinator with no project management training log an engineering decision in plain language and get back a classified, searchable record. I led the AI and testing work: a three-tier classifier (Groq, Gemini, offline fallback) whose primary Groq engine matched 79.8% of labels on a 28-decision gold set, just under the 80% target.
+2. **IE 4531 Cyber-Physical Manufacturing Labs (2026)**
+   - Interactive, slide-based web versions of the lab tutorials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.
+3. **IE 7374 MLOps Laboratory Work (2026)**
+   - Laboratory assignments for IE 7374 Machine Learning Operations at Northeastern, covering Python development, infrastructure automation, interface design and machine learning integration across the production ML lifecycle.
+4. **F1 Race Strategy Predictor: MLOps Pipeline (2026)**
+   - Team course project for IE 7374 MLOps (Spring 2026): an end-to-end pipeline for predicting Formula 1 race strategy from driver profiles, historical results and race conditions. Training ran as a Vertex AI pipeline (custom jobs in Kubeflow) and predictions were served by a FastAPI service on Cloud Run.
+5. **Vigilance Decrement in Visual Inspection (2026)**
+   - Team study for IE 6500 Human Performance (Spring 2026) testing whether AI cues help or hurt human visual inspection over a sustained task. I built the web experiment platform, wrote the methods and ran the analysis. Preliminary results (N = 30): unassisted inspectors detected defects more sensitively than AI-assisted ones (d' 3.65 vs 2.79, p = .004).
+6. **ManoAI - Manufacturing AI Agent (2025)**
+   - A secure, privacy-focused AI agent for manufacturing troubleshooting. Runs locally via Docker using Llama 3 to ensure data safety within the shop floor.
+7. **Streamlining Airport Operations with Lean Management (2025)**
+   - Team case study for Lean Concepts and Applications (Spring 2025) analyzing how Lean and DMAIC were applied to baggage handling, security and gate turnaround at Frankfurt Airport, built from published reports.
+8. **Manufacturing Line Optimization (Simio) (2024)**
+   - Team course project (IE 6300, Fall 2024). I built the team's Simio model of a seven-station connecting-rod machining line, and we used Little's Law, VUT and CONWIP analysis to size buffers and test a predictive-maintenance scenario. Simulated results: 15-20% shorter cycle time and 8-10% higher machine availability.
+9. **Python STL Slicer and G-code Generator (2024)**
+   - Wrote a small slicer in Python for IE 5360 Digital Manufacturing that reads an STL mesh, cuts it into layers by intersecting every triangle with horizontal planes, and writes continuous-Z (vase mode) G-code for an Ender-3. Also wrote a parametric spirograph generator that emits pen-plotter G-code.
+10. **EDM Controllers Study - MATLAB Simulation Analysis (2022)**
+   - Final-year team project (first author, IJRASET 2022) comparing Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining, using a MATLAB/Simulink process model and a dry-EDM prototype. In simulation LQR sparked at the lowest gap voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang) but took longest to reach the sparking distance.
+11. **PLC Elevator Control Simulation (2022)**
+   - Designed and simulated a three-floor elevator controller in Siemens TIA Portal (ladder logic and function blocks), tested with PLCSIM and a WinCC HMI, including door open/close and obstacle reopen logic. Published in IRJET (June 2022), first author of two.
+
+### Earlier projects and internships
+
+1. **Digital Supply Chain Strategy - Schneider Electric (2021)**
+   - Strategic digital transformation roadmap for Schneider Electric's global supply chain. Proposed AI-driven predictive analytics and digital control towers to enhance safety, quality, and productivity.
+2. **Diy LiFi Communication (2019)**
+   - Demonstrated the principles of Light Fidelity (LiFi) by successfully transmitting audio data via an LED array to a solar-panel receiver connected to speakers.
+3. **Industrial Hydraulics & Component Manufacturing (2019)**
+   - Deep-dive into high-precision hydraulic systems, from component machining to final assembly line troubleshooting for industrial applications.
+4. **PeizoElectric Bag (2019)**
+   - Designed a prototype backpack equipped with piezoelectric sensors to harvest electrical energy from the mechanical stress of walking, providing a portable power source.
 
 ---
 
 ## 4. Academic Publications & Research
 
-- **"Comparison between Bang Bang, PID and LQR Controller for Electrical Discharge Machining Process"** — *IJRASET Journal* (2022). Achieved 15–20% precision improvement using Linear Quadratic Regulator (LQR) controls.
-- **"Simulation and Modelling of 3-Floor Elevator System using PLC"** — *IRJET Journal* (2022). Improved system response time by 25% with safety interlock logic.
+- **"Comparison between Bang Bang, PID and LQR Controller for Electrical Discharge Machining Process"**: Published in IJRASET Vol 10 Issue VII (July 2022). Compares Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining using a MATLAB/Simulink model and a dry-EDM prototype. In simulation LQR sparked at the lowest gap voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang).
+- **"Simulation and Modelling of 3-Floor Elevator System using PLC"**: Published in IRJET Vol 9 Issue 6 (June 2022). Design and simulation of a three-floor elevator controller in Siemens TIA Portal with PLCSIM and a WinCC HMI, covering motor travel, floor sensing and door obstacle logic.
 
 ---
 
 ## 5. Education Credentials
 
-- **Master of Science (M.S.) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA. GPA: 3.90 / 4.0.
-- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India. GPA: 3.68 / 4.0.
+- **Master of Science (M.S.) in Advanced and Intelligent Manufacturing** — Northeastern University, Boston, MA. GPA: 3.95 / 4.0.
+- **Bachelor of Technology (B.Tech) in Mechatronics Engineering** — SRM Institute of Science and Technology, Chennai, India. CGPA: 9.18 / 10.
 

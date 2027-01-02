@@ -103,10 +103,10 @@ export interface Profile {
 
 export const profile: Profile = {
   "name": "Ajith Srikanth",
-  "title": "Advanced Manufacturing Engineer | AI Innovation & IoT Strategy Specialist",
+  "title": "Industrial engineer who builds AI tools for operations | Inventory Forecast Analyst at Van Dyk Recycling Solutions",
   "email": "ajithsrikanth.f@northeastern.edu",
   "socials": {},
-  "location": "Boston, MA | Chennai, India",
+  "location": "Norwalk, CT",
   "linkedin": "https://linkedin.com/in/as31",
   "github": "https://github.com/dreamerskymaster",
   "skills": {
@@ -160,7 +160,7 @@ export const profile: Profile = {
     "TPM Special Award",
     "Digital Manufacturing & Design Technology Specialization",
     "Prompt Engineering for ChatGPT",
-    "AWS IoT Core Certification",
+    "AWS IoT Introduction",
     "Siemens TIA Portal Advanced PLC Programming",
     "AI in the Workplace",
     "Microcontroller Programming & PCB Design",
@@ -172,18 +172,18 @@ export const profile: Profile = {
       "institution": "Northeastern University",
       "location": "Boston, MA",
       "period": "Aug 2024 – June 2026",
-      "gpa": "3.90 / 4.0",
+      "gpa": "3.95 / 4.0",
       "courses": [
-        "Manufacturing Process Design Engineering",
+        "Manufacturing Methods and Processes",
         "Digital Manufacturing",
-        "Intelligent Manufacturing",
         "Lean Concepts and Applications",
-        "Simulation Analysis (Simio)",
-        "MLOps & Scalable Engineering"
+        "Human Performance",
+        "Engineering Project Management",
+        "MLOps"
       ],
       "highlights": [
-        "Specialization in scale-up to controlled production, SPC, and digital manufacturing",
-        "Course Assistant and Teaching Assistant for core engineering and simulation courses"
+        "Concentration in AI-enabled manufacturing and human factors",
+        "Teaching Assistant for IE 7215 (Simulation Analysis) and the IE 4530/4531 lab"
       ]
     },
     {
@@ -191,13 +191,13 @@ export const profile: Profile = {
       "institution": "SRM Institute of Science and Technology",
       "location": "Chennai, India",
       "period": "2018 – 2022",
-      "gpa": "3.68 / 4.0",
+      "gpa": "9.18 / 10 (CGPA)",
       "courses": [
         "Control Systems",
-        "Manufacturing Methods",
-        "Industrial IoT",
+        "Manufacturing Processes",
+        "Automation and Intelligent Systems",
         "Embedded Systems",
-        "Robotics & Automation"
+        "Fundamentals of Robotics"
       ],
       "highlights": [
         "Merit-based scholarship recipient for academic excellence",
@@ -210,16 +210,16 @@ export const profile: Profile = {
       "company": "Van Dyk Recycling Solutions",
       "role": "Inventory Forecast Analyst",
       "location": "Norwalk, CT",
-      "start": "Jun 2026",
+      "start": "Jul 2026",
       "end": "Present",
       "bullets": [
         "# Inventory Forecast Analyst",
-        "Full-time role at Van Dyk Recycling Solutions leading spare parts inventory optimization and demand forecasting for North America's premier recycling equipment systems.",
+        "Full-time role at Van Dyk Recycling Solutions, planning spare parts inventory and forecasting demand for recycling and sorting equipment.",
         "## Key Responsibilities & Achievements",
-        "*   **Demand Forecasting**: Forecast demand and plan inventory for service and spare parts on recycling and sorting equipment, linking stocking decisions to field failure modes and wear rather than only sales history.",
-        "*   **Intermittent Demand Modeling**: Testing quantitative forecasting models for intermittent, lumpy demand where traditional moving averages and normal-distribution safety stocks break down.",
-        "*   **Python & SQL Analytics**: Developed production Python and SQL analytics pipelines directly integrated with Acumatica ERP and NetStock to automate operational replenishment recommendations.",
-        "*   **Lean A3 Data Quality Audit**: Conducted an A3 root-cause investigation across the ERP system of record and inventory optimizer, mapping data lineage field-by-field and eliminating stockout risks."
+        "*   **Demand Forecasting**: Forecast demand and plan inventory for service and spare parts on recycling and sorting equipment, setting part criticality from OEM per-machine spares recommendations and service-team field checks, not only sales history.",
+        "*   **Supplier Lead Times**: Validated measured supplier lead times against receipt history and kept measured, planned and quoted lead times separate.",
+        "*   **Python & SQL Analytics**: Built Python and SQL analytics on ERP and inventory-optimizer data that produce a weekday purchasing action list.",
+        "*   **Lean A3 Data Quality Audit**: Conducted an A3 root-cause investigation across the ERP system of record and inventory optimizer, mapping data lineage field by field and documenting which inputs needed correction."
       ]
     },
     {
@@ -230,26 +230,26 @@ export const profile: Profile = {
       "end": "Apr 2026",
       "bullets": [
         "# Off-Campus Northeastern Ambassador",
-        "Serving as a primary contact for off-campus students, facilitating community engagement and providing resources for successful navigation of university life.",
+        "Served as a primary contact for off-campus students, facilitating community engagement and providing resources for navigating university life.",
         "## Key Responsibilities",
-        "*   **Student Advocacy**: Representing off-campus student interests and concerns to university administration.",
-        "*   **Resource Distribution**: Providing guidance on housing, commuting, and local services.",
-        "*   **Community Building**: Organizing events to foster a sense of belonging among the off-campus student population."
+        "*   **Student Advocacy**: Represented off-campus student interests and concerns to university administration.",
+        "*   **Resource Distribution**: Provided guidance on housing, commuting, and local services.",
+        "*   **Community Building**: Organized events to foster a sense of belonging among the off-campus student population."
       ]
     },
     {
       "company": "Northeastern University",
-      "role": "Teaching Assistant - IE4350/4351",
+      "role": "Teaching Assistant - IE 4530/4531",
       "location": "Boston, MA",
       "start": "Jan 2026",
       "end": "Apr 2026",
       "bullets": [
-        "# Teaching Assistant - IE4350/4351",
-        "Supporting undergraduate students in Industrial Engineering courses, focusing on core engineering principles and practical applications.",
+        "# Teaching Assistant - IE 4530/4531",
+        "Supported undergraduate students in Industrial Engineering courses, focusing on core engineering principles and practical applications.",
         "## Key Responsibilities",
-        "*   **Academic Mentorship**: Providing hands-on guidance during laboratory sessions and office hours.",
-        "*   **Grading & Feedback**: Evaluating student assignments and projects with a focus on constructive technical feedback.",
-        "*   **Course Coordination**: Assisting faculty in course material preparation and student performance tracking."
+        "*   **Academic Mentorship**: Provided hands-on guidance during laboratory sessions and office hours.",
+        "*   **Grading & Feedback**: Evaluated student assignments and projects with a focus on constructive technical feedback.",
+        "*   **Course Coordination**: Assisted faculty in course material preparation and student performance tracking."
       ]
     },
     {
@@ -270,17 +270,17 @@ export const profile: Profile = {
     },
     {
       "company": "Van Dyk Recycling Solutions",
-      "role": "Manufacturing Engineering Co-op",
+      "role": "Engineering Co-op",
       "location": "Norwalk, CT",
       "start": "May 2025",
       "end": "Dec 2025",
       "bullets": [
-        "# Manufacturing Engineering Co-op",
-        "At Van Dyk Recycling Solutions, operated at the intersection of manufacturing engineering, digital operations, and artificial intelligence to eliminate operational bottlenecks and automate mission-critical workflows.",
+        "# Engineering Co-op",
+        "At Van Dyk Recycling Solutions, worked across manufacturing engineering, digital operations and AI, automating manual workflows.",
         "## Key Achievements",
-        "*   **13 Production Systems Deployed**: Architected and launched 13 distinct software and AI tools still active in daily production (including DykScribe, Azure RAG Knowledge System, and CDMS).",
-        "*   **AI Data-Extraction Pipeline**: Built an AI data-extraction pipeline using Python, Computer Vision, GPT-4 Vision, LayoutParser, and OpenCV achieving 91.5% accuracy, cutting manual data entry by 76% across 1,000+ technical PDF documents.",
-        "*   **Equipment Management Suite**: Engineered web-based equipment management suite (Flask, SQL Server, Streamlit) with real-time tracking dashboards for 500+ equipment records across 8+ dynamic filters, boosting stakeholder decision efficiency by 32.6%.",
+        "*   **13 AI and Data Tools**: Built 13 software and AI tools during the co-op, including DykScribe, an Azure RAG knowledge system and CDMS.",
+        "*   **AI Data-Extraction Pipeline**: Built an AI document-extraction pipeline (Python, computer vision, GPT-4 Vision, LayoutParser, OpenCV) that reads technical PDF documents into structured tables.",
+        "*   **Equipment Management Suite**: Built a web-based equipment management suite (Flask, SQL Server, Streamlit) with tracking dashboards for project status, inventory visibility and resource planning.",
         "*   **Automated Data QA (BlobCheck)**: Developed automated validation tools verifying cloud-database consistency between Azure Blob Storage and SQL Server records."
       ]
     },
@@ -292,7 +292,7 @@ export const profile: Profile = {
       "end": "Apr 2025",
       "bullets": [
         "# Teaching Assistant - IE7215",
-        "In this role, I supported the instruction of the graduate-level course IE7215: Simulation and Modeling.",
+        "In this role, I supported the instruction of the graduate-level course IE 7215: Simulation Analysis.",
         "## Key Responsibilities",
         "*   **Academic Support**: Guided students through the theoretical and practical aspects of system simulation using Simio.",
         "*   **Technical Guidance**: Provided hands-on assistance with industry-standard simulation software and bottleneck analysis.",
@@ -313,33 +313,30 @@ export const profile: Profile = {
     },
     {
       "company": "Hero MotoCorp Ltd.",
-      "role": "Team Manager — Manufacturing Excellence",
+      "role": "Team Manager",
       "location": "Haridwar & Tirupati, India",
       "start": "Jul 2022",
       "end": "Aug 2024",
       "bullets": [
-        "# Team Manager — Manufacturing Excellence",
-        "As Team Manager at Hero MotoCorp's largest manufacturing plants (Haridwar & Tirupati), led cross-functional teams of 25+ operators and engineers driving operational excellence across Engine, Weld, and EV shops on high-volume CNC, PLC and robotic welding lines.",
+        "# Team Manager",
+        "As Team Manager at Hero MotoCorp's Haridwar and Tirupati plants, led about 30 direct reports across the machine shop, weld shop and EV tooling, on high-volume CNC, PLC and robotic welding lines.",
         "## High-Impact Systems & Automations",
-        "* **Vida EV NPI Launch**: Led New Product Introduction (NPI) for the Vida EV production launch across two plants, designing fixtures, jigs, and automation programs in SolidWorks and AutoCAD; reached 85% OEE within 6 weeks.",
+        "* **Vida EV NPI Launch**: Led New Product Introduction (NPI) for the Vida EV production launch at Tirupati (with Haridwar support), managing fixtures, jigs and tooling; the line reached 85% OEE within 6 weeks of installation.",
         "* **Downtime & OEE Optimization**: Raised OEE by 38.9% on a connecting-rod line and cut weld-shop breakdowns by 82.4%, working across CNC, PLC-controlled, and robotic welding lines with predictive maintenance routines and Kaizen.",
-        "* **Defect Reduction & Computer Vision**: Worked on the team that put Cognex and Keyence vision inspection on assembly lines, taking defects from 5% to 2%.",
-        "* **Structured Root Cause Analysis**: Ran structured 5-Why, Fishbone, and Pareto root-cause analyses that permanently eliminated 12 recurring failure modes, reducing breakdowns by 75.7%.",
+        "* **Vision Inspection**: Worked on the team that deployed Cognex and Keyence vision inspection on assembly lines.",
+        "* **Breakdown Reduction**: Cut laser-marking breakdowns 75.7%, and ran 5-Why, Fishbone and Pareto root-cause analyses that eliminated 12 recurring failure modes.",
         "* **Daily Management Systems (DMS)**: Built Excel and SAP-based analytical DMS dashboards consolidating breakdown logs, MTTR/MTBF metrics, and PM schedules, achieving 97% PM adherence.",
-        "* **TPM Special Award**: Honored with corporate TPM Special Award for data-driven excellence in Predictive Maintenance and Zero-Breakdown initiatives."
+        "* **TPM Special Award**: Received the TPM Special Award for excellence in Predictive Maintenance, 5S and Zero Breakdowns."
       ]
     },
     {
       "company": "Techsnap",
-      "role": "Python Blogger / Software Development Intern",
+      "role": "Python Blogger",
       "location": "Remote",
-      "start": "Jun 2021",
+      "start": "Aug 2021",
       "end": "Aug 2021",
       "bullets": [
-        "Developing and debugging Python scripts to automate data processing tasks.",
-        "Utilizing Python's built-in functions for efficient data input/output operations.",
-        "Implementing type casting techniques to ensure data integrity.",
-        "Collaborating with team members to design and implement Python modules."
+        "Wrote six articles on Python fundamentals for an online learning platform."
       ]
     },
     {
@@ -350,13 +347,13 @@ export const profile: Profile = {
       "end": "Aug 2021",
       "bullets": [
         "Contributed to the digital transformation of Schneider Electric's supply chain by exploring solutions to enhance safety, quality, and productivity.",
-        "Developed and proposed strategies for integrating digital supply chain technologies, including AI, predictive analytics, and digital control towers.",
+        "Proposed a blockchain-based idea to improve Schneider Electric's digital supply chain (virtual program).",
         "Aimed to replace manual data entry and eliminate paper-based processes for real-time visibility."
       ]
     },
     {
       "company": "Bosch Rexroth",
-      "role": "Engineering Trainee",
+      "role": "Internship Trainee",
       "location": "Sanand, Gujarat, India",
       "start": "May 2019",
       "end": "Jun 2019",
@@ -370,7 +367,7 @@ export const profile: Profile = {
   "volunteering": [
     {
       "id": "vol-1",
-      "role": "Level 5 Local Guide",
+      "role": "Level 6 Local Guide",
       "organization": "Google Local Guides",
       "start": "Jun 2012",
       "end": "Present",
@@ -386,19 +383,19 @@ export const profile: Profile = {
     },
     {
       "id": "vol-3",
-      "role": "Committed Head / Committee Member",
+      "role": "Volunteer & Committee Member",
       "organization": "Aaruush",
-      "start": "Jul 2018",
-      "end": "Aug 2020",
-      "description": "Served multiple roles including Volunteer, Committee Member, and Committed Head over several years for the national-level techno-management fest."
+      "start": "2018",
+      "end": "2019",
+      "description": "Volunteer and committee member for Aaruush, the national-level techno-management fest."
     },
     {
       "id": "vol-4",
       "role": "Committee Member",
       "organization": "SRMMUN & SRMIEC",
-      "start": "Jan 2019",
-      "end": "Feb 2020",
-      "description": "Active organizing member for the SRM Model United Nations and the Engineering Congress."
+      "start": "2018",
+      "end": "2020",
+      "description": "Organizing committee member for the SRM Model United Nations (2018 to 2020) and the Engineering Congress (2018 to 2019)."
     },
     {
       "id": "vol-5",
@@ -412,34 +409,34 @@ export const profile: Profile = {
   "projects": [
     {
       "id": "spare-parts-data-quality",
-      "date": "2026-06-19",
+      "date": "2026",
       "title": "Spare Parts Inventory Data Quality",
-      "subtitle": "An A3 study of why replenishment recommendations could not be trusted",
+      "subtitle": "An A3 study of the data behind replenishment recommendations",
       "category": "Van Dyk Recycling Solutions",
       "timeline": "2026",
       "teamSize": "Solo Analyst",
       "status": "Ongoing",
-      "summary": "A Lean A3 investigation into a two-system spare parts planning stack — an ERP as the system of record and an inventory optimizer producing the ordering recommendations — establishing which numbers were real, which were inherited, and which were being computed from bad inputs.",
-      "content": "# Spare Parts Inventory Data Quality\n\n## The problem\nSpare parts planning ran across two systems: Acumatica as the ERP and system of record, and NetStock as the optimization layer that turns that data into reorder points and order quantities. Reported symptoms were unreliable fill rates, reorder points that fired late, and stock levels nobody trusted.\n\nThe open question was whether those symptoms came from *planning policy* or from *bad data moving between the two systems*. Until that was settled, tuning the policy would have been guesswork.\n\n## Approach\nI ran this as an A3, because the discipline matters more than the format: state the current condition with evidence before proposing a countermeasure.\n\n- **Mapped the data lineage field by field** — establishing exactly which values are inherited from the ERP (minimums, order multiples, costs) and which are computed by the optimizer's own policy engine (forecast, safety stock, reorder point). This distinction turned out to be the crux: several fields everyone assumed were ERP-driven were in fact model outputs.\n- **Worked at the individual item level** rather than through catalog-wide averages, because averages hide exactly the cases that cause backorders.\n- **Adopted a standing rule that raw exports are not evidence** — every critical figure gets validated against the live system before it informs a decision. This caught a material discrepancy between an export's demand signal and what the optimizer was actually planning against.\n\n## What it found\nTwo distinct and opposite failure modes, which had been blurred together as \"inventory problems\":\n\n1. **Order-size overstock** — items holding excessive supply because of large fixed minimum order quantities, not because of over-generous safety stock. The buffer was not the culprit; the lot size was.\n2. **Thin-buffer exposure** — fast-moving items on long lead times carrying only the minimum allowed safety cushion, one late shipment away from a stockout.\n\nThese need opposite countermeasures, which is why separating them mattered.\n\n## Why this is engineering, not administration\nThe instinct with a misbehaving planning system is to adjust its settings. The useful move was to prove what the system was actually reading first — and to be willing to report that the initial hypothesis was wrong.",
+      "summary": "A Lean A3 investigation into a two-system spare parts planning stack (an ERP as the system of record and an inventory optimizer producing the ordering recommendations), establishing which numbers came from the ERP, which the optimizer computed, and which inputs needed correcting.",
+      "content": "# Spare Parts Inventory Data Quality\n\n## The question\nSpare parts planning ran across two systems: the ERP as the system of record, and an inventory optimizer as the layer that turns that data into reorder points and order quantities. The symptoms to explain were uneven fill rates and reorder points that fired later than needed.\n\nThe open question was whether those symptoms came from *planning policy* or from *the data moving between the two systems*. Until that was settled, tuning the policy would have been guesswork.\n\n## Approach\nI ran this as an A3, because the discipline matters more than the format: state the current condition with evidence before proposing a countermeasure.\n\n- **Mapped the data lineage field by field**: which values are inherited from the ERP (minimums, order multiples, costs) and which are computed by the optimizer's own policy engine (forecast, safety stock, reorder point). This distinction turned out to be the crux: several fields that looked ERP-driven were in fact model outputs.\n- **Worked at the individual item level** rather than through catalog-wide averages, because averages hide exactly the cases that cause backorders.\n- **Adopted a standing rule that raw exports are not evidence on their own**: every critical figure is checked against the live system before it informs a decision. This caught a difference between an export's demand signal and what the optimizer was actually planning against.\n\n## What it found\nTwo distinct and opposite stocking patterns that look alike in summary reports:\n\n1. **Order-size overstock**: items holding extra supply because of large fixed minimum order quantities, not because of generous safety stock. The driver was the lot size, not the buffer.\n2. **Thin-buffer exposure**: fast-moving items on long lead times carrying only the minimum allowed safety cushion, where a single delayed shipment could cause a stockout.\n\nThese need opposite countermeasures, which is why separating them mattered.\n\n## Why this is engineering, not administration\nThe instinct with a planning system that behaves unexpectedly is to adjust its settings. The useful move was to establish what the system was actually reading first, and to be willing to report that the initial hypothesis was wrong.",
       "technologies": [
-        "Acumatica ERP",
-        "NetStock",
+        "ERP data",
+        "Inventory optimization software",
         "SQL",
         "Excel",
         "A3 Problem Solving",
         "Lean"
       ],
       "impact": [
-        "Separated two opposite stocking failure modes that had been treated as one problem",
+        "Separated two opposite stocking patterns that need different countermeasures",
         "Established a repeatable item-level reconciliation method",
         "Documented data lineage between ERP and optimizer field by field"
       ],
-      "businessContext": "Spare parts availability is a direct service-level commitment — a part that is not on the shelf stops a customer's line. Planning ran across two systems with no documented account of which system owned which number.",
-      "challenge": "Determine whether unreliable replenishment came from planning policy or from the data feeding it, before changing any settings.",
+      "businessContext": "Spare parts availability is a direct service-level commitment: a part that is not on the shelf can stop a customer's line. Planning ran across two systems, and which system owned each number had not yet been written down.",
+      "challenge": "Determine whether the replenishment symptoms came from planning policy or from the data feeding it, before changing any settings.",
       "scope": [
         "Field-by-field data lineage mapping between ERP and optimizer",
         "Item-level reconciliation methodology",
-        "Catalog-wide screen to classify failure modes",
+        "Catalog-wide screen to classify stocking patterns",
         "Validation of demand history against the live planning system",
         "Service-target alignment review against the stated shipping promise"
       ]
@@ -448,28 +445,28 @@ export const profile: Profile = {
       "id": "lead-time-measurement",
       "date": "2026-08-20",
       "title": "Measuring Real Supplier Lead Times",
-      "subtitle": "Replacing assumed lead times with values derived from receipt history",
+      "subtitle": "Validating supplier lead times against receipt history",
       "category": "Van Dyk Recycling Solutions",
       "timeline": "2026",
       "teamSize": "Solo Analyst",
       "status": "In Production Use",
-      "summary": "Derived true supplier lead times from purchase receipt history rather than trusting ERP defaults, and proved the defaults were wrong in both directions — some suppliers far slower than assumed, others considerably faster.",
-      "content": "# Measuring Real Supplier Lead Times\n\n## Three numbers, all called \"lead time\"\nThe first useful contribution was terminological, and it changed how the team talked about the problem:\n\n- **Measured** — computed from purchase receipt history: order date to receipt date. What the vendor actually did.\n- **Planned** — the parameter the optimizer uses when it decides when to reorder. What the model *assumes*.\n- **Quoted** — what the supplier said. In practice, stored nowhere at all.\n\nConflating these is how a reorder point ends up firing late every single cycle: if the planned lead time is shorter than reality, the trigger is structurally too late, and no amount of safety stock tuning fixes the root cause.\n\n## Method\n- Computed measured lead time per part from receipt-line history.\n- Filtered for data integrity — expedited receipts, and records with logically impossible date ordering.\n- Cross-checked measured against planned across every part where both existed. In aggregate the two agreed closely; **the damage was concentrated entirely in the outliers**, which is precisely why averages had hidden the problem.\n- Routed parts whose planned and measured values diverged beyond a threshold to manual verification, rather than silently overwriting the model.\n\n## A result worth keeping\nMeasured history showed ERP default lead times were wrong in *both* directions. Some suppliers were substantially slower than their defaults — chronic lateness that had been quietly absorbed as backorders. Others were consistently early, and had been carrying blame they did not deserve. Supplier performance conversations changed once they were anchored to receipt history rather than to assumptions.\n\n## Disproving a standing belief\nThe planning system was configured to exclude statistical outliers from its lead-time calculation, and the team believed emergency receipts were therefore being trimmed automatically.\n\nThey were not. With a small number of receipts, a single extreme value inflates the standard deviation it is being measured against, so its own outlier score is mathematically capped — the cut-off can essentially never fire on a part with sparse history. The exclusion rule was inert.\n\nThat mattered: it meant a control everyone assumed was protecting the data had never once operated.",
+      "summary": "Derived supplier lead times from purchase receipt history instead of relying on ERP defaults. Measured lead times differed from the defaults in both directions: some suppliers took longer than planned, others delivered faster.",
+      "content": "# Measuring Real Supplier Lead Times\n\n## Three numbers, all called \"lead time\"\nThe first useful contribution was terminological, and it changed how the team talked about the problem:\n\n- **Measured**: computed from purchase receipt history, order date to receipt date. What actually happened.\n- **Planned**: the parameter the optimizer uses when it decides when to reorder. What the model *assumes*.\n- **Quoted**: what the supplier states. In practice, not yet captured in either system.\n\nWhen these are treated as one number, a reorder point can fire late every cycle: if the planned lead time is shorter than the measured one, the trigger is structurally too late, and safety stock tuning alone does not fix the root cause.\n\n## Method\n- Computed measured lead time per part from receipt-line history.\n- Filtered for data integrity: expedited receipts, and records whose dates were out of order.\n- Cross-checked measured against planned across every part where both existed. In aggregate the two agreed closely; **the differences were concentrated in a small set of outliers**, which is why averages did not show them.\n- Routed parts whose planned and measured values diverged beyond a threshold to manual verification, rather than overwriting the model automatically.\n\n## A result worth keeping\nMeasured lead times differed from the ERP defaults in *both* directions. For some suppliers the measured time was longer than the default, which showed up downstream as backorders. Others consistently delivered ahead of their defaults.\n\n## Checking an outlier rule\nThe planning system is configured to exclude statistical outliers from its lead-time calculation, and the expectation was that emergency receipts were being trimmed automatically.\n\nThe math works out differently on sparse history. With a small number of receipts, a single extreme value inflates the standard deviation it is being measured against, so its own outlier score is mathematically capped: the exclusion rule could not trigger on parts with sparse history.\n\nThat mattered for planning: on those parts, extreme receipts stay in the calculation unless they are reviewed separately.",
       "technologies": [
         "SQL",
-        "Acumatica ERP",
-        "NetStock",
+        "ERP data",
+        "Inventory optimization software",
         "Python",
         "Excel",
         "Statistical Analysis"
       ],
       "impact": [
-        "Replaced assumed supplier lead times with values measured from receipt history",
-        "Identified suppliers whose real performance diverged sharply from ERP defaults, in both directions",
-        "Proved a long-assumed outlier-exclusion control was mathematically inert"
+        "Validated measured supplier lead times against receipt history and separated measured, planned and quoted lead times",
+        "Identified suppliers whose measured lead times differed from ERP defaults, in both directions",
+        "Showed that the outlier-exclusion rule could not trigger on parts with sparse receipt history"
       ],
-      "businessContext": "Reorder timing depends entirely on lead time. Where the assumed value is shorter than reality, every replenishment cycle triggers too late and the shortfall surfaces as a backorder.",
-      "challenge": "Establish real supplier lead times from evidence, and separate genuine supplier variability from artifacts of bad data.",
+      "businessContext": "Reorder timing depends on lead time. Where the planned value is shorter than the measured one, each replenishment cycle triggers too late and the shortfall surfaces as a backorder.",
+      "challenge": "Establish supplier lead times from receipt evidence, and separate genuine supplier variability from data-entry artifacts.",
       "scope": [
         "Lead time derivation from purchase receipt history",
         "Data integrity filtering for expedited and invalid records",
@@ -487,13 +484,13 @@ export const profile: Profile = {
       "timeline": "2026",
       "teamSize": "Solo Analyst",
       "status": "In Production Use",
-      "summary": "An iteratively rebuilt classification engine segmenting the spare parts catalog by criticality and demand pattern — where each discarded version taught something the next one depended on, and the decisive insight inverted the original approach.",
-      "content": "# Spare Parts Criticality Classification\n\n## Why seven versions\nClassifying a spare parts catalog into stocking tiers looks like a data exercise. It is actually a domain-knowledge exercise wearing a data exercise's clothes, and I only learned that by getting it wrong repeatedly.\n\nThe versions, and what each one cost:\n\n- **v1** mapped legacy codes by guessing from how often each appeared. Deleted. *Never map a code before its meaning is confirmed.*\n- **v2** mapped the optimizer's value classes onto stocking tiers. Deleted — the mapping was exactly backwards and would have de-stocked some of the most important parts. *A plausible mapping can be inverted; test it against reality before trusting it.*\n- **v3** used the documented internal policy once the code semantics were actually confirmed. *The same letters had meant different things in different eras of the business.*\n- **v4** brought in full demand history, including decades-old legacy system exports, after discovering the optimizer's activity measure used a rolling recent window — so parts that had sold just outside it looked dead.\n- **v5** added line-by-line reverification with a plain-English reason recorded per part. This caught a misread order type that would have wrongly demoted hundreds of routine items.\n- **v6** was the inversion. Ground-truth testing against a domain expert's manual list agreed with my demand-driven output less than half the time, and misclassified a substantial set of genuinely critical parts.\n- **v7** joined per-machine OEM recommendations to the active installed base — the structure the problem had needed from the start.\n\n## The insight that reframed the project\n**Demand evidence can never identify a critical part.** Insurance spares are stocked precisely so they are *not* consumed; a part that has never sold is indistinguishable, in demand data alone, from a part whose absence would stop a customer's machine.\n\nCriticality has to come first, from engineering knowledge of what the machine cannot run without. Demand data is excellent at the next question — how *much* to hold, and how to split the non-critical remainder — but it cannot answer the first one. Every version before v6 had the dependency backwards.\n\n## Method\n- Reconciled legacy classification codes across multiple system eras before using them.\n- Integrated demand history well beyond the optimizer's default window.\n- Recorded a human-readable justification per part, which is what made reverification possible at all.\n- Validated against an independent expert-labelled sample, and treated disagreement as a signal the model was wrong rather than the expert.\n- Kept unresolved parts in an explicit hold state for review rather than forcing a classification.\n\n## Outcome\nThe classification drives an automated daily pre-flagging routine, and unresolved cases are worked through recurring review sessions with the service team rather than decided unilaterally.",
+      "summary": "An iteratively rebuilt classification engine segmenting the spare parts catalog by criticality and demand pattern, where each discarded version taught something the next one depended on, and the decisive insight inverted the original approach.",
+      "content": "# Spare Parts Criticality Classification\n\n## Why seven versions\nClassifying a spare parts catalog into stocking tiers looks like a data exercise. It is actually a domain-knowledge exercise wearing a data exercise's clothes, and I only learned that by getting it wrong repeatedly.\n\nThe versions, and what each one cost:\n\n- **v1** mapped legacy codes by guessing from how often each appeared. Deleted. *Never map a code before its meaning is confirmed.*\n- **v2** mapped the optimizer's value classes onto stocking tiers. Deleted: the mapping was exactly backwards and would have de-stocked some of the most important parts. *A plausible mapping can be inverted; test it against reality before trusting it.*\n- **v3** used the documented internal policy once the code semantics were actually confirmed. *The same letters had meant different things in different eras of the business.*\n- **v4** brought in full demand history, including decades-old legacy system exports, after discovering the optimizer's activity measure used a rolling recent window, so parts that had sold just outside it looked inactive.\n- **v5** added line-by-line reverification with a plain-English reason recorded per part. This caught a misread order type that would have wrongly demoted many routine items.\n- **v6** was the inversion. Ground-truth testing against a domain expert's manual list agreed poorly with my demand-driven output, and misclassified a substantial set of genuinely critical parts.\n- **v7** joined per-machine OEM recommendations to the active installed base: the structure the problem had needed from the start.\n\n## The insight that reframed the project\n**Demand evidence can never identify a critical part.** Insurance spares are stocked precisely so they are *not* consumed; a part that has never sold is indistinguishable, in demand data alone, from a part whose absence would stop a customer's machine.\n\nCriticality has to come first, from engineering knowledge of what the machine cannot run without. Demand data is excellent at the next question (how *much* to hold, and how to split the non-critical remainder), but it cannot answer the first one. Every version before v6 had the dependency backwards.\n\n## Method\n- Reconciled legacy classification codes across multiple system eras before using them.\n- Integrated demand history well beyond the optimizer's default window.\n- Recorded a human-readable justification per part, which is what made reverification possible at all.\n- Validated against an independent expert-labelled sample, and treated disagreement as a signal the model was wrong rather than the expert.\n- Kept unresolved parts in an explicit hold state for review rather than forcing a classification.\n\n## Outcome\nThe classification drives an automated daily pre-flagging routine, and unresolved cases are worked through recurring review sessions with the service team rather than decided unilaterally.",
       "technologies": [
         "SQL",
         "Python",
-        "Acumatica ERP",
-        "NetStock",
+        "ERP data",
+        "Inventory optimization software",
         "Excel",
         "ABC Analysis"
       ],
@@ -502,7 +499,7 @@ export const profile: Profile = {
         "Established that criticality must be sourced from engineering evidence, not demand history",
         "Feeds an automated daily pre-flagging routine"
       ],
-      "businessContext": "Stocking policy depends on knowing which parts are critical. Legacy classification codes had shifted meaning across system generations and could not be taken at face value.",
+      "businessContext": "Stocking policy depends on knowing which parts are critical. Legacy classification codes had changed meaning across system generations, so each one had to be confirmed before use.",
       "challenge": "Segment a large spare parts catalog by criticality and demand pattern when the historical codes are ambiguous and demand data alone cannot express criticality.",
       "scope": [
         "Legacy classification code reconciliation across system eras",
@@ -753,10 +750,8 @@ export const profile: Profile = {
         "Reduced customs clearance delays by 42%",
         "Streamlined document exchange"
       ],
-      "links": {
-        "demo": "https://cdms.vdrs.com/"
-      },
-      "businessContext": "Managing shipping documents for 500+ containers across 20+ projects was a manual, error-prone process using Excel and email, leading to compliance risks and delays.",
+      "links": {},
+      "businessContext": "Managing shipping documents for many containers across several projects at once was a manual, error-prone process using Excel and email, leading to compliance risks and delays.",
       "challenge": "Build a centralized, secure platform to manage shipping documentation, track container status in real-time, and ensure compliance with international trade regulations.",
       "scope": [
         "Role-Based Access Control (RBAC)",
@@ -1105,21 +1100,20 @@ export const profile: Profile = {
     },
     {
       "id": "hero-motocorp-transformation",
-      "title": "Hero MotoCorp — Manufacturing Excellence Projects",
-      "subtitle": "Comprehensive Plant Optimization Across Engine, Weld & EV Shops",
+      "title": "Hero MotoCorp — Plant Improvement Projects",
+      "subtitle": "PLC upgrades, machine reliability, EV tooling and SAP planning at the Haridwar and Tirupati plants",
       "category": "Hero MotoCorp",
       "timeline": "2022-2024",
-      "teamSize": "25 operators + cross-functional teams",
+      "teamSize": "Team Manager, about 30 direct reports",
       "status": "Completed",
-      "summary": "Portfolio of 7 manufacturing optimization projects executed across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production, SAP automation, CAPEX optimization, and material flow redesign.",
-      "content": "# Hero MotoCorp — Manufacturing Excellence Projects\n\n## Overview\nAt Hero MotoCorp, India's largest two-wheeler manufacturer, I led a comprehensive portfolio of manufacturing optimization projects across multiple plants. These spanned PLC modernization, machine reliability, EV assembly, SAP automation, capital expenditure optimization, and material flow redesign.\n\n## Sub-Projects\n\n### 1. Weld Shop PLC Upgrades & IoT Dashboard\nUpgraded 7 robotic welding lines (70 machines total) from legacy PLCs to Mitsubishi FX5U controllers. This transformation integrated real-time IoT dashboard capabilities using GX Works, enabling data-driven decision-making and reducing welding defects by 15% through precision pulse control.\n\n### 2. Honing Machine Reliability Upgrade\nModernized high-precision Honing machines by replacing legacy HDD-based industrial PCs with high-speed SSD systems and Siemens controllers. This migration extended machine service life from 2 to 5 years and eliminated critical data corruption issues associated with shop-floor vibrations.\n\n### 3. EV Vida Line — Battery Fixture & Tooling Improvement\nSpearheaded the redesign of battery assembly fixtures and specialized tooling for the Vida Electric Vehicle line. This optimization improved ergonomic safety for operators and increased the fixture load capacity, contributing to a 23% boost in EV production throughput.\n\n### 4. SAP-Based Tool & Parts Inventory Optimization\nLed the digital categorization and structured inventory management of critical machine spares and cutting tools within the SAP ERP system. This initiative reduced 'part-out' scenarios and decreased average search time for maintenance teams by 40%.\n\n### 5. SAP Scripting for PM Planning Automation\nDeveloped custom SAP scripts and VBA macros to automate the generation of Preventive Maintenance (PM) schedules. This reduced the monthly planning workload from 30 hours to just 2 hours, ensuring 100% compliance with condition-based maintenance protocols via automated email alerts.\n\n### 6. CAPEX Projects — EV Plant Vendor Negotiations\nManaged capital expenditure (CAPEX) procurement for the new EV plant extension. Successfully negotiated technical specifications and commercial terms with international vendors, achieving ₹5 Lakh in direct cost savings while ensuring compliance with stringent safety standards.\n\n### 7. Machine Shop Material Flow Redesign (AGV)\nTransformed the machine shop logistics by replacing manual trolley-based material movement with Automated Guided Vehicle (AGV) routes. This redesign achieved a 65% Net Resource Reduction (NRR) and saved 2 manpower roles, while significantly reducing material handling damage.\n\n## Methodologies\n*   **TPM (Total Productive Maintenance)**: Implemented Autonomous and Planned Maintenance pillars.\n*   **Six Sigma**: Utilized DMAIC methodology for process improvement.\n*   **Digital Transformation**: Integrated IoT sensors and SCADA systems for real-time monitoring.\n\n\n## Iterations & Challenges Overcome\n\n### PLC Migration: Convincing Stakeholders & Solving Integration Issues\nThe FX5U PLC upgrade was technically sound but faced procurement pushback due to high initial cost. I had to build a business case proving the IoT dashboard ROI justified the investment. During implementation, sensor inputs for the dashboard required precise wiring to match the existing system; any mismatch caused false readings. I created formal Change Documents, SOPs, and One-Point Lessons (OPLs) for every upgrade. The HMI interfaces were designed with large buttons and bilingual support (Hindi/English) so operators with varying technical literacy could use them confidently. A protocol mismatch between the PLCs and the dashboard server was resolved by changing IP configurations and upgrading network ports at minimal cost. All upgrades were scheduled during NPD Sundays to avoid production impact.\n\n### EV Vida Battery Fixtures: In-House Redesign Under Budget Constraints\nThe initial battery fixture design required multiple redesign cycles. The project manager refused additional budget, so all manufacturing of pallets and jigs had to be done in-house. The original material choice failed under stress testing, forcing me to source alternative vendors who could supply different materials at the same price point, with localized supply chains for faster turnaround. The jigs also had to be redesigned for a multimodal production line, a requirement that was identified and incorporated before manufacturing began.\n\n### SAP Scripting: Self-Taught Integration From Scratch\nThe SAP automation scripts initially didn't work at all. I had to teach myself SAP scripting through StackOverflow, YouTube tutorials, and documentation, then work closely with SAP engineers to understand the integration points. The existing inventory data in Excel required significant cleanup before migration. The maintenance team initially resisted the automated PM scheduling, preferring their manual process, but once they experienced the reduction from 30 hours to 2 hours per month, adoption followed naturally.",
+      "summary": "Manufacturing improvement projects across Hero MotoCorp's Haridwar and Tirupati plants, spanning PLC upgrades, machine reliability, EV production tooling, SAP-based planning, CAPEX procurement and material flow.",
+      "content": "# Hero MotoCorp — Plant Improvement Projects\n\n## Overview\nAt Hero MotoCorp I worked on a set of manufacturing improvement projects across the Haridwar and Tirupati plants. They spanned PLC modernization, machine reliability, EV assembly, SAP automation, capital expenditure and material flow.\n\n## Sub-Projects\n\n### 1. Weld Shop PLC Upgrades & IoT Dashboard\nWe upgraded robotic welding lines from legacy PLCs to Mitsubishi FX5U controllers and added real-time IoT dashboard capabilities programmed in GX Works, so decisions on the line could be made from live data. This was a team project.\n\n### 2. Honing Machine Reliability Upgrade\nModernized high-precision Honing machines by replacing legacy HDD-based industrial PCs with SSD systems and Siemens controllers. The change extended machine service life and stopped the data corruption that shop-floor vibration caused on the old drives.\n\n### 3. EV Vida Line — Battery Fixture & Tooling Improvement\nSpearheaded the redesign of battery assembly fixtures and specialized tooling for the Vida Electric Vehicle line. The redesign improved ergonomic safety for operators and increased the fixture load capacity, contributing to a 23% increase in EV production throughput.\n\n### 4. SAP-Based Tool & Parts Inventory Optimization\nLed the digital categorization and structured inventory management of critical machine spares and cutting tools within the SAP ERP system. This reduced 'part-out' scenarios and made spares faster for maintenance teams to find.\n\n### 5. SAP Scripting for PM Planning Automation\nDeveloped custom SAP scripts and VBA macros to automate the generation of Preventive Maintenance (PM) schedules, with automated email alerts for condition-based maintenance. This cut the monthly planning workload.\n\n### 6. CAPEX Projects — EV Plant Vendor Negotiations\nManaged capital expenditure (CAPEX) procurement for the new EV plant extension, negotiating technical specifications and commercial terms with international vendors while meeting the plant's safety standards.\n\n### 7. Machine Shop Material Flow Redesign (AGV)\nReplaced manual trolley-based material movement in the machine shop with Automated Guided Vehicle (AGV) routes, reducing manual handling and material damage.\n\n## Methodologies\n*   **TPM (Total Productive Maintenance)**: Implemented Autonomous and Planned Maintenance pillars.\n*   **Six Sigma**: Utilized DMAIC methodology for process improvement.\n*   **Digital Transformation**: Integrated IoT sensors and dashboards for real-time monitoring.\n\n\n## Iterations & Challenges Overcome\n\n### PLC Migration: Convincing Stakeholders & Solving Integration Issues\nThe FX5U PLC upgrade was technically sound but faced procurement pushback due to high initial cost. I had to build a business case proving the IoT dashboard ROI justified the investment. During implementation, sensor inputs for the dashboard required precise wiring to match the existing system; any mismatch caused false readings. I created formal Change Documents, SOPs, and One-Point Lessons (OPLs) for every upgrade. The HMI interfaces were designed with large buttons and bilingual support (Hindi/English) so operators with varying technical literacy could use them confidently. A protocol mismatch between the PLCs and the dashboard server was resolved by changing IP configurations and upgrading network ports at minimal cost. All upgrades were scheduled during NPD Sundays to avoid production impact.\n\n### EV Vida Battery Fixtures: In-House Redesign Under Budget Constraints\nThe initial battery fixture design required multiple redesign cycles. The project manager refused additional budget, so all manufacturing of pallets and jigs had to be done in-house. The original material choice failed under stress testing, forcing me to source alternative vendors who could supply different materials at the same price point, with localized supply chains for faster turnaround. The jigs also had to be redesigned for a multimodal production line, a requirement that was identified and incorporated before manufacturing began.\n\n### SAP Scripting: Self-Taught Integration From Scratch\nThe SAP automation scripts initially didn't work at all. I had to teach myself SAP scripting through StackOverflow, YouTube tutorials, and documentation, then work closely with SAP engineers to understand the integration points. The existing inventory data in Excel required significant cleanup before migration. The maintenance team initially resisted the automated PM scheduling, preferring their manual process, but once they saw how much planning time it saved, adoption followed.",
       "technologies": [
         "GX Works",
         "Mitsubishi FX5U PLC",
         "Siemens HMI",
         "SAP ERP",
         "SAP Scripting",
-        "SCADA",
         "IoT Dashboards",
         "AGV Systems",
         "TPM",
@@ -1127,11 +1121,11 @@ export const profile: Profile = {
       ],
       "impact": [
         "Weld-shop breakdowns cut 82.4%",
-        "PM planning reduced from 30hrs to 2hrs/month via SAP automation",
-        "70 machines upgraded to FX5U PLCs with IoT dashboards",
-        "Machine life extended from 2 to 5 years (Honing upgrade)",
-        "2 manpower saved with 65% NRR through AGV material flow",
-        "₹5L cost savings through CAPEX vendor negotiations"
+        "+23% EV production throughput from the battery-assembly fixture redesign",
+        "Robotic welding lines moved to Mitsubishi FX5U PLCs with IoT dashboards (team project)",
+        "Honing machines moved from HDD to SSD industrial PCs, ending vibration-related data corruption",
+        "PM schedule generation automated with SAP scripting and VBA",
+        "Manual trolley routes replaced with AGV material flow"
       ],
       "businessContext": "Hero MotoCorp needed to modernize aging manufacturing infrastructure while maintaining production targets for both traditional vehicles and new Vida Electric Vehicle line.",
       "challenge": "Legacy equipment with frequent breakdowns, manual maintenance scheduling, limited real-time visibility, and resistance to technology adoption.",
@@ -1142,31 +1136,26 @@ export const profile: Profile = {
       ],
       "technicalSolution": {
         "hardware": [
-          "Mitsubishi FX5U PLC upgrades for 70 machines across 7 welding lines",
+          "Mitsubishi FX5U PLC upgrades across robotic welding lines (team project)",
           "HDD to SSD migration on Honing machines (Siemens controllers)",
           "Battery fixture & tooling redesign for Vida EV line",
           "AGV deployment replacing manual trolley routes"
         ],
         "software": [
           "GX Works programming for IoT dashboard capabilities",
-          "SAP scripting/VBA automation for PM planning (30hrs → 2hrs/month)",
-          "SAP MRP optimization for tool & parts inventory",
-          "SCADA integration and Limble CMMS implementation"
+          "SAP scripting/VBA automation for PM planning",
+          "SAP MRP optimization for tool & parts inventory"
         ],
         "processes": [
           "TPM methodology implementation",
-          "CAPEX vendor negotiations saving ₹5L",
-          "Material flow redesign achieving 65% NRR",
+          "CAPEX procurement and vendor negotiations",
+          "Material flow redesign with AGVs",
           "A3 problem-solving deployment"
         ]
       },
       "quantifiedResults": {
-        "Downtime": "Weld-shop breakdowns cut 82.4%",
-        "PLC Upgrade": "70 machines across 7 lines to FX5U",
-        "Machine Life": "2 years → 5 years (Honing SSD upgrade)",
-        "PM Automation": "30 hrs/month → 2 hrs/month via SAP scripting",
-        "Material Flow": "65% NRR, 2 manpower saved with AGV",
-        "CAPEX Savings": "₹5L through vendor negotiations"
+        "Breakdowns": "Weld-shop breakdowns cut 82.4%",
+        "EV Throughput": "+23% from the battery fixture redesign"
       },
       "images": [
         "/projects/hero-motocorp.webp",
@@ -1190,36 +1179,63 @@ export const profile: Profile = {
     {
       "id": "connecting-rod-assembly",
       "title": "Manufacturing Line Optimization (Simio)",
-      "subtitle": "Discrete-Event Simulation & Dynamic Buffer Management",
+      "subtitle": "Simio and Factory Physics study of a connecting-rod machining line",
       "category": "Northeastern University",
       "timeline": "Oct 2024 - Dec 2024",
       "status": "Completed",
-      "summary": "Discrete-event simulation and Smart Cell line balancing at Northeastern University; cut cycle time by 18.4% and raised throughput from 7,800 to 9,800 units through dynamic buffer management.",
-      "content": "# Manufacturing Line Optimization (Simio)\n\n## Overview\nLed discrete-event simulation and line balancing for high-volume automotive manufacturing, optimizing buffer allocations and worker assignments using Simio Professional and Smart Cell IoT concepts.\n\n## Key Improvements\n1.  **Increased Throughput**: Raised daily throughput from 7,800 to 9,800 units (+25.6%) through dynamic buffer management.\n2.  **Cycle Time Reduction**: Cut cycle time by 18.4% through bottleneck optimization and balanced line sequencing.\n3.  **Machine Availability**: Improved overall availability by 11% using condition-based monitoring.\n4.  **Maintenance Excellence**: Decreased Mean Time To Repair (MTTR) by 33%.\n\n## Technical Implementation\n*   **Simio Simulation**: Built discrete-event simulation models to test line-balancing and dynamic buffer strategies prior to physical re-tooling.\n*   **IoT Smart Cell Dashboard**: Designed production monitoring concepts integrated with Limble CMMS to track equipment uptime and cycle variances.\n*   **Predictive Maintenance**: Modeled reliability curves to guide condition-based maintenance, reducing defect rates.\n\n## Iterations & Lessons Learned\nWhen the Simio simulation model was compared against production data, there was an initial gap between predicted and actual performance. The simulation initially underestimated operator variability and stochastic micro-stoppages that do not appear in equipment error logs. Recalibrating the model with empirical reliability distributions (actual MTBF/MTTR) proved that simulation models are only as robust as their input assumptions, making early shop-floor ground-truth validation essential.",
-      "technologies": ["Simio", "IoT", "MATLAB", "Python", "Limble CMMS", "Predictive Maintenance", "Process Optimization", "DOE"],
+      "summary": "Team course project (IE 6300, Fall 2024). I built the team's Simio model of a seven-station connecting-rod machining line, and we used Little's Law, VUT and CONWIP analysis to size buffers and test a predictive-maintenance scenario. Simulated results: 15-20% shorter cycle time and 8-10% higher machine availability.",
+      "content": "# Manufacturing Line Optimization (Simio)\n\n## Overview\nA team course project for IE 6300 Manufacturing Methods and Processes (Fall 2024). A two-wheeler engine plant could run only two of its four engine assembly lines because the upstream connecting-rod machining line could not keep up. I built the team's Simio model of the rod line, and we used Factory Physics to find where it lost capacity and how much buffer it needed.\n\n## The line\nSeven stations: laser marking, double disc grinding, honing, washing, fine boring, auto grading and pin press. Cycle times ranged from 2.5 to 6.5 minutes per rod, and a rod spent 194.4 minutes in the line against 29.4 minutes of actual processing.\n\n## Method\n- **Bottlenecks:** throughput per station from Little's Law (WIP = TH x CT); honing and fine boring came out as the constraints.\n- **Variability:** Kingman (VUT) charts before and after the proposed changes.\n- **Buffers:** buffer sizes from Little's Law with a demand factor for peaks (for honing, 6 rods rising to 7.2 at 20% extra demand), and a CONWIP closed-loop model to compare against push.\n- **Maintenance:** MTTR and MTBF from the plant's breakdown history, and a proposed IoT condition-monitoring model to replace manual check sheets.\n- **Simulation:** baseline and optimized scenarios in Simio.\n\n## Results (simulated)\n- Buffers at every station resized with Little's Law plus a 20% peak-demand factor.\n- Cycle time 15 to 20% shorter across stations, with honing improving most.\n- Overall machine availability up about 8 to 10%; honing from 75% to 86%.\n- Proposed maintenance targets: MTTR from 0.375 h to 0.25 h, MTBF at honing from 8,641 h to 9,000 h.\n\n## Limits\nThese are simulation and proposal results for a course, not measured changes on the line. The model's inputs (cycle times, breakdown intervals, repair times) came from plant records.",
+      "technologies": [
+        "Simio",
+        "Discrete-Event Simulation",
+        "Factory Physics",
+        "Little's Law",
+        "CONWIP",
+        "VUT (Kingman) Analysis",
+        "MTTR/MTBF Analysis",
+        "Excel"
+      ],
       "impact": [
-        "Cut cycle time by 18.4% through bottleneck optimization",
-        "Raised throughput from 7,800 to 9,800 units (+25.6%) via dynamic buffer management",
-        "Decreased MTTR by 33% using predictive maintenance protocols",
-        "Improved machine availability by 11% with IoT condition monitoring"
+        "Simulated 15-20% shorter cycle time across stations",
+        "Resized station buffers with Little's Law and a 20% peak-demand factor",
+        "Simulated 8-10% higher machine availability; honing 75% to 86%",
+        "Proposed maintenance targets: MTTR 0.375 h to 0.25 h"
       ],
       "links": {},
-      "businessContext": "Need to maximize throughput and minimize downtime on a high-volume manufacturing line without capital-intensive line re-designs.",
+      "businessContext": "Only two of four engine assembly lines could run because the upstream connecting-rod machining line could not supply enough rods.",
       "challenge": "Validating complex line-balancing and buffer management improvements before causing costly physical disruptions.",
-      "scope": ["Simio discrete-event simulation modeling", "Dynamic buffer allocation", "Bottleneck and cycle time analysis", "Maintenance strategy overhaul"],
+      "scope": [
+        "Simio discrete-event model of 7 stations",
+        "Little's Law bottleneck and buffer sizing",
+        "VUT and CONWIP analysis",
+        "MTTR/MTBF and maintenance strategy",
+        "Proposed IoT condition-monitoring model"
+      ],
       "technicalSolution": {
-        "simulation": ["Simio Professional 3D discrete-event modeling"],
-        "hardware": ["IoT Smart Cell monitoring integrated with Limble CMMS"]
+        "simulation": [
+          "Simio discrete-event model, baseline vs optimized scenario"
+        ],
+        "analysis": [
+          "Little's Law bottleneck and buffer sizing",
+          "Kingman VUT charts",
+          "CONWIP practical-worst-case throughput"
+        ],
+        "maintenance": [
+          "MTTR/MTBF from breakdown history",
+          "Proposed IoT condition-monitoring model"
+        ]
       },
       "quantifiedResults": {
-        "Throughput Increase": "7,800 → 9,800 units/day (+25.6%)",
-        "Cycle Time Reduction": "18.4%",
-        "MTTR Reduction": "33%",
-        "Machine Availability": "+11%"
+        "Cycle Time (simulated)": "15-20% lower",
+        "Machine Availability (simulated)": "+8-10% (honing 75% to 86%)",
+        "MTTR (proposed)": "0.375 h to 0.25 h"
       },
-      "images": ["/projects/connecting-rod-assembly.webp"],
+      "images": [
+        "/projects/connecting-rod-assembly.webp"
+      ],
       "recognition": [],
-      "date": "2024-12-01"
+      "date": "2024-12-01",
+      "teamSize": "Team of 4"
     },
     {
       "id": "f1-race-strategy-predictor",
@@ -1227,19 +1243,53 @@ export const profile: Profile = {
       "subtitle": "End-to-End ML Pipeline for Formula 1 Race Strategy Prediction",
       "category": "Northeastern — IE 7374 MLOps",
       "timeline": "Spring 2026",
-      "teamSize": "Team of 6",
-      "status": "In Progress",
-      "summary": "Building an end-to-end MLOps pipeline for predicting Formula 1 race strategies based on driver profiles, historical performance data, and race conditions. Deployed on Google Cloud Platform with Vertex AI for model training and serving.",
-      "content": "# F1 Race Strategy Predictor\n\n## Overview\nThis MLOps class project builds a complete machine learning pipeline for predicting F1 race strategies. The system ingests historical race data, driver profiles, and real-time race conditions to recommend optimal pit stop timing, tire compound selection, and defensive/offensive strategies.\n\n## Current Status\nCurrently in the ML modeling phase — building and training prediction models on GCP Vertex AI.\n\n## Technical Architecture\n- **Data Pipeline**: Ingestion of historical F1 data (Ergast API, FastF1)\n- **Feature Engineering**: Driver profiles, track characteristics, weather conditions\n- **Model Training**: Vertex AI managed training with hyperparameter tuning\n- **Deployment**: GCP-hosted prediction endpoints\n- **Monitoring**: Model performance tracking and drift detection\n\n\n## My Role\nWithin the 6-person team, I own the frontend development and the conversational AI chatbot interface. I built the user-facing dashboard where race engineers interact with strategy predictions, and developed the chatbot that lets users query the model in natural language to explore what-if scenarios (e.g., \"What happens if we pit on Lap 22 instead of Lap 25?\"). This combines my React frontend skills with prompt engineering for the prediction API layer.",
-      "technologies": ["Python", "Google Cloud Platform", "Vertex AI", "MLOps", "Machine Learning", "Docker", "CI/CD"],
-      "impact": ["End-to-end ML pipeline from data ingestion to model serving", "Driver profile-based strategy prediction", "GCP Vertex AI deployment", "Currently in ML modeling phase"],
+      "teamSize": "Team project",
+      "summary": "Team course project for IE 7374 MLOps (Spring 2026): an end-to-end pipeline for predicting Formula 1 race strategy from driver profiles, historical results and race conditions. Training ran as a Vertex AI pipeline (custom jobs in Kubeflow) and predictions were served by a FastAPI service on Cloud Run.",
+      "content": "# F1 Race Strategy Predictor\n\n## Overview\nThis MLOps team project built a machine learning pipeline for F1 race strategy. It uses historical race data and driver profiles to recommend pit-stop timing, tyre choice and race strategy.\n\n## Status\nCompleted as a course project in Spring 2026.\n\n## Technical Architecture\n- **Data**: Jolpica (Ergast-compatible) API and FastF1 telemetry, ingested by parallel Cloud Run jobs\n- **Feature Engineering**: Driver profiles, track characteristics, weather conditions\n- **Model Training**: Vertex AI custom jobs in a Kubeflow pipeline\n- **Models**: an XGBoost and LightGBM ensemble for strategy and an LSTM for pit-stop timing\n- **Serving**: FastAPI prediction service on Cloud Run\n- **CI/CD**: GitHub Actions and Cloud Build",
+      "technologies": [
+        "Python",
+        "Google Cloud Platform",
+        "Vertex AI",
+        "Kubeflow Pipelines",
+        "FastAPI",
+        "Cloud Run",
+        "MLOps",
+        "Docker",
+        "CI/CD"
+      ],
+      "impact": [
+        "End-to-end team pipeline from data ingestion to a served prediction API",
+        "Driver profile-based strategy prediction",
+        "Training pipeline on Vertex AI (custom jobs in Kubeflow)",
+        "FastAPI prediction service on Cloud Run"
+      ],
       "links": {},
       "businessContext": "F1 teams make split-second strategy decisions worth millions. ML-driven predictions can provide data-backed recommendations faster than human analysis.",
-      "challenge": "Build a production-grade MLOps pipeline that can ingest real-time race data, train models, and serve predictions with low latency.",
-      "scope": ["Historical data pipeline", "Feature engineering", "Model training on Vertex AI", "API deployment", "Monitoring dashboard"],
-      "technicalSolution": {"pipeline": ["GCP Vertex AI Pipelines", "Docker containerized training", "Automated retraining"], "modeling": ["Gradient Boosted Trees", "Neural Networks", "Ensemble Methods"]},
-      "quantifiedResults": {"Status": "ML Modeling Phase", "Team": "6 members", "Platform": "GCP Vertex AI"},
-      "images": ["/projects/f1-strategy.webp"],
+      "challenge": "Build an MLOps pipeline that can ingest race data, train models, and serve predictions with low latency.",
+      "scope": [
+        "Historical data pipeline",
+        "Feature engineering",
+        "Model training on Vertex AI",
+        "API deployment on Cloud Run"
+      ],
+      "technicalSolution": {
+        "pipeline": [
+          "Vertex AI custom jobs in a Kubeflow pipeline",
+          "Docker containerized training",
+          "GitHub Actions and Cloud Build"
+        ],
+        "modeling": [
+          "XGBoost and LightGBM ensemble (strategy)",
+          "LSTM (pit-stop timing)"
+        ]
+      },
+      "quantifiedResults": {
+        "Status": "Completed (course project)",
+        "Platform": "Vertex AI and Cloud Run"
+      },
+      "images": [
+        "/projects/f1-strategy.webp"
+      ],
       "recognition": [],
       "date": "2026-02-01"
     },
@@ -1249,19 +1299,55 @@ export const profile: Profile = {
       "subtitle": "Quantifying Mental Fatigue Effects and Role of AI Assistance",
       "category": "Northeastern — IE 6500 Human Performance",
       "timeline": "Spring 2026",
-      "teamSize": "Research Team",
-      "status": "In Progress",
-      "summary": "Research project investigating how mental fatigue from sustained visual inspection tasks degrades defect detection performance in manufacturing quality control, and evaluating whether AI-assisted inspection systems can mitigate vigilance decrement effects.",
-      "content": "# Vigilance Decrement in Visual Inspection\n\n## Overview\nThis research investigates the well-documented phenomenon of vigilance decrement — the decline in detection performance during sustained monitoring tasks — specifically in manufacturing visual inspection contexts.\n\n## Research Questions\n1. How does sustained visual inspection affect defect detection accuracy over time?\n2. Can AI-assisted inspection tools mitigate the cognitive fatigue effects?\n3. What is the optimal human-AI teaming model for quality inspection?\n\n## Methodology\n- Experimental design with control and AI-assisted groups\n- Eye-tracking and reaction time measurements\n- Statistical analysis of participant response data\n- Comparison of human-only vs. AI-augmented inspection performance\n\n\n## My Role\nI am responsible for designing and building the experimental data collection form, developing the analysis pipeline that processes participant response data, and creating the visual presentation of results. This spans from survey/form design through statistical analysis (Python) to the final research output that quantifies how inspection accuracy degrades over time and whether AI assistance measurably reduces that degradation.",
-      "technologies": ["Human Factors Engineering", "Statistical Analysis", "AI-Assisted Quality Control", "Experimental Design", "Python", "Data Analysis"],
-      "impact": ["Quantifying fatigue effects on inspection accuracy", "Evaluating AI assistance for quality control", "Manufacturing human factors research", "Bridging quality engineering and cognitive science"],
+      "teamSize": "Team of 3",
+      "status": "Completed",
+      "summary": "Team study for IE 6500 Human Performance (Spring 2026) testing whether AI cues help or hurt human visual inspection over a sustained task. I built the web experiment platform, wrote the methods and ran the analysis. Preliminary results (N = 30): unassisted inspectors detected defects more sensitively than AI-assisted ones (d' 3.65 vs 2.79, p = .004).",
+      "content": "# Vigilance Decrement in Visual Inspection\n\n## Overview\nA team study for IE 6500 Human Performance (Spring 2026). Inspectors lose detection performance during long, repetitive inspection. We asked whether an AI cue helps people keep their accuracy over a sustained task or quietly makes them worse.\n\n## Design\n- **2 x 3 mixed design:** AI-assisted vs unassisted (between subjects) across early, middle and late time blocks (within subjects).\n- **Task:** binary defect / no-defect judgments on steel surface images from the NEU Surface Defect Database.\n- **AI condition:** a simulated assistant that draws a bounding box and a confidence score, deliberately calibrated to 85% accuracy so it is helpful but not perfect.\n- **Measures:** Signal Detection Theory (d' sensitivity, criterion), response time, NASA-TLX workload and the Karolinska Sleepiness Scale.\n- **Power:** a priori G*Power analysis gave a minimum of 44 participants; target 50.\n\n## My role\nI built the web experiment platform (Next.js 14 on Vercel with a Supabase database), wrote the research methods, and ran the data analysis and figures, which I also presented.\n\n## Preliminary results (N = 30)\n- Unassisted participants were more sensitive than AI-assisted ones: d' 3.65 vs 2.79 (p = .004, Cohen's d = -1.15).\n- Accuracy did not differ significantly (96.4% vs 92.5%, p = .119).\n- AI-assisted participants answered more slowly on average (not significant, p = .171).\n- No significant difference in NASA-TLX workload.\n\n## What it suggests\nThe AI cue did not help as hypothesized. It added processing time and may have pulled people toward over-reliance on a tool they knew was imperfect. These results are preliminary and below the target sample size.",
+      "technologies": [
+        "Experimental Design (2x3 mixed)",
+        "Signal Detection Theory",
+        "NASA-TLX",
+        "Python (scipy, statsmodels, pingouin)",
+        "Next.js",
+        "Supabase",
+        "Vercel",
+        "G*Power"
+      ],
+      "impact": [
+        "Built the web experiment platform used to collect all participant data",
+        "Preliminary (N = 30): manual d' 3.65 vs AI-assisted 2.79, p = .004",
+        "AI-assisted participants answered more slowly on average (n.s., p = .171)",
+        "Evidence that an imperfect AI cue can reduce inspector sensitivity"
+      ],
       "links": {},
-      "businessContext": "Visual inspection remains critical in manufacturing quality control, but human inspectors suffer from vigilance decrement after 20-30 minutes. Understanding and mitigating this could prevent costly defect escapes.",
+      "businessContext": "Visual inspection is still a core quality-control step, but vigilance research going back to Mackworth (1948) shows detection degrading within about 30 minutes of continuous monitoring.",
       "challenge": "Design rigorous experiments to quantify vigilance decrement and measure the effectiveness of AI assistance in real manufacturing inspection scenarios.",
-      "scope": ["Literature review on vigilance decrement", "Experimental protocol design", "Data collection and analysis", "AI assistance evaluation"],
-      "technicalSolution": {"research": ["Controlled experiments", "Eye-tracking analysis", "Signal detection theory"], "analysis": ["ANOVA", "Regression modeling", "Effect size estimation"]},
-      "quantifiedResults": {"Status": "Active Research", "Domain": "Human Performance + AI"},
-      "images": ["/projects/vigilance-research.webp"],
+      "scope": [
+        "Literature review on vigilance decrement",
+        "Experimental protocol design",
+        "Data collection and analysis",
+        "AI assistance evaluation"
+      ],
+      "technicalSolution": {
+        "experiment": [
+          "Web task in Next.js 14 on Vercel with Supabase PostgreSQL",
+          "Simulated AI cue: bounding box and confidence, calibrated to 85% accuracy"
+        ],
+        "analysis": [
+          "Signal Detection Theory (d', criterion)",
+          "Independent t-tests; planned 2x3 mixed ANOVA and moderation",
+          "NASA-TLX and Karolinska Sleepiness Scale"
+        ]
+      },
+      "quantifiedResults": {
+        "Participants (preliminary)": "30 of 50 target",
+        "Sensitivity d' (manual vs AI)": "3.65 vs 2.79, p = .004",
+        "Accuracy (manual vs AI)": "96.4% vs 92.5%, n.s.",
+        "Response time": "AI-assisted slower, n.s. (p = .171)"
+      },
+      "images": [
+        "/projects/vigilance-research.webp"
+      ],
       "recognition": [],
       "date": "2026-02-01"
     },
@@ -1271,95 +1357,157 @@ export const profile: Profile = {
       "subtitle": "Comparative Analysis of Control Strategies for Precision Manufacturing",
       "category": "Research",
       "timeline": "2021-2022",
-      "teamSize": "Research Team",
+      "teamSize": "Team of 3 (first author)",
       "status": "Published",
-      "summary": "Comprehensive MATLAB simulation study comparing Bang Bang, PID, and LQR control strategies for EDM (Electrical Discharge Machining) controllers, achieving 15-20% precision improvement.",
-      "content": "# EDM Controllers Study - MATLAB Simulation Analysis\n\n## Overview\nThis comprehensive research project focused on optimizing control strategies for Electrical Discharge Machining (EDM) systems through advanced MATLAB simulation analysis. The study compared three distinct control methodologies - Bang Bang, PID, and LQR controllers - to determine the most effective approach for precision machining applications.\n\n## Key Findings\n*   **Precision**: LQR controller demonstrated superior performance with 15-20% improvement in machining precision.\n*   **Stability**: PID controller showed optimal results for standard machining operations.\n*   **Efficiency**: Validated the trade-offs between energy efficiency and machining speed for different control strategies.\n\n\n## My Role\nI developed the core MATLAB logic for all three controller models (Bang Bang, PID, and LQR), translated the mathematical models into working Simulink simulations, and integrated the simulation with real-time hardware to validate the controllers against physical EDM process parameters. The end-to-end pipeline from theoretical modeling to hardware-in-the-loop validation was my primary contribution.",
+      "summary": "Final-year team project (first author, IJRASET 2022) comparing Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining, using a MATLAB/Simulink process model and a dry-EDM prototype. In simulation LQR sparked at the lowest gap voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang) but took longest to reach the sparking distance.",
+      "content": "# EDM Controllers Study: Bang-Bang vs PID vs LQR\n\n## Overview\nMy B.Tech final-year project at SRM (team of three, published with me as first author in IJRASET, July 2022). In electrical discharge machining the electrode must hold a precise spark gap above the workpiece. We compared three ways to control that gap.\n\n## What we built\n- **Process model in MATLAB/Simulink:** mean gap voltage block, breakdown (ignition delay) block, and a second-order transfer function of the NEMA 23 step-servo that drives the electrode.\n- **Controllers:** Bang-Bang, PID tuned with Ziegler-Nichols, and a state-space LQR.\n- **Tabletop dry-EDM prototype:** Arduino Uno, TB6600 driver, NEMA 23 step-servo on a lead screw, current sensing, and a brass tool that machined a cavity in mild steel. Bang-Bang and PID were run on the prototype; LQR was evaluated in simulation.\n\n## Findings (simulation)\n| | Bang-Bang | PID | LQR |\n|---|---|---|---|\n| Spark-gap voltage | 70 V | 48.5 V | 22.5 V |\n| Time to optimal gap | 0.8 μs | 1.3 μs | 3.4 μs |\n\nLQR sparked at the lowest gap voltage but took the longest to reach the sparking distance; Bang-Bang was fast but erratic. The paper recommends LQR for its controllability and noise resistance.",
       "technologies": [
         "MATLAB",
-        "Control Systems",
-        "Simulation",
+        "Simulink",
         "PID Control",
-        "LQR Control"
+        "LQR Control",
+        "State-Space Modeling",
+        "Arduino Uno",
+        "Stepper/Servo Motion Control"
       ],
       "impact": [
-        "15-20% precision improvement",
-        "Validated LQR superiority",
-        "Published research findings"
+        "Published in IJRASET Vol 10 Issue VII, July 2022 (first author)",
+        "Simulated spark-gap voltage: 70 V Bang-Bang, 48.5 V PID, 22.5 V LQR",
+        "Bang-Bang and PID run on a dry-EDM prototype cutting mild steel"
       ],
       "links": {
-        "paper": "https://www.academia.edu/85356749/Comparison_between_Bang_Bang_PID_and_LQR_Controller_for_Electrical_Discharge_Machining_Process"
+        "paper": "https://doi.org/10.22214/ijraset.2022.45487"
       },
       "businessContext": "Manufacturing precision improvements require advanced control system optimization, particularly in EDM processes where gap control is critical for quality.",
       "challenge": "Develop and validate improved control strategies for manufacturing processes through rigorous academic research and simulation analysis, comparing traditional vs optimal control methods.",
       "scope": [
-        "EDM controller optimization research",
-        "PLC-based elevator system simulation",
-        "Comparative analysis of control methodologies"
+        "EDM process modeling in Simulink",
+        "Bang-Bang, PID and LQR controller design",
+        "Tabletop dry-EDM prototype (Arduino, NEMA 23 step-servo)",
+        "Comparative analysis of control methods"
       ],
       "technicalSolution": {
-        "research_methods": [
-          "MATLAB simulation and modeling",
-          "Comparative analysis methodology",
-          "Statistical validation of results"
+        "modeling": [
+          "Mean gap voltage, breakdown and step-servo blocks in Simulink",
+          "Ziegler-Nichols PID tuning",
+          "State-space LQR"
         ],
-        "experimental_design": [
-          "Bang Bang vs PID vs LQR controller comparison",
-          "Performance metrics definition",
-          "Real-world applicability assessment"
+        "prototype": [
+          "Arduino Uno with TB6600 driver and NEMA 23 step-servo",
+          "Brass tool, mild steel workpiece"
         ]
       },
       "quantifiedResults": {
-        "Precision": "15-20% improvement",
-        "Variability": "10% reduction",
-        "Efficiency": "25% response time improvement"
+        "Gap voltage (simulated)": "70 V / 48.5 V / 22.5 V (Bang-Bang / PID / LQR)",
+        "Time to optimal gap (simulated)": "0.8 / 1.3 / 3.4 μs",
+        "Publication": "IJRASET 2022, DOI 10.22214/ijraset.2022.45487"
       },
-      "images": ["/projects/edm-study.webp"],
+      "images": [
+        "/projects/edm-study.webp"
+      ],
       "recognition": [],
       "date": "2022-01-01"
     },
     {
       "id": "plc-elevator-simulation",
       "title": "PLC Elevator Control Simulation",
-      "subtitle": "Real-Time Safety & Multi-Floor Scheduling via Ladder Logic",
+      "subtitle": "Door interlocks and direction-first call handling in ladder logic",
       "category": "Research",
       "timeline": "2021-2022",
-      "teamSize": "Research Team",
+      "teamSize": "Team of 2 (first author)",
       "status": "Published",
-      "summary": "Designed and simulated a real-time PLC-based elevator control system with safety interlocks, emergency protocols, and multi-floor scheduling logic using ladder diagram programming. Published in IRJET Journal.",
-      "content": "# PLC Elevator Control Simulation\n\n## Overview\nThis research project designed and simulated a 3-floor elevator control system using Programmable Logic Controllers (PLC) with ladder logic programming. The system implements real-time safety interlocks, emergency stop protocols, door control mechanisms, and efficient multi-floor scheduling algorithms.\n\n## Key Features\n- Real-time safety interlock system\n- Emergency stop and override protocols\n- Multi-floor call scheduling algorithm\n- Door open/close timing with obstruction detection\n- Position feedback and floor indication\n\n## Results\n- 25% response time improvement over traditional relay-based systems\n- 30% reliability increase through PLC-based control\n- Published findings in IRJET Journal\n\n\n## My Role\nI designed the complete ladder logic circuit from scratch, implementing all safety interlocks, floor scheduling algorithms, and door control timing sequences. I then built the simulation environment to validate the PLC program before any physical deployment, ensuring all edge cases (simultaneous floor calls, emergency stops, obstruction detection) were handled correctly in the logic.",
-      "technologies": ["PLC", "Ladder Logic", "Simulation", "Safety Systems", "Control Engineering", "MATLAB"],
-      "impact": ["25% response time improvement", "30% reliability increase", "Published research paper in IRJET", "Demonstrated PLC advantages over relay-based systems"],
-      "links": {"papers": "https://www.academia.edu/88042738/Simulation_and_Modelling_of_3_Floor_Elevator_System_using_PLC"},
-      "businessContext": "Elevator control systems are transitioning from relay-based to PLC-based architectures for improved reliability, safety, and maintainability.",
-      "challenge": "Design a PLC-based elevator control system that improves upon traditional relay logic in terms of response time, reliability, and safety.",
-      "scope": ["PLC ladder logic design", "Safety interlock implementation", "Multi-floor scheduling algorithm", "Simulation and validation"],
-      "technicalSolution": {"control": ["Ladder logic programming", "Timer and counter implementation", "Safety interlock design"], "simulation": ["MATLAB validation", "Performance benchmarking"]},
-      "quantifiedResults": {"Response Time": "25% improvement", "Reliability": "30% increase", "Publication": "IRJET Journal"},
-      "images": ["/projects/plc-elevator.webp"],
-      "recognition": ["Published in IRJET Journal"],
+      "summary": "Designed and simulated a three-floor elevator controller in Siemens TIA Portal (ladder logic and function blocks), tested with PLCSIM and a WinCC HMI, including door open/close and obstacle reopen logic. Published in IRJET (June 2022), first author of two.",
+      "content": "# PLC Elevator Control Simulation\n\n## Overview\nA B.Tech project published in IRJET (Vol 9, Issue 6, June 2022), first author of two. We designed and simulated the controller for a three-floor elevator using Siemens PLC tools.\n\n## What it covers\n- Ladder logic and function block diagrams in Siemens TIA Portal / STEP 7.\n- Motor forward and reverse travel between floors with floor sensors on each level.\n- Door open and close logic, including reopening when the door cannot close because of an obstacle.\n- An operator HMI built and run in WinCC, with the program tested in PLCSIM.\n\n## Result\nThe full logic, inputs and outputs ran successfully in simulation through the HMI.",
+      "technologies": [
+        "PLC",
+        "Ladder Logic",
+        "Siemens TIA Portal",
+        "STEP 7",
+        "PLCSIM",
+        "WinCC HMI",
+        "Control Engineering"
+      ],
+      "impact": [
+        "Published in IRJET Vol 9 Issue 6, June 2022 (first author)",
+        "Full simulated run of motor, door and floor-sensor logic through an HMI"
+      ],
+      "links": {
+        "papers": "https://www.academia.edu/88042738/Simulation_and_Modelling_of_3_Floor_Elevator_System_using_PLC"
+      },
+      "businessContext": "PLC-based elevator controllers are compact and easy to reprogram, maintain and document compared with fixed-logic control.",
+      "challenge": "Design and simulate a PLC elevator controller that is easy to reprogram and maintain.",
+      "scope": [
+        "PLC ladder logic design",
+        "Safety interlock implementation",
+        "Direction-first call handling",
+        "Simulation and validation"
+      ],
+      "technicalSolution": {
+        "control": [
+          "Ladder logic and function block diagrams",
+          "Door open/close and obstacle reopen logic"
+        ],
+        "simulation": [
+          "Siemens PLCSIM",
+          "WinCC HMI"
+        ]
+      },
+      "quantifiedResults": {
+        "Publication": "IRJET Vol 9 Issue 6, June 2022"
+      },
+      "images": [
+        "/projects/plc-elevator.webp"
+      ],
+      "recognition": [
+        "Published in IRJET Journal"
+      ],
       "date": "2022-01-01"
     },
     {
       "id": "airport-operations-lean",
       "title": "Streamlining Airport Operations with Lean Management",
-      "subtitle": "Lean Implementation at Frankfurt Airport",
-      "category": "Operations Research",
+      "subtitle": "Case-study analysis of Lean at Frankfurt Airport",
+      "category": "Northeastern University",
       "timeline": "Feb 2025 - Apr 2025",
       "status": "Completed",
-      "summary": "Major Lean implementation (DMAIC Framework) at Frankfurt Airport to resolve operational inefficiencies, reducing baggage wait time by 35% and improving ground crew efficiency.",
-      "content": "# Streamlining Airport Operations with Lean Management\n\n## Overview\nFrankfurt Airport faced major operational inefficiencies including high baggage wait times (28 mins), 120 mishandling incidents per day, and low staff productivity (68%).\n\n## Lean Implementation (DMAIC Framework)\n*   **Define**: Identified critical areas – baggage, security, gate turnaround.\n*   **Measure**: Baselines KPIs from Terminal 1 operations.\n*   **Analyze**: Fishbone diagrams, time-motion studies, spaghetti diagrams.\n*   **Improve**: Lean tools deployed (5S, Standard Work, Kaizen events, Visual Boards).\n*   **Control**: Process standardization, training, dashboard integration.\n\n## Results & KPIs Improved\n### Baggage Handling\n*   Wait time reduced 28 → 18.2 mins (↓35%)\n*   Mishandling reduced 120 → 78/day (↓35%)\n*   Staff productivity increased 68% → 83%\n\n### Security & Gate Turnaround\n*   Security wait time reduced 22 → 12.8 mins (↓42%)\n*   Turnaround time reduced by 12 mins (↓18%)\n*   On-time departure improved 76% → 89%\n\n## Financial ROI\n*   32% fewer baggage compensation claims\n*   ROI: 285% within the first year",
-      "technologies": ["Lean Management", "DMAIC", "5S", "Kaizen", "Root Cause Analysis", "Klipfolio"],
-      "impact": ["Reduced baggage wait time by 35%", "Improved on-time departure to 89%", "285% Year-1 ROI"],
+      "summary": "Team case study for Lean Concepts and Applications (Spring 2025) analyzing how Lean and DMAIC were applied to baggage handling, security and gate turnaround at Frankfurt Airport, built from published reports.",
+      "content": "# Streamlining Airport Operations with Lean Management\n\n## Overview\nA team case study for Lean Concepts and Applications (Spring 2025). We analyzed how Lean and DMAIC have been applied to airport operations, using Frankfurt Airport's baggage handling, security checkpoints and gate turnaround as the case, drawing on published reports.\n\n## What we analyzed\n- **Current state:** baggage handling flow in Terminal 1, congestion at transfer areas, inconsistent procedures between shifts, manual tracking.\n- **Root causes:** fishbone analysis of baggage delays.\n- **Approach:** DMAIC with 5S, standard work, Kaizen, visual management, time and motion studies and spaghetti diagrams.\n\n## Lessons from the case\nLean tools carried over to airport operations. Standard work instructions reduced errors across shifts, and the gains came from many small, iterative refinements rather than one big fix.",
+      "technologies": [
+        "Lean Management",
+        "DMAIC",
+        "5S",
+        "Kaizen",
+        "Root Cause Analysis",
+        "Value Stream Thinking"
+      ],
+      "impact": [
+        "Mapped baggage, security and gate-turnaround flows with DMAIC and Lean tools",
+        "Root-cause analysis of baggage delays with a fishbone diagram",
+        "Compiled published outcome data (source-reported, not our implementation)"
+      ],
       "links": {},
       "businessContext": "Major airport operational bottlenecks led to missed connections, overworked staff, and passenger dissatisfaction.",
-      "challenge": "Optimize airport operations using Lean methodologies without physical expansion.",
-      "scope": ["Baggage Handling", "Security Checkpoints", "Gate Turnaround"],
-      "technicalSolution": {"tools": ["Fishbone diagrams", "Time-motion studies", "Spaghetti diagrams", "Visual Boards"]},
-      "quantifiedResults": {"ROI": "285%", "Wait Time Reduction": "35%"},
-      "images": ["/projects/airport-lean.webp"],
+      "challenge": "Explain why Lean tools that were built for factories also work in airport operations, using a documented case.",
+      "scope": [
+        "Baggage Handling",
+        "Security Checkpoints",
+        "Gate Turnaround"
+      ],
+      "technicalSolution": {
+        "tools": [
+          "Fishbone diagrams",
+          "Time-motion studies",
+          "Spaghetti diagrams",
+          "Visual Boards"
+        ]
+      },
+      "quantifiedResults": {},
+      "images": [
+        "/projects/airport-lean.webp"
+      ],
       "recognition": [],
-      "date": "2025-04-01"
+      "date": "2025-04-01",
+      "teamSize": "Team of 3"
     },
     {
       "id": "schneider-digital-strategy",
@@ -1454,61 +1602,64 @@ export const profile: Profile = {
     {
       "id": "fuel-rewards-notifier",
       "title": "Fuel Price & Rewards Notifier",
-      "subtitle": "Serverless forecasting pipelines that run without a server or an API key",
-      "category": "Independent Project",
+      "subtitle": "Forecasting pipelines that publish their own track record, and hide any model that does not beat its baseline",
+      "category": "Personal Tools",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Running in Production",
       "date": "2026-10-22",
-      "summary": "A multi-pipeline automation suite that monitors fuel prices across US and India commute corridors, tracks USD-INR transfer costs, picks the right card for each fill, and emails a digest. Every forecast is printed beside its own out-of-sample track record.",
-      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nMonitors fuel prices on two commute corridors — Norwalk CT to Jersey City NJ, and Mumbai — tracks USD to INR transfer costs, selects the best-value credit card for each fill, and sends a mobile-friendly HTML email digest.\n\n## Why it is interesting\n**Every email prints its ML or rule-based outlook beside that model's own out-of-sample track record.** A forecast with no accountability is just an opinion; showing the backtest next to the prediction is what makes it usable. That discipline is the same one that matters in demand forecasting at work.\n\nThe whole thing runs on GitHub Actions against free, key-less data sources. There is no server, no database to babysit, and no local checkout required — it keeps running whether or not anyone is paying attention to it.\n\n## Design constraints\n* **No paid services.** Every data source is free and key-less.\n* **No infrastructure.** Scheduled GitHub Actions only.\n* **Readable on a phone**, because that is where a fuel decision actually gets made.",
+      "summary": "A multi-pipeline automation suite that tracks fuel prices on a US commute corridor and in an Indian city, tracks USD-INR transfer costs, picks the best card and station perk for each fill, and emails short digests. Every forecast is printed beside its own walk-forward record, and a forecast that cannot beat its baseline is not shown at all.",
+      "content": "# Fuel Price & Rewards Notifier\n\n## What it does\nTracks fuel prices on a US commute corridor and in an Indian city, tracks USD to INR transfer costs, works out the net price of each fill after station loyalty perks and the best card's reward rate, and sends short, phone-friendly digests.\n\n## Honest models\n**Every outlook is printed beside its own out-of-sample record, and a model that does not beat its baseline is hidden.** A December 2026 review re-scored everything walk-forward (a forecast only sees data from before its outcome):\n* The **weekly** gas direction model was right **77.0%** of the time over 986 weeks against a 56.2% baseline, so it stays.\n* The **daily** gas direction call scored 33.3% against 41.7% for \"always flat\", worse than doing nothing, so it was removed. Tomorrow's price is now today's price with a range sized from recent daily moves, which covers 79.2% of outcomes against an 80% target.\n* USD-INR two-week direction (59.4%) did not beat the majority baseline (64.1%), so no direction is shown, only a calibrated range.\n\nThat discipline is the same one that matters in demand forecasting: a forecast with no published accuracy is an opinion.\n\n## How it runs\n* GitHub Actions does the modelling, history, email and Sheet logging on free, key-less data sources.\n* A price-fetch step on a home machine checks every 30 minutes, refreshes prices when the last snapshot is about three hours old and pushes it; a daily watchdog fails loudly if the snapshot goes stale.\n* Prices older than 12 hours are dropped rather than shown.\n* Fuel logs are written to both a Google Sheet and Supabase Postgres.\n* A small Cloudflare page shows the latest digest.\n\n## Design constraints\n* **No paid services.** Every data source is free.\n* **Readable on a phone**, because that is where a fuel decision gets made.",
       "technologies": [
         "Python",
         "GitHub Actions",
         "Time Series Forecasting",
-        "HTML Email",
-        "Cron Scheduling"
+        "Walk-forward Backtesting",
+        "Supabase (Postgres)",
+        "Cloudflare Workers",
+        "HTML Email"
       ],
       "impact": [
-        "Runs unattended on scheduled GitHub Actions with no server to maintain",
-        "Publishes each forecast alongside its out-of-sample accuracy rather than in isolation",
-        "Covers two countries' fuel corridors plus USD-INR transfer costs in one digest"
+        "Each forecast is shown with its walk-forward accuracy, and forecasts that lose to a simple baseline are removed",
+        "Weekly gas direction model scored 77.0% over 986 weeks against a 56.2% baseline",
+        "Net price per fill includes station perks and the best card's reward rate",
+        "Runs unattended, with a watchdog that fails loudly when data goes stale"
       ],
-      "links": {
-        "repo": "https://github.com/dreamerskymaster/costco_fuel_notifier"
-      },
+      "links": {},
       "businessContext": "Fuel and remittance decisions are small, frequent and easy to get mildly wrong. Automating the comparison turns a recurring guess into a scheduled answer.",
-      "challenge": "Produce forecasts people can actually trust, with zero running cost and no infrastructure.",
+      "challenge": "Produce forecasts people can trust, and stop showing the ones that cannot be trusted.",
       "scope": [
-        "Multi-corridor fuel price monitoring (US and India)",
+        "US corridor and India city fuel price tracking",
         "USD-INR transfer cost tracking",
-        "Per-fill credit card rewards optimisation",
-        "ML and rule-based outlooks with published out-of-sample scoring",
-        "Scheduled HTML email digests via GitHub Actions"
+        "Net price per fill after station perks and card rewards",
+        "Walk-forward scoring with baseline gates for every model",
+        "Scheduled digests, Sheet and Postgres logging, watchdog"
       ]
     },
     {
       "id": "mail-data-cleaner",
       "title": "Mail Data Cleaner",
       "subtitle": "A Claude Code skill for cleaning every inbox, with a reversible path at each step",
-      "category": "Independent Project",
+      "category": "AI Agents & Automation",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Published",
       "date": "2026-10-02",
-      "summary": "A published Claude Code skill that inventories, classifies, unsubscribes and cleans every account connected to Apple Mail on macOS — Gmail, Outlook and iCloud — without API keys or OAuth apps, and with approval required at every destructive step.",
-      "content": "# Mail Data Cleaner\n\nA [Claude Code](https://claude.com/claude-code) skill that cleans and organises every email account connected to Apple Mail on macOS — Gmail, Outlook/Exchange, iCloud — **with no API keys and no OAuth app to register**.\n\n## How it works\n* **Inventories** every sender in seconds, reading a read-only copy of Mail's local SQLite index rather than hammering a mail server.\n* **Classifies** senders into social, promotional and mixed, deliberately keeping receipts.\n* **Unsubscribes** using RFC 8058 one-click where offered, falling back to mailto and then to link-only pages.\n* **Moves junk to Trash** — recoverable for around 30 days, never permanently deleted — with a restore command.\n\n## The design principle\nEvery destructive action is approval-gated and reversible. A tool that deletes mail is only useful if being wrong is survivable, so nothing is ever hard-deleted and every sweep can be undone.\n\nWorking from a read-only copy of the local index is what makes the inventory fast and safe: no rate limits, no credentials, no risk of mutating the live mailbox while reading it.",
+      "summary": "A published Claude Code skill that inventories, classifies, unsubscribes and cleans every account connected to Apple Mail on macOS (Gmail, Outlook, iCloud), and sends data-deletion requests grounded in the privacy law that applies, without API keys or OAuth apps and with approval required at every destructive step.",
+      "content": "# Mail Data Cleaner\n\nA [Claude Code](https://claude.com/claude-code) skill that cleans and organises every email account connected to Apple Mail on macOS (Gmail, Outlook/Exchange, iCloud) **with no API keys and no OAuth app to register**.\n\n## How it works\n* **Inventories** every sender in seconds from a read-only copy of Mail's local SQLite index, instead of hammering a mail server.\n* **Classifies** senders into social, promotional and mixed, deliberately keeping receipts.\n* **Unsubscribes** with RFC 8058 one-click where offered, then mailto, then a list of link-only pages.\n* **Moves junk to Trash**, recoverable for about 30 days and never permanently deleted, with a restore command.\n* **Sends data-deletion letters** grounded in the law that actually applies: US state privacy acts, GLBA-aware letters for financial firms, India's DPDP rules, and GDPR.\n* **Assists with privacy web forms** through a browser tool; the user does the CAPTCHA and the final Submit.\n* **Watches for replies**: records ticket numbers, marks requests done, and flags any request for ID, phone or address for the user instead of answering it.\n* **Labels Gmail** into buckets (Finance, Shopping, Travel, Jobs) without moving anything out of the inbox, and emails a to-do-first progress report.\n\n## The design principle\nEvery destructive or outward action is approval-gated and reversible where possible. A tool that deletes mail or writes to companies is only useful if being wrong is survivable, so nothing is hard-deleted and personal details are never sent on the user's behalf.",
       "technologies": [
         "Python",
         "SQLite",
         "AppleScript",
         "Claude Code Skills",
-        "RFC 8058"
+        "RFC 8058",
+        "Privacy law (GDPR, CCPA/CTDPA, DPDP)"
       ],
       "impact": [
         "Works across Gmail, Outlook/Exchange and iCloud with no API keys or OAuth registration",
         "Every destructive step is approval-gated and recoverable, never a hard delete",
-        "Reads a read-only copy of the local mail index, avoiding rate limits entirely"
+        "Deletion requests cite the law that applies to each company",
+        "Never sends ID, phone or address details itself; flags those requests for the user"
       ],
       "links": {
         "repo": "https://github.com/dreamerskymaster/mail-data-cleaner"
@@ -1517,57 +1668,62 @@ export const profile: Profile = {
       "challenge": "Make bulk email deletion safe enough that a wrong classification costs nothing.",
       "scope": [
         "Sender inventory from a read-only copy of Mail's SQLite index",
-        "Classification into social, promotional and mixed, preserving receipts",
-        "RFC 8058 one-click unsubscribe with mailto and link fallbacks",
+        "Classification that preserves receipts",
+        "RFC 8058 one-click unsubscribe with fallbacks",
         "Recoverable Trash moves with a restore path",
-        "Approval gate on every destructive operation"
+        "Statutory data-deletion letters and reply tracking",
+        "Gmail label buckets and progress report"
       ]
     },
     {
       "id": "hustlesync",
       "title": "HustleSync",
       "subtitle": "Job and invoice tracking for a four-trade field service operation",
-      "category": "Independent Project",
+      "category": "Web Development",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-10-05",
-      "summary": "Mobile-first job and invoice tracking for a field service business running four trades out of one truck — firewood, junk hauling, plumbing and HVAC — designed for one-handed use outdoors rather than for a desk.",
-      "content": "# HustleSync\n\nJob and invoice tracking for a field service operation running four trades out of a single truck: firewood, junk hauling, plumbing and HVAC.\n\n## The constraint that shaped it\nIt is **built mobile first, because it is used standing in a driveway, one handed, in sunlight.** Not a desktop admin panel that happens to shrink.\n\nThat single sentence drove most of the decisions: large touch targets, high-contrast type that survives glare, short flows that can be completed between carrying things, and no interaction that assumes two free hands or a steady surface.\n\n## Why it matters\nMost small-business tooling is designed for the office and then apologised for on mobile. Designing for the actual place of use — outdoors, mid-job, one-handed — produces a different and better product.",
+      "summary": "Phone-first job dispatch and two-step invoice tracking for a field service business running four trades out of one truck: a React web app with a Capacitor mobile shell, GPS address capture and an offline queue, designed for one-handed use outdoors.",
+      "content": "# HustleSync\n\nJob dispatch and invoice tracking for a field service operation running four trades out of one truck: firewood, junk hauling, plumbing and HVAC.\n\n## The constraint that shaped it\nIt is **built phone first, because it is used standing in a driveway, one handed, in sunlight.** Large touch targets, high-contrast type, short flows that fit between carrying things, and nothing that assumes two free hands.\n\n## What it does\n* **Per-trade job forms**: cords and stacking for firewood, load size and dump fees for hauling, parts and labour hours for the trades.\n* **One-tap address** from GPS, resolved to a street number when the fix is good enough and labelled approximate when it is not.\n* **Two-step money tracking**: delivered and paid are separate ticks, because a load can be dropped on Tuesday and settled on Friday. Each board shows revenue, pending and owed.\n* **Invoices** with per-account sequential numbers, optional tax, a print layout and the phone's share sheet.\n* **Offline first**: jobs saved without signal queue on the device and upload when it returns.\n* **CSV export** per trade or for everything.\n\n## Engineering notes\nReact 19 and Vite, Tailwind 4, Supabase Postgres, Firebase Hosting, and a Capacitor shell for the phone. Pure job-mapping logic was moved out of the UI into a tested module after early bugs came from code that could not be tested, and the verification script is read-only by rule: the build fails if it contains a write call.",
       "technologies": [
-        "JavaScript",
-        "Firebase",
-        "Responsive Design",
-        "Progressive Web App"
+        "React 19",
+        "Vite",
+        "Tailwind CSS 4",
+        "Supabase (Postgres)",
+        "Firebase Hosting",
+        "Capacitor",
+        "Offline queue",
+        "Responsive Design"
       ],
       "impact": [
-        "Covers four distinct trades in a single operational tool",
+        "Covers four distinct trades in one operational tool",
         "Designed for one-handed outdoor use rather than adapted from a desktop layout",
-        "Deployed and in real use"
+        "Keeps working without signal and syncs when it returns",
+        "In daily use by a real business"
       ],
-      "links": {
-        "demo": "https://hustlesync-3665b.web.app"
-      },
+      "links": {},
       "businessContext": "A single-truck operation running four trades had no shared view of jobs or invoices across them.",
       "challenge": "Build something genuinely usable mid-job, outdoors, one-handed — not a desktop tool made smaller.",
       "scope": [
-        "Job tracking across four trades",
-        "Invoice capture and status",
-        "Mobile-first interface built for outdoor glare and one-handed use",
-        "Firebase hosting and data"
+        "Per-trade job capture",
+        "GPS address capture",
+        "Delivered/paid two-step tracking and invoices",
+        "Offline queue and CSV export",
+        "Capacitor mobile shell"
       ]
     },
     {
       "id": "wagegate-h1b-wage-checker",
       "title": "WageGate: H1B Prevailing Wage Checker",
-      "subtitle": "Chrome extension putting official BLS wage levels on any job posting",
-      "category": "Independent Project",
+      "subtitle": "Chrome extension estimating H1B wage levels from BLS wage data on any job posting",
+      "category": "Job Search Tooling",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Released",
       "date": "2026-03-16",
-      "summary": "A Chrome extension that checks H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see where the salary falls on the H1B wage scale using official BLS OES data.",
-      "content": "# WageGate\n\nA Chrome extension that lets you check H1B prevailing wage levels for any job title on **any** website — LinkedIn, Indeed, Glassdoor, ZipRecruiter, a company careers page, anywhere.\n\nHighlight a job title, right-click, and see immediately where a salary falls on the H1B wage scale, using official **BLS OES** data.\n\n## Why build it\nFor anyone who needs sponsorship, the prevailing wage level is one of the most consequential numbers in a job posting, and it is almost never shown. The data is public but awkward to query mid-search. This puts it one right-click away, in context, on whatever site the posting happens to live on.\n\n## Approach\nRather than scraping or integrating with specific job boards — which breaks constantly — it works from the selected text on any page, so it does not care how a site is structured or when that structure changes.",
+      "summary": "A Chrome extension that estimates H1B prevailing wage levels for any job title on any website. Highlight a title, right-click, and see roughly where the salary falls on a Level 1 to 4 scale built from BLS OES wage percentiles (an approximation, not the official DOL OFLC levels).",
+      "content": "# WageGate\n\nA Chrome extension that estimates H1B prevailing wage levels for any job title on **any** website: LinkedIn, Indeed, Glassdoor, ZipRecruiter, a company careers page, anywhere.\n\nHighlight a job title, right-click, and estimate where a salary falls on a Level 1 to 4 scale built from **BLS OES** wage percentiles. It is an approximation, not the official DOL OFLC levels that H1B filings use.\n\n## Why build it\nFor anyone who needs sponsorship, the prevailing wage level is one of the most consequential numbers in a posting, and it is almost never shown. The data is public but awkward to query mid-search.\n\n## Approach\n* **Works from selected text**, not from scraping specific job boards, so it does not break when a site changes its markup.\n* **Fuzzy title matching** maps messy selections such as \"Sr. Data Scientist (Remote) - NYC\" to the right SOC occupation code.\n* **A companion web app** shows the estimated Level 1 to 4 thresholds at state and metro-area level, with geocoding and a fallback to state-adjusted national estimates when the BLS API rate-limits.",
       "technologies": [
         "JavaScript",
         "Chrome Extension APIs",
@@ -1580,27 +1736,29 @@ export const profile: Profile = {
         "Site-structure independent, so it does not break when job boards change their markup"
       ],
       "links": {
-        "repo": "https://github.com/dreamerskymaster/wagegate-extension"
+        "repo": "https://github.com/dreamerskymaster/wagegate-extension",
+        "demo": "https://wagegate.onrender.com/"
       },
       "businessContext": "H1B prevailing wage level materially affects sponsorship viability, but is never displayed alongside the job posting it applies to.",
       "challenge": "Make public wage data usable in context without depending on any individual job board's markup.",
       "scope": [
         "Right-click lookup from selected text on any page",
-        "BLS OES prevailing wage level mapping",
-        "Works across LinkedIn, Indeed, Glassdoor and arbitrary career pages"
+        "Fuzzy title to SOC code matching",
+        "Estimated Level 1 to 4 thresholds from BLS OES percentiles, by state and metro area",
+        "Companion web app with rate-limit fallback"
       ]
     },
     {
       "id": "half-marathon-pace-simulator",
       "title": "Half Marathon Pace Simulator",
-      "subtitle": "Modelling whether a goal pace is physiologically plausible",
-      "category": "Independent Project",
+      "subtitle": "Is the weekly pace improvement a training plan needs actually safe?",
+      "category": "Personal Tools",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-09-30",
-      "summary": "An interactive single-file visualiser that models the mathematical and physiological feasibility of half marathon pacing goals, built with zero build tooling — no Node runtime, no bundler, one HTML file.",
-      "content": "# Half Marathon Pace Simulator\n\nAn interactive, responsive single-file training visualiser that models the mathematical and **physiological** feasibility of half marathon pacing goals.\n\n## The question it answers\nNot \"what splits hit my target time\" — any calculator does that — but whether a target is plausible given the physiology behind it, and where a plan quietly assumes something the body will not deliver.\n\n## Architecture\nVanilla JavaScript, Tailwind via CDN and Chart.js via CDN, with **zero build tooling and no Node runtime**. The entire thing is one self-contained HTML file.\n\nThat is a deliberate choice: a tool like this should still open and work in five years without a dependency install, a lockfile resolution, or a toolchain that has since moved on.",
+      "summary": "An interactive single-file visualiser that works out how much faster a runner must get each week to hit a half marathon goal, and flags whether that rate is safe, aggressive or high-risk using rule-of-thumb adaptation thresholds. Zero build tooling: one HTML file.",
+      "content": "# Half Marathon Pace Simulator\n\nAn interactive, single-file training visualiser for a half marathon goal.\n\n## The question it answers\nNot \"what splits hit my target time\" (any calculator does that) but **how much faster the runner has to get every week** to reach it, and whether that rate is reasonable.\n\n## The model\n* Target pace = goal time / 13.1094 miles.\n* Required weekly improvement = (current long-run pace - target pace) / weeks to race.\n* Up to 5 seconds per mile per week is treated as a safe progression, 5 to 8 as aggressive, and more than 8 as high injury risk, with a suggestion to extend the timeline.\n* Sliders cover 5 to 20 weeks and goals from 110 to 160 minutes; the chart redraws as they move.\n\nThe thresholds are rule-of-thumb guidance, shown as such, not a physiological simulation.\n\n## Architecture\nVanilla JavaScript with Tailwind and Chart.js from a CDN, **no build step and no Node runtime**: one HTML file that should still open in five years.",
       "technologies": [
         "Vanilla JavaScript",
         "Chart.js",
@@ -1630,13 +1788,13 @@ export const profile: Profile = {
       "id": "srikanth-consulting-site",
       "title": "Consulting Practice Website",
       "subtitle": "Marketing site for a campus-to-corporate and HR advisory practice",
-      "category": "Client Work",
+      "category": "Web Development",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-10-16",
       "summary": "A marketing site for a campus-to-corporate, POSH, coaching and HR advisory practice, built in plain HTML, CSS and JavaScript with no framework, no build step and no dependencies.",
-      "content": "# Consulting Practice Website\n\nMarketing site for a campus-to-corporate, POSH, coaching and HR advisory practice, covering the twelve-week Mindful Professional 360 curriculum, placement readiness for colleges, and graduate trainee bootcamps for corporates.\n\n## Deliberately boring technology\nPlain HTML, CSS and JavaScript. **No framework, no build step, no dependencies.**\n\nFor a brochure site maintained by a non-developer, that is the right call: nothing to upgrade, nothing to break on a dependency bump, and a page that can be edited by hand years from now. Hosted on Cloudflare Pages, where a push publishes.\n\n## Scope\nSeparate journeys for the two audiences that buy differently — colleges buying placement readiness, and corporates buying graduate trainee programmes — alongside the programme curriculum and third-party recommendations.",
+      "content": "# Consulting Practice Website\n\nMarketing site for a people-advisory practice with four practice areas: campus-to-corporate readiness (including the twelve-week Mindful Professional 360 programme), safe workplaces and POSH compliance, leadership and growth coaching, and advice-only employee-benefits consulting. Colleges and corporates get separate journeys because they buy differently.\n\n## Deliberately boring technology\nPlain HTML, CSS and JavaScript. **No framework, no build step, no dependencies.** For a site whose owner is not a developer, that means nothing to upgrade and nothing to break.\n\n## Found by people and by AI assistants\n* JSON-LD for the person, the professional service (practices as offer catalogues), the contact page and FAQs. FAQ markup must match the visible FAQ text.\n* Generated `llms.txt` and `llms-full.txt` so AI assistants can read every public page as text.\n* An IndexNow ping after each deploy.\n\n## Accessibility and compliance\nEvery text and surface colour pair checked to WCAG AA 4.5:1 in both light and dark themes. The enquiry form has a required consent box and a spam honeypot, and the privacy notice names the services that handle enquiries.\n\n## A deployment lesson\nThe hosting project was Git-connected and built from the repository root, so a merge once published internal notes alongside the site. Deploys now go through a script that publishes a clean copy without documentation or tools, then checks the pages.",
       "technologies": [
         "HTML",
         "CSS",
@@ -1645,7 +1803,8 @@ export const profile: Profile = {
       ],
       "impact": [
         "Zero dependencies, so nothing can break from an upgrade",
-        "Push-to-publish on Cloudflare Pages with no build step",
+        "Structured data and llms.txt for search engines and AI assistants",
+        "WCAG AA contrast in both themes",
         "Separate conversion paths for college and corporate audiences"
       ],
       "links": {
@@ -1654,59 +1813,485 @@ export const profile: Profile = {
       "businessContext": "An advisory practice selling to two very different buyers — colleges and corporates — needed a credible web presence that would not require a developer to maintain.",
       "challenge": "Build something maintainable by a non-developer, indefinitely, with no toolchain.",
       "scope": [
-        "Home and programme pages",
-        "Dedicated college and corporate journeys",
-        "Recommendations and credibility content",
-        "Cloudflare Pages deployment"
+        "Home, practice and programme pages",
+        "College and corporate journeys",
+        "Structured data, sitemap, llms.txt and IndexNow",
+        "Accessibility and legal pass",
+        "Clean-copy deploy script for Cloudflare Pages"
       ]
     },
     {
       "id": "vanna-reverie-art-portfolio",
       "title": "Vanna Reverie — Art Portfolio",
       "subtitle": "A gallery site whose owner publishes by dropping files in Google Drive",
-      "category": "Client Work",
+      "category": "Web Development",
       "timeline": "2026",
       "teamSize": "Solo Developer",
       "status": "Live",
       "date": "2026-10-22",
       "summary": "A static art portfolio whose gallery is generated by GitHub Actions directly from the artist's Google Drive folder, so she publishes new work by adding files to Drive rather than touching the site.",
-      "content": "# Vanna Reverie\n\nAn art portfolio site. Static HTML, CSS and JavaScript, with no build step on the server.\n\n## The part that matters\nThe gallery is **generated from the artist's own Google Drive folder**, which the build only ever reads. She adds a painting to Drive; the site picks it up.\n\nThat removes the usual failure mode of a portfolio built for someone else: it going stale the moment the developer stops maintaining it. There is no CMS to learn, no admin login, no deploy step — she works in the tool she already uses, and publishing is a side effect.\n\nCloudflare Pages is connected to the repository, so every push to main publishes.\n\n## Why read-only matters\nThe build has read access to Drive and nothing more. The source of truth stays with the artist, and the pipeline cannot damage it.",
+      "content": "# Vanna Reverie\n\nAn art portfolio site. Static HTML, CSS and JavaScript, with no build step on the server.\n\n## The part that matters\nThe gallery is **generated from the artist's own Google Drive folder**, which the pipeline only ever reads. She adds a painting to Drive; within about 20 minutes it is on the site. No CMS, no admin login, no deploy step.\n\n## Making the sync reliable\n* GitHub's scheduled triggers fired only every four to eight hours, so each sync run re-dispatches the next one, giving a steady 20-minute cycle with an hourly backup trigger.\n* Files are identified by name plus MD5. Before that fix, the sync dropped and re-added duplicate names on every run, about 70 bot commits a day; now it commits only when Drive actually changes.\n* The build cache is keyed by MD5, so unchanged images are never reprocessed.\n\n## Certificates of authenticity\nEach artwork gets a numbered certificate with a printable A4 layout and a QR code. `/verify/<number>` resolves through static redirects up to the hosting platform's rule limit, with a catch-all beyond it, and the old domain 301s to the new one so printed QR codes keep working.\n\n## Quality\nWCAG AA contrast (axe contrast failures cut from 13 to 0), visible focus states, and automated tests: 98 Python tests, 60+ real-browser checks at phone, tablet and laptop sizes, and 49 shop cases, run in CI on every push. An online shop (admin, signed shipping quotes, magic-link sign-in) is built and merged but not yet live.",
       "technologies": [
         "HTML",
         "CSS",
         "JavaScript",
+        "Python",
         "GitHub Actions",
         "Google Drive API",
-        "Cloudflare Pages"
+        "Cloudflare Pages",
+        "Pages Functions + D1",
+        "Puppeteer"
       ],
       "impact": [
         "Artist publishes by adding files to Google Drive, with no CMS and no deploy step",
-        "Build has read-only access, so the source of truth cannot be damaged by the pipeline",
-        "Push-to-publish via Cloudflare Pages"
+        "New work appears within about 20 minutes",
+        "Every artwork has a verifiable certificate of authenticity",
+        "Read-only pipeline access, so the source of truth cannot be damaged"
       ],
       "links": {
-        "demo": "https://mah-artworks.pages.dev"
+        "demo": "https://vanna-reverie.pages.dev"
       },
       "businessContext": "A portfolio built for someone else goes stale the moment its developer stops maintaining it. The owner needed to publish without involving one.",
       "challenge": "Make publishing a side effect of the artist's existing workflow rather than a new system to learn.",
       "scope": [
-        "Static gallery site",
-        "Automated image pipeline from Google Drive",
-        "GitHub Actions build",
-        "Cloudflare Pages push-to-publish"
+        "Static gallery and category pages",
+        "Drive-to-site sync with MD5 identity",
+        "Certificates of authenticity with QR verification",
+        "Accessibility pass and browser test suite",
+        "Footer API (view counter, subscribe/unsubscribe)"
+      ]
+    },
+    {
+      "id": "home-agent-supervisor",
+      "date": "2026-12-02",
+      "title": "Home-PC Agent Supervisor",
+      "subtitle": "Handing real work to free AI agents, and measuring whether they delivered",
+      "category": "AI Agents & Automation",
+      "timeline": "Dec 2026, ongoing",
+      "teamSize": "Solo",
+      "status": "Running daily",
+      "summary": "A delegation layer that lets Claude Code on a laptop queue tasks for several free AI agents on a home Windows PC (Antigravity CLI, OpenCode on free hosted models, a free terminal agent, and small local Ollama models), collect a structured result for every run, rotate models when free quotas run out, and show agents, quotas and machine health on one local dashboard.",
+      "content": "# Home-PC Agent Supervisor\n\n## Problem\nFree AI agents are generous until they are not: daily hour allowances, rolling token limits, models that stall without an error, logins that only work inside a signed-in desktop session. Using several of them for real work needs a supervisor that queues work, notices failure, and checks output before anything is trusted.\n\n## How it works\n* **One command from the laptop.** `pc-task <agent> <folder> <brief>` copies a job file to a queue on the PC. A per-agent runner (a scheduled PowerShell task) claims it atomically, runs the agent, and writes a result JSON with status, model, timings and any denied actions. Long runs stream step events so progress is visible while they work.\n* **Model rotation with cooldowns.** The OpenCode runner walks an ordered list of seven free models. A model that hits a limit cools down (5 hours for a shared allowance, 2 hours or 30 minutes for others), a per-attempt timeout kills hung runs, and the result lists every attempt.\n* **Local models for short jobs.** A small runner sends prompts of up to about 7k tokens to Ollama on a CPU-only machine. Benchmarks on that PC (1.5B to 7B models) set the rule: 1.7B to 4B models for classification and summaries, with counting done in code.\n* **Standing workloads.** A research lab queues one job every three hours with a standing brief and an append-only learnings file, so each run builds on earlier notes.\n* **Operations dashboard.** A small Python server shows agents, quotas, scheduled tasks and machine health on one page.\n\n## Design decisions\n* **Agents do not self-certify.** Agents work in git clones; the supervisor reads the diff and runs the tests before anything merges.\n* **Score the agents, then restrict them.** A review of more than 700 result files graded samples per agent and limited each one to what it did well: code edits in a git repo, contact research, or research notes.\n* **Nothing grey.** Retired items are removed from the dashboard rather than shown idle; real faults stay red.\n\n## What was hard\nFree tiers fail in ways that look like success: an agent reports SUCCESS after its only command was denied, or a model goes quiet when several sessions share one allowance. Most of the engineering went into detecting those cases.\n\n## What it taught\nTreat each agent like a new contractor: a narrow brief, a written acceptance check, and a record of how often it actually delivered.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Claude Code",
+        "Antigravity CLI",
+        "OpenCode",
+        "Ollama",
+        "PowerShell",
+        "Python",
+        "Windows Task Scheduler",
+        "SSH",
+        "JSON"
+      ],
+      "impact": [
+        "Lets one laptop session delegate coding and research work to several free agents and get a structured result back for every run",
+        "Keeps work flowing when a free model hits its limit by rotating to the next model and recording each attempt",
+        "Turned run history into per-agent rules about what each agent may be trusted with",
+        "One dashboard for agents, quotas, scheduled jobs and machine health"
+      ],
+      "businessContext": "Paid agent seats were off the table, but several free agents were available. Each had different limits and failure modes, so getting real value meant supervising them like a small team.",
+      "challenge": "Get dependable output from free agents whose quotas, sessions and failure modes all differ, without trusting any agent's own report of success.",
+      "scope": [
+        "Job queue, per-agent runners and result JSON contract",
+        "Free-model rotation with cooldowns and per-attempt timeouts",
+        "Local-model runner and CPU benchmarks",
+        "Scheduled research workload with persistent learnings",
+        "Agent quality scorecard and usage rules",
+        "Local operations dashboard (agents, quotas, tasks, hardware, network)"
+      ],
+      "links": {},
+      "images": [
+        "/projects/home-agent-supervisor.webp"
+      ]
+    },
+    {
+      "id": "maya-agent-gateway",
+      "date": "2026-12-03",
+      "title": "Maya: Personal Agent Gateway",
+      "subtitle": "A Telegram and Alexa front door to a home agent stack, with approvals and a replay eval",
+      "category": "AI Agents & Automation",
+      "timeline": "Dec 2026, ongoing",
+      "teamSize": "Solo",
+      "status": "Running daily",
+      "summary": "A personal assistant gateway: messages sent from a phone over Telegram, or spoken to Alexa, are routed by Claude Code to a reply, a reminder, a file read, or a job for the home-PC agents. Anything outward-facing waits for a one-tap approval, and an offline replay suite of 70 scripted messages, including the real failures, guards the router.",
+      "content": "# Maya\n\n## Problem\nThe home agent stack was only reachable from a laptop terminal, but most requests happen away from a desk: draft this, what failed overnight, file this receipt. The front door had to be a phone, without opening a port to the internet.\n\n## How it works\n* **Outbound only.** Telegram long-polling: no webhook and no open port. Updates from any account other than the owner's are logged and dropped.\n* **Model output is data.** Each message is one `claude -p` call that may request tools from an allow-list (delegate a job, read status, read a file, set a reminder, draft an email, run a command). The Python router executes them; commands run only through the router's allow-listed run tool, never from the model directly.\n* **Approvals.** Outward actions are queued in SQLite and expire after 24 hours unless approved with an inline button.\n* **Files in, work out.** Photos, PDFs and Office files are saved to a dated inbox with a ledger, read, and routed; receipts go straight to the price-match watcher.\n* **Alerts both ways.** Scripts on the PC call `maya notify` to reach the phone. Critical alerts also go through Bark with generic text only, so no message content shows on a lock screen.\n* **Alexa relay.** \"Alexa, tell Maya to...\" posts the task to Telegram with Run and Ignore buttons; nothing runs from voice alone.\n\n## Design decisions\nThe first version blocked shell access, limited file paths to one folder and capped agent runs. After a few weeks of single-user use, those limits were relaxed on purpose and four protections were kept: the sender lock, secret values masked before anything is sent, a tap for deleting, spending, signing in or sending to other people, and text from files or forwarded messages treated as data, never as instructions.\n\n## What was hard\nThe routing model kept answering real tasks with a status dump: given one action, it spent it on checking the dashboard. The fix was a router rule (re-ask once without status, otherwise park the task as a note for the supervisor) plus a **replay harness of 70 messages**: terse tasks, typos, chat, and tasks that contain health words, such as \"status update email\", with the model scripted to misbehave. It runs offline with zero accepted misses. Other fixes came from real failures, such as messages lost during a restart.\n\n## What it taught\nA personal agent is mostly plumbing and failure handling. The useful tests are the ones built from the messages that actually broke it.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python",
+        "python-telegram-bot",
+        "Claude Code (headless)",
+        "SQLite",
+        "APScheduler",
+        "Alexa Skills Kit",
+        "AWS Lambda",
+        "Bark",
+        "pytest",
+        "PowerShell"
+      ],
+      "impact": [
+        "Phone access to the home agent stack with no inbound port",
+        "Outward actions wait for an explicit tap, with a 24-hour expiry",
+        "Router regressions are caught offline by a 70-case replay harness",
+        "Scripts across the home PC report to one place instead of separate inboxes"
+      ],
+      "businessContext": "Requests to the home agent stack happen on the move, but the stack was only reachable from a laptop terminal.",
+      "challenge": "Give an LLM router real tools from a phone chat without letting one bad message, file or model reply trigger an action nobody approved.",
+      "scope": [
+        "Telegram long-polling gateway with sender lock",
+        "Allow-listed tool calls parsed from model output",
+        "Approval queue with inline buttons and expiry",
+        "File intake, ledger and routing",
+        "Alexa relay and Bark critical alerts",
+        "Offline replay eval for routing"
+      ],
+      "links": {},
+      "images": [
+        "/projects/maya-agent-gateway.webp"
+      ]
+    },
+    {
+      "id": "career-ops-customization",
+      "date": "2026-10-08",
+      "title": "career-ops, Customized: A Guarded Job-Search Pipeline",
+      "subtitle": "Extending an open-source AI job-search agent with pre-fill that stops at Submit, a wage-level gate and a careful outreach sender",
+      "category": "Job Search Tooling",
+      "timeline": "Oct to Dec 2026",
+      "teamSize": "Solo",
+      "status": "In use",
+      "summary": "A personal customization of career-ops, the open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq (MIT). Added on top: ATS form pre-fill run in stage-and-review mode so a person makes the final submit, a prevailing-wage-level gate, a daily ATS scan that feeds an agent triage lane, and a timed outreach sender with address checks and hard send guards.",
+      "content": "# career-ops, customized\n\n**Credit first.** [career-ops](https://github.com/career-ops-hq/career-ops) is an open-source AI job-search agent created by santifer (Santiago Fernández) and maintained by career-ops-hq, with 700+ contributors per its README (MIT). Its evaluation modes, tracker and scanners are upstream work. This card covers only the layer added on top for one person's search.\n\n## What was added\n* **Pre-fill, a person submits.** Scripts fill Greenhouse, Lever, Ashby and Workday forms from the user-layer profile, read one-time email codes, and probe forms for screening questions. They answer only what the profile states truthfully and refuse to submit a form with any unanswered required question. By rule they run in stage-and-review mode: fill, upload, leave the tab open, and a person presses Submit.\n* **Wage-level gate.** A small tool maps a job title to an SOC code, looks up the DOL OFLC Level II wage for that occupation and worksite area (hourly x 2,080), and passes a posting only when the top of its posted range reaches it. Missing pay is a skip, not a guess. The wage file is refreshed each July.\n* **Daily discovery.** A scan of recent Greenhouse, Ashby and Lever postings exports mid-level candidates to a queue on a home PC, where agents triage fit against a single facts file.\n* **History in one database.** Past applications from several sources were rebuilt into SQLite history tables, each event traced to a source message, and cross-checked against the live tracker.\n* **A guarded sender.** Outreach emails sit in a JSON queue with absolute send times. A launchd job sends only when the laptop is fully awake, never retries before checking Sent Items and the Outbox for an existing copy, marks anything more than six hours late as missed, and holds any body that contains a phrase from a retired-claims list.\n* **Address checks.** Before a batch is armed, a verifier flags addresses that already bounced, second guesses at a domain that already bounced, and domains with no mail server. An SMTP RCPT probe checks a mailbox without sending mail. A lint checks length, claims against the facts file, banned phrasing and sameness across a batch.\n\n## What was hard\nNot losing or duplicating mail. Sends that fired during a lid-closed dark wake sat in the Outbox and one went out twice; a relative queue path made the launchd job fail to spawn without logging anything. Each incident became a guard and a written rule.\n\n## What it taught\nAutomation that writes to other people needs more brakes than automation that reads. A human on the final click was the right default.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "career-ops (open source)",
+        "Node.js",
+        "Python",
+        "SQLite",
+        "launchd",
+        "AppleScript",
+        "DOL OFLC wage data",
+        "SMTP",
+        "Chrome DevTools Protocol"
+      ],
+      "impact": [
+        "Pre-fills applications while keeping the submit decision with a person",
+        "Filters postings on a published wage standard instead of a flat salary number",
+        "Outreach cannot be double-sent, sent late or sent with an unapproved claim",
+        "Every past application traced to a source message in one queryable database"
+      ],
+      "businessContext": "An open-source job-search agent covered evaluation and tracking well, but one person's search also needed safe pre-fill, a wage-standard filter and a sender that could not embarrass him.",
+      "challenge": "Add automation that touches employers and inboxes without ever submitting, double-sending or stating a claim that is not in the facts file.",
+      "scope": [
+        "ATS pre-fill helpers with a stage-and-review mode",
+        "OFLC Level II wage lookup and posting gate",
+        "Daily ATS scan feeding a PC triage lane",
+        "SQLite history backfill and tracker cross-checks",
+        "Timed sender with wake, retry and claims guards",
+        "Bounce, second-guess and MX checks plus email lint"
+      ],
+      "links": {},
+      "images": [
+        "/projects/career-ops-customization.webp"
+      ]
+    },
+    {
+      "id": "job-hunter-history",
+      "date": "2026-11-22",
+      "title": "Job Hunter History: An Encrypted Static Dashboard",
+      "subtitle": "Publishing a private dataset on a public CDN without exposing it",
+      "category": "Job Search Tooling",
+      "timeline": "Nov 2026",
+      "teamSize": "Solo",
+      "status": "Live; auto-sync not yet installed",
+      "summary": "A self-updating dashboard of a personal job-search history, served from Cloudflare Pages, where the repository and the site hold only ciphertext. Data is gzipped and encrypted with AES-256-GCM on the laptop, decrypted in the browser with a passphrase, and designed to rebuild itself every 15 minutes when anything changes.",
+      "content": "# Job Hunter History\n\n## Problem\nA job search produces a useful dataset: applications, interviews, referrals and outcomes over time. A spreadsheet snapshot goes stale, and a hosted database adds logins and cost. The goal was a dashboard that updates itself, costs nothing, and stays private even if the repository or the site were read by anyone.\n\n## How it works\n1. A launchd job on the laptop (installed by one script) is configured to run every 15 minutes and refresh the job tracker.\n2. A Node build script reads the tracker's SQLite database **read-only**, strips email addresses, gzips the JSON and encrypts it with **AES-256-GCM**, using a key derived with **PBKDF2-SHA256 at 600,000 iterations**. Only when something changed does it commit the single encrypted file and push.\n3. Cloudflare Pages deploys on push. Its build command is a **guard script that refuses to publish anything readable**, so a mistaken commit fails the deploy instead of leaking.\n4. The page decrypts in the browser with WebCrypto. \"Remember on this device\" keeps the derived key locally; Lock forgets it. The passphrase lives in the macOS Keychain, never in the repo.\n5. Charts use a vendored copy of d3, so the page makes no third-party script requests.\n\n## Testing\nA headless Chromium test opens the real page with the real ciphertext and checks that each view's headline number matches the data, that light and dark themes and a phone width render, that a click before the data loads does no harm, and that a wrong passphrase fails cleanly.\n\n## Design decisions\n* **Ciphertext is the only artifact.** The repo is private as well, but the design does not depend on that.\n* **The deploy pipeline is a privacy control.** Running the guard as the build step means the platform enforces the rule.\n* **The salt is config, the passphrase is the secret.** The key-derivation salt sits in the repo; security rests on the passphrase.\n\n## What it taught\nStatic hosting plus client-side encryption covers many \"private dashboard\" needs without a backend, as long as the build refuses to ship plaintext.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Node.js",
+        "WebCrypto (AES-256-GCM, PBKDF2)",
+        "SQLite",
+        "d3.js",
+        "Cloudflare Pages",
+        "launchd",
+        "Playwright / headless Chromium",
+        "macOS Keychain"
+      ],
+      "impact": [
+        "A live history dashboard with no backend, no login service and no running cost",
+        "Repository and CDN hold only encrypted data",
+        "A plaintext commit fails the deploy instead of reaching the site",
+        "Numbers on the page are checked against the data by an automated browser test"
+      ],
+      "businessContext": "A static snapshot of the search history went stale; a hosted database would add cost and an account to secure.",
+      "challenge": "Keep a dashboard current on free static hosting while guaranteeing the data stays unreadable to anyone without the passphrase.",
+      "scope": [
+        "Read-only export from the tracker database",
+        "Encryption format and key derivation",
+        "Publish guard as the CDN build step",
+        "In-browser decryption and charts",
+        "15-minute sync job",
+        "End-to-end browser test"
+      ],
+      "links": {},
+      "images": [
+        "/projects/job-hunter-history.webp"
+      ]
+    },
+    {
+      "id": "passat-obd-diagnostics",
+      "date": "2026-12-23",
+      "title": "Read-Only OBD-II Diagnostic Tool",
+      "subtitle": "Local car diagnostics with an allow-list that makes writing to the vehicle impossible",
+      "category": "Personal Tools",
+      "timeline": "Dec 2026",
+      "teamSize": "Solo",
+      "status": "In use",
+      "summary": "A standard-library Python tool that talks to a 2013 VW Passat through a Wi-Fi ELM327-type adapter: read-only scans, live data and drive logging, a scan of the car's control modules, and a local dashboard that turns readings into a cheapest-first checklist. Every frame passes an allow-list before it is sent, so the tool cannot clear codes, code modules or flash anything.",
+      "content": "# Read-only OBD-II diagnostics\n\n## Problem\nConsumer OBD apps either show raw numbers or push a cloud account, and the dealer-style tools that can read every module can also write to them. The goal was the reverse: read everything useful, and be structurally unable to change the car.\n\n## How it works\n* **Transport.** ELM327 commands over TCP to a Wi-Fi adapter with ISO-TP framing: OBD-II modes 01, 02, 03, 06, 07, 09 and 0A for the engine, UDS fault and identification reads for selected modules, and VW TP2.0 channel setup with single-frame KWP reads for older modules.\n* **The allow-list.** A send policy in the adapter layer lists exactly which service may go to which header. Clearing codes, coding, adaptations, actuator tests, security access, resets and flashing are rejected before a byte is sent, and tests prove each one is refused on every header.\n* **Storage and reports.** Drives and scans go to local SQLite. Markdown and HTML reports load nothing from a CDN, and the VIN is cut to its last six characters.\n* **Dashboard.** A local page with Live, Trips, Modules and Health tabs: RPM, fuel trims, lambda and AFR, manifold vacuum, charging voltage, catalyst temperature, and an estimated MPG from speed-density, because the car reports no MAF or fuel rate.\n* **Analyzer.** Rules turn readings into likely causes ranked cheapest first, such as trims that point to a vacuum leak, a thermostat opening early, or weak charging.\n* **Simulator.** A fake adapter with six scenarios (healthy, lean idle, misfire, cold thermostat, weak charging, diesel) runs the whole pipeline at home.\n* **Phone.** A single-file zipapp runs in Termux on Android with home-screen buttons, so a passenger can log a drive without a laptop.\n\n## What was hard\nReal data broke the analyzer's assumptions. The first real drive raised a false sensor-mismatch alarm because a warm restart looked like a cold start; the rule now uses outside air temperature. VW fault status bits needed their own mask. Older module protocols over Wi-Fi are best effort, so the scan reports what answered instead of failing.\n\n## Results\n86 automated tests. On real drives, 12 to 14 of 16 control modules answered over Wi-Fi, the engine scan came back clean, and a dashboard warning light most likely comes from lamp faults stored in the body module, not the engine.\n\n## What it taught\nIt is the same discipline as equipment diagnostics on a plant floor: read everything, change nothing, and rank fixes by cost and likelihood before touching a tool.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python (standard library only)",
+        "ELM327",
+        "OBD-II / SAE J1979",
+        "UDS",
+        "VW TP2.0 / KWP2000",
+        "ISO-TP",
+        "SQLite",
+        "HTML dashboard",
+        "Termux (Android)"
+      ],
+      "impact": [
+        "Diagnostics with no cloud account and no internet connection",
+        "Write, clear, flash and security-access services are blocked in code and proven blocked by tests",
+        "Turns live readings into a ranked, cheapest-first checklist",
+        "Works from a laptop or an Android phone in the car"
+      ],
+      "businessContext": "Car owners choose between apps that show raw numbers and tools powerful enough to damage a module. A read-only middle ground did not exist for this car.",
+      "challenge": "Read engine and body-module data over a cheap Wi-Fi adapter while making any write to the car impossible by construction.",
+      "scope": [
+        "ELM327 transport, ISO-TP and VW TP2.0 sessions",
+        "Read-only send policy and refusal tests",
+        "Live view, drive logging and SQLite store",
+        "Module fault scan",
+        "Rule-based analyzer and reports",
+        "Adapter simulator and Android build"
+      ],
+      "links": {},
+      "images": [
+        "/projects/passat-obd-diagnostics.webp"
+      ]
+    },
+    {
+      "id": "costco-price-match-watch",
+      "date": "2026-12-04",
+      "title": "Costco Price-Match Watcher",
+      "subtitle": "A nightly receipt-to-price-drop pipeline with five fail-soft sources",
+      "category": "Personal Tools",
+      "timeline": "Dec 2026, ongoing",
+      "teamSize": "Solo",
+      "status": "Running nightly",
+      "summary": "A nightly pipeline on a home PC that turns warehouse-club receipts into line items, checks every item for 30 days against four price sources plus an AI look-alike check, and emails only new, claimable drops with the claim-by date. Credit receipts from the membership desk close the matching alerts automatically.",
+      "content": "# Costco price-match watcher\n\n## Problem\nCostco refunds the difference when an item's price drops within 30 days of purchase, but only if someone notices, and in-warehouse claims go through the original warehouse. Noticing means checking every line of every receipt against several partial sources, every day, for a month.\n\n## How it works\n1. **Intake (23:30).** Receipts arrive as PDFs, dropped in a watch folder or sent to the Maya chat. A browser step in the owner's own signed-in profile also opens each new receipt and keeps the detail the page loads; it never calls the site's APIs, never reads tokens and never types credentials.\n2. **Parse and reconcile (23:40).** A parser turns receipts into items, nets instant-savings lines against their items, and matches receipts to card charges by date and total.\n3. **Check.** Every item still inside its window is checked against five sources, each of which fails soft: warehouse instant savings, the monthly coupon book, a crowd-reported clearance feed, per-warehouse shelf price history, and an AI look-alike check for the same product under a different item number.\n4. **Decide.** A hit needs the exact warehouse and a price change on or after the purchase date. AI look-alikes go in their own \"possible\" section and never outrank a confirmed hit, and the amount is always price paid minus deal price, never a number from the model.\n5. **Close the loop.** A credit receipt from the membership desk closes the matching open hit. A reminder goes out five days before a window closes.\n6. **Mail (23:50).** Queued alerts go to one configured address only.\n\n## Design decisions\n* **Data minimization.** Third parties receive item number, price, date and warehouse number only. The member number is never parsed and is stripped from stored JSON.\n* **Local model first.** The look-alike check asks a 4B model on Ollama, at most eight questions a night, with a free hosted model only as a fallback.\n* **Every source is optional.** Any source can be down; the run still finishes and says what it skipped.\n\n## What was hard\nThe receipts list carries item numbers but no prices, so the fetcher has to open each receipt. A login window left open blocked later runs until a three-hour close-out was added. Clothing is still a blind spot: one real drop was found by hand, not by any source.\n\n## Results\n94 automated tests. Running nightly since December 2026; a credit claimed at the desk was matched back to the two alerts that predicted it.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python",
+        "SQLite",
+        "pypdf",
+        "Chrome DevTools Protocol",
+        "Ollama (local 4B model)",
+        "Outlook COM",
+        "PowerShell",
+        "Windows Task Scheduler",
+        "pytest"
+      ],
+      "impact": [
+        "Every receipt line checked daily for its full 30-day window without manual effort",
+        "Only new, claimable drops are emailed, each with a claim-by date",
+        "AI matches are labelled as possible and never set the refund amount",
+        "Shares only item-level data with outside sources"
+      ],
+      "businessContext": "Price-match refunds are real money but depend on noticing a drop within 30 days, across sources that each cover only part of the store.",
+      "challenge": "Combine partial, unreliable price sources into alerts that are worth acting on, while sharing as little personal data as possible.",
+      "scope": [
+        "Receipt intake from PDFs and the owner's signed-in browser",
+        "Parser with instant-savings netting and charge matching",
+        "Five fail-soft price sources",
+        "Local-LLM look-alike matcher with a capped budget",
+        "Credit-receipt reconciliation and reminders",
+        "Nightly scheduled tasks and mail queue"
+      ],
+      "links": {},
+      "images": [
+        "/projects/costco-price-match-watch.webp"
+      ]
+    },
+    {
+      "id": "car-deal-hunter",
+      "date": "2026-09-01",
+      "title": "Car Deal Hunter",
+      "subtitle": "A listing monitor that stays silent until a car crosses the bar",
+      "category": "Personal Tools",
+      "timeline": "Sep to Dec 2026",
+      "teamSize": "Solo",
+      "status": "Running hourly",
+      "summary": "A scheduled used-car monitor that collects listings through pluggable marketplace adapters, remembers every car and its price history, decodes the VIN, identifies the engine, scores each listing out of 100 and alerts only when one crosses the buyer's bar. It moved from a laptop to Google Cloud Run jobs to a home PC without changing the pipeline.",
+      "content": "# Car Deal Hunter\n\n> Don't show me listings. Show me cars worth acting on.\n\n## How it works\n* **Adapters.** Every source implements one interface. A built-in mock marketplace (12 fixture listings, no network) runs the whole pipeline on first install, and a price-delta switch exercises the price-drop path.\n* **Pipeline.** Normalize, deduplicate across sources, parse the description, decode the VIN through NHTSA's vPIC service, resolve location, then score.\n* **Scoring.** A 0 to 100 score built from market value against per-model baselines, condition, freshness and engine rules, with configurable year and mileage bands, a model shortlist and an engine reject list, all in YAML. Alerts fire at a set threshold; a daily digest lists the rest.\n* **Memory.** SQLite keeps every listing ever seen and its price history, so a price cut is an event, not a new listing.\n* **Delivery.** HTML and text email templates, or phone messages through the Maya gateway, split into parts that fit the message limit.\n\n## Where it ran\nLaptop (launchd), then Google Cloud Run jobs with the database kept in a storage bucket and uploaded with a generation match so two runs cannot overwrite each other, then a home PC once the cloud project was no longer needed. The job refuses to start without its database, because an empty one would re-alert every car.\n\n## What was hard\nFor weeks it alerted on nothing, and the bugs were in the plumbing, not the scoring idea:\n* Search results carried a short description, and enrichment only fetched the full posting when the description was empty, so every listing scored about 20 out of 100.\n* Year and mileage were scored against the current calendar year and zero miles, so no buyable car could pass. After the fix, the next cloud scan sent the first alerts the tool had ever produced.\n* Some sources answer a home connection but refuse cloud IP ranges. Sources stay optional rather than being worked around.\n\n## Results\n275 automated tests on the main branch, including a PRD acceptance suite. Scans hourly with a daily digest.\n\n## What it taught\nAn alerting system that never fires looks exactly like one with nothing to report. Test the path that should alert, not only the path that should stay quiet.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Python 3.12",
+        "SQLite",
+        "uv",
+        "YAML config",
+        "NHTSA vPIC API",
+        "Google Cloud Run Jobs",
+        "Cloud Storage",
+        "Docker",
+        "Jinja2",
+        "Pydantic",
+        "pytest"
+      ],
+      "impact": [
+        "Silent by default: alerts only when a listing clears the scoring bar",
+        "Price history per car, so a price cut is reported as a cut",
+        "Same pipeline ran on a laptop, in Cloud Run and on a home PC",
+        "Mock marketplace lets anyone run it end to end without network access"
+      ],
+      "businessContext": "Used-car listings are high volume and mostly noise; the useful signal is a rare listing that fits a specific buyer's criteria at the right price.",
+      "challenge": "Score noisy listings from several sources so that alerts are rare and worth acting on, and prove the alert path actually fires.",
+      "scope": [
+        "Marketplace adapter interface and mock marketplace",
+        "Normalization, deduplication, VIN decoding",
+        "Configurable scoring engine",
+        "Listing and price-history store",
+        "Email and chat delivery",
+        "Cloud Run deployment and home-PC move"
+      ],
+      "links": {},
+      "images": [
+        "/projects/car-deal-hunter.webp"
+      ]
+    },
+    {
+      "id": "readiness-check-chatbot",
+      "date": "2026-11-04",
+      "title": "Readiness Check: Evidence-Grounded Practice Interviews",
+      "subtitle": "An LLM-graded practice bot that can only quote what the student actually said",
+      "category": "AI Agents & Automation",
+      "timeline": "Nov to Dec 2026",
+      "teamSize": "Solo",
+      "status": "Demo, awaiting the practice owner's review",
+      "summary": "A practice-interview chatbot built for a campus-to-corporate training practice. In the demo, a student answers competency questions, a model on Cloudflare Workers AI asks at most one follow-up, then writes a per-competency report whose evidence must appear word for word in the student's own answers. The scoring guide never reaches the browser, and nothing the student types is stored.",
+      "content": "# Readiness Check\n\n## Problem\nA training practice wanted students to rehearse competency questions between sessions and get feedback they could act on. Generic chatbot feedback is vague, and sometimes credits a student with things they never said, which is worse than no feedback before a placement interview.\n\n## How it works\n* **Cloudflare Worker with Workers AI** on the free plan, which cannot bill: past the daily allowance it returns a friendly error instead of charging. Gemma is the primary model, with a Llama 3.3 70B fallback.\n* **The rubric stays server-side.** The browser receives only the questions; the scoring guide is used inside the Worker.\n* **Conversation.** Each turn returns a warm reply, at most one follow-up question, and a safety flag.\n* **Report.** One JSON-mode call per competency (three in parallel) plus one synthesis call. Each competency gets a level and what it means, evidence, two strengths, two things to work on, a stronger answer rewritten from the student's own words, three ordered actions and a seven-day plan.\n\n## Validation is the product\nEvery model output passes through normalisers before the student sees it:\n* **Quotes must really appear** in the student's answers, or the point is dropped.\n* The rewritten example **may not add numbers** the student never wrote.\n* A missing or zero score is never rounded up: the call is retried once, then a gentle note replaces it.\n* If the synthesis call fails, the overall summary is built without the model and the per-competency reports still return.\n\n## Safety and privacy\nKeyword patterns, combined with the model's own safety field, catch harassment and self-harm. A flagged answer is never scored, and a help dialog with local helplines opens. There are no cookies and no local storage, Worker logs are off, and same-origin checks and per-IP rate limits apply. Students confirm they are adults and consent to AI processing before starting.\n\n## Status and testing\nA working demo, shared with the practice owner for review; not yet in use with students. 21 tests run offline with a stubbed model, including a fake-DOM render of the page. The tests prove validation, fallbacks and safety; the quality of live wording still has to be read session by session.\n\n## What it taught\nWith small hosted models, reliability comes from constraining and checking the output, not from prompting harder.\n\n**How it was built:** with AI coding agents (Claude Code, Antigravity) working from his written spec and rules. He set scope and constraints, reviewed results, and ran it in real use.",
+      "technologies": [
+        "Cloudflare Workers",
+        "Workers AI",
+        "Gemma",
+        "Llama 3.3 70B",
+        "JavaScript",
+        "JSON-mode prompting",
+        "node:test"
+      ],
+      "impact": [
+        "Feedback is tied to the student's own words, so it cannot praise or criticise things they never said",
+        "Rubric and answers never leave the server, and nothing is stored",
+        "Runs on a free plan that cannot generate a bill",
+        "Unsafe answers route to help instead of a score"
+      ],
+      "businessContext": "A campus-to-corporate training practice wanted students to practise between sessions with feedback specific enough to act on.",
+      "challenge": "Make small-model feedback trustworthy enough for students: specific, grounded in what they actually wrote, and safe.",
+      "scope": [
+        "Worker API for questions, turns and reports",
+        "Per-competency and overall report generation",
+        "Output validation and model fallback",
+        "Safety detection and help dialog",
+        "Privacy-first single-page front end",
+        "Offline test suite with stubbed model"
+      ],
+      "links": {},
+      "images": [
+        "/projects/readiness-check-chatbot.webp"
+      ]
+    },
+    {
+      "id": "python-stl-slicer-gcode",
+      "date": "2024-12-01",
+      "title": "Python STL Slicer and G-code Generator",
+      "subtitle": "Digital Manufacturing (IE 5360) coursework: from a mesh to G-code in my own code",
+      "category": "Northeastern University",
+      "timeline": "Fall 2024",
+      "teamSize": "Solo",
+      "status": "Completed",
+      "summary": "Wrote a small slicer in Python for IE 5360 Digital Manufacturing that reads an STL mesh, cuts it into layers by intersecting every triangle with horizontal planes, and writes continuous-Z (vase mode) G-code for an Ender-3. Also wrote a parametric spirograph generator that emits pen-plotter G-code.",
+      "content": "# Python STL Slicer and G-code Generator\n\n## Why build a slicer\nMost people meet G-code through a slicer they never look inside. For IE 5360 Digital Manufacturing (Fall 2024) I wrote the toolpath code myself instead of using a slicer, which forces you to understand what a slicer is actually deciding: where each layer is, how far the nozzle travels, and how much filament to push per millimeter.\n\n## How it works\n1. **Load the mesh.** The STL is read with numpy-stl as a list of triangles.\n2. **Slice.** For each layer height (0.2 mm), every triangle edge that crosses the plane is linearly interpolated to find the two points where the triangle cuts the layer. Triangles that do not cross the plane are skipped.\n3. **Place the part.** The contour points are shifted so the part is centered on the 220 x 220 mm bed of a Creality Ender-3 with no negative coordinates.\n4. **Write the toolpath.** The script emits G-code in vase mode: Z rises continuously while the nozzle follows the perimeter, so there is no layer seam. Extrusion is accumulated from the distance between points times an extrusion multiplier, with set print and extrusion feed rates.\n5. **Output.** For a twisted-vase test part (scaled to half size), the script wrote about 115,000 lines of G-code.\n\n## Limits\nThe script finds the right intersection points but writes them in triangle order instead of joining them into one ordered contour, so the path doubles back on itself. Ordering the segments into a closed loop is the next step.\n\n## Spirograph to G-code\nA second lab turned the hypotrochoid equation into toolpaths. The script computes enough revolutions (from the least common multiple of the two radii) for the curve to close, then writes pen-plotter G-code that lowers a pen onto paper and traces the pattern.\n\n## What I took from it\nScaling the part down meant retuning the toolpath by hand: the extrusion multiplier went from 0.05 to 0.02, and print and extrusion feed rates were raised to cut print time. Small constants in a toolpath turn into very physical differences on the bed.",
+      "technologies": [
+        "Python",
+        "numpy-stl",
+        "NumPy",
+        "G-code",
+        "Creality Ender-3",
+        "Jupyter"
+      ],
+      "impact": [
+        "Turned a twisted-vase STL into vase-mode G-code (about 115,000 lines) with my own slicing code",
+        "Generated closed-loop spirograph toolpaths from a parametric equation"
+      ],
+      "links": {},
+      "businessContext": "Understanding toolpath generation at the level of individual moves is what lets a manufacturing engineer debug a print or a CNC program instead of only re-running the software.",
+      "challenge": "Compute layer contours from a raw triangle mesh and convert them into continuous, correctly extruded motion for a real printer.",
+      "scope": [
+        "Triangle and plane intersection slicing",
+        "Bed centering and coordinate shifting",
+        "Vase-mode G-code with extrusion calculation",
+        "Parametric spirograph toolpaths for pen plotting"
+      ],
+      "images": [
+        "/projects/python-stl-slicer-gcode.webp"
+      ]
+    },
+    {
+      "id": "decisiontrail-decision-capture",
+      "date": "2026-06-18",
+      "title": "DecisionTrail: AI-Assisted Decision Capture",
+      "subtitle": "Engineering Project Management (EMGT 5220) team build",
+      "category": "Northeastern University",
+      "timeline": "May 2026 - Jun 2026",
+      "teamSize": "Team of 3",
+      "status": "Completed",
+      "summary": "A web tool that lets a field project coordinator with no project management training log an engineering decision in plain language and get back a classified, searchable record. I led the AI and testing work: a three-tier classifier (Groq, Gemini, offline fallback) whose primary Groq engine matched 79.8% of labels on a 28-decision gold set, just under the 80% target.",
+      "content": "# DecisionTrail: AI-Assisted Decision Capture\n\n## The problem\nOn multi-phase installation projects, decisions are made constantly but rarely written down in a form anyone can find later. When the reasoning is lost, the team pays for it in rework, scope disputes and lost client trust. The course brief was to build a working AI tool that helps someone without PM training do one PM task well. Our task was decision documentation and rationale capture.\n\n## What the tool does\n- **Quick Capture:** two fields, timed against a two-minute budget, for logging a decision on the spot.\n- **Guided wizard:** five steps for the full rationale: what was decided, why, the alternatives, who decided, and the risks.\n- **Auto-classification:** proposes project phase, decision category and impact level, which the user can override before saving.\n- **Search and dashboard:** keyword search across all five rationale fields, a phase coverage map, and a completeness score per record and per project.\n\n## My part\nI was the subject-matter lead and AI integration lead on a team of three. I built the classification chain, the accuracy harness and its labeled test set, and the unit and end-to-end test suites, and I deployed the beta to Vercel.\n\nThe original plan used one hosted model. During testing it hit free-tier quota limits, so I rebuilt the classifier as a chain: Groq (Llama 3.3 70B, JSON mode) first, Gemini 2.0 Flash second, and a deterministic keyword classifier last, so the tool still works with no network.\n\n## How it was tested\nInstead of a planned 20-sample spot check, we labeled 28 decisions and ran them through an automated harness. Results from the course acceptance testing:\n- Classification accuracy for the Groq engine 79.8% overall (phase 78.6%, category 89.3%, impact 71.4%), just under the 80% target; an earlier run scored 81.0%, and the offline fallback 47.6%.\n- Quick Capture averaged 42 seconds and the full wizard 84 seconds.\n- Retrieval under 80 ms in the cloud and about 3 ms locally.\n- 15 of 15 functional requirements and 9 of 9 non-functional and objective criteria passed; 19 unit and 4 end-to-end tests.\n\n## What I would do differently\nImpact level was the weakest dimension, for the model and even more for the offline fallback, because it is the most subjective label. I would also build the measurement harness in the first sprint, not the fifth, and spread the build work across the team earlier: having the whole stack sit with one person was our highest-rated risk, and it showed.",
+      "technologies": [
+        "JavaScript",
+        "Groq API (Llama 3.3 70B)",
+        "Gemini 2.0 Flash",
+        "Rule-based fallback classifier",
+        "Vercel",
+        "Unit and end-to-end testing",
+        "WBS, Gantt and FMEA risk planning"
+      ],
+      "impact": [
+        "79.8% label accuracy for the primary model on a 28-decision gold set (target 80%; an earlier run scored 81.0%)",
+        "Decision logged in 42 seconds on average with Quick Capture",
+        "Keeps working offline through a deterministic fallback classifier",
+        "Passed all 15 functional requirements in course acceptance testing"
+      ],
+      "links": {},
+      "businessContext": "Engineering decisions on multi-phase installation projects are rarely recorded in a form anyone can find later, which drives rework and scope disputes.",
+      "challenge": "Make decision logging fast enough that an untrained coordinator will actually do it, and keep the AI classification usable when a hosted model is rate-limited or offline.",
+      "scope": [
+        "Quick Capture and five-step guided wizard",
+        "Three-tier AI classification with user override",
+        "Full-text search, phase coverage map and completeness scoring",
+        "Labeled accuracy harness, unit and end-to-end tests",
+        "User guide, WBS, schedule and risk register"
+      ],
+      "images": [
+        "/projects/decisiontrail-decision-capture.webp"
       ]
     },
     {
       "id": "ie4351-cyber-physical-labs",
-      "title": "IE 4351 Cyber-Physical Manufacturing Labs",
+      "title": "IE 4531 Cyber-Physical Manufacturing Labs",
       "subtitle": "Interactive laboratory materials built as teaching assistant",
       "category": "Northeastern University",
-      "timeline": "2026",
+      "timeline": "Spring 2026",
       "teamSize": "Teaching Assistant",
-      "status": "In Use",
+      "status": "Completed",
       "date": "2026-05-04",
-      "summary": "Interactive, slide-based laboratory materials for IE 4351 Cyber-Physical Manufacturing in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.",
-      "content": "# IE 4351 — Cyber-Physical & Advanced Manufacturing Labs\n\nInteractive, slide-based laboratory materials for **IE 4351: Cyber-Physical Manufacturing** at Northeastern University's Mechanical & Industrial Engineering department, built while serving as the teaching assistant for the lab.\n\n## Contents\nA navigation hub plus per-lab modules covering cyber-physical manufacturing and Industry 4.0, subtractive manufacturing and CNC milling, and the automated assembly and robotics equipment used in the lab.\n\n## Why build it this way\nLab instruction normally lives in slide decks that students cannot revisit at the machine. Delivering it as browsable, self-contained web pages means a student can pull up the exact procedure while standing at the equipment, which is when it is actually needed.",
+      "summary": "Interactive, slide-based web versions of the lab tutorials for IE 4531 (Lab for Manufacturing Systems & Techniques) in Northeastern's MIE department, covering Industry 4.0, CNC milling and automated assembly, built while serving as the lab's teaching assistant.",
+      "content": "# IE 4531: Cyber-Physical & Advanced Manufacturing Labs\n\nInteractive, slide-based web versions of the lab tutorials for **IE 4531: Lab for Manufacturing Systems & Techniques** at Northeastern University's Mechanical & Industrial Engineering department, built while serving as the teaching assistant for the lab.\n\n## Contents\nA navigation hub plus per-lab modules covering cyber-physical manufacturing and Industry 4.0, subtractive manufacturing and CNC milling, and the automated assembly and robotics equipment used in the lab.\n\n## Why build it this way\nLab instruction normally lives in slide decks that students cannot revisit at the machine. Delivering it as browsable, self-contained web pages means a student can pull up the exact procedure while standing at the equipment, which is when it is actually needed.\n\nThe lab runs on a Festo CP Factory cell, an Emco Concept Mill 105 for CNC milling, a Stratasys F170 for additive work and a GravoTech LS900 laser, plus offline and online robot programming. As the lab's teaching assistant I graded the weekly lab assignments, from technical drawing through 2D CNC milling and turning.",
       "technologies": [
         "HTML",
         "CSS",
@@ -1715,7 +2300,7 @@ export const profile: Profile = {
         "Instructional Design"
       ],
       "impact": [
-        "Used for hands-on lab instruction in Northeastern's MIE department",
+        "Built for the Spring 2026 lab in Northeastern's MIE department",
         "Browsable at the machine rather than locked in a slide deck",
         "Self-contained and publicly hosted for student reference"
       ],
@@ -1769,15 +2354,15 @@ export const profile: Profile = {
   ],
   "writings": [
     {
-      "title": "How This Northeastern Co-op Built 13 AI Projects for a Recycling Company",
-      "summary": "Featured article on Northeastern University News about Ajith Srikanth's co-op experience at Van Dyk Recycling Solutions. During a 7-month internship, Ajith developed 13 AI-powered systems that transformed manufacturing operations at a recycling equipment company. The article covers his journey from manufacturing engineering to AI systems development.",
+      "title": "He tinkered with toys as a child, now he’s revolutionizing manufacturing with AI",
+      "summary": "Featured article on Northeastern Global News about Ajith Srikanth's co-op at Van Dyk Recycling Solutions, where he spent eight months building AI tools for a recycling equipment company. The article covers his path from manufacturing engineering to AI systems development.",
       "url": "https://news.northeastern.edu/2025/12/08/ai-recycling-manufacturing-co-op/",
       "tags": ["AI", "Manufacturing", "Co-op", "Northeastern", "Van Dyk", "Featured Article"],
       "date": "2025-12-08"
     },
     {
       "title": "Comparison between Bang Bang, PID and LQR Controller for Electrical Discharge Machining Process",
-      "summary": "Published in IJRASET Journal (2022). Comprehensive comparison of Bang Bang, PID, and LQR control strategies for optimizing Electrical Discharge Machining processes. The study achieved 15-20% precision improvement and 10% variability reduction, with LQR demonstrating superior performance for high-precision applications.",
+      "summary": "Published in IJRASET Vol 10 Issue VII (July 2022). Compares Bang-Bang, PID and LQR control of the electrode gap in electrical discharge machining using a MATLAB/Simulink model and a dry-EDM prototype. In simulation LQR sparked at the lowest gap voltage (22.5 V vs 48.5 V for PID and 70 V for Bang-Bang).",
       "url": "https://www.ijraset.com/research-paper/comparison-between-bang-bang-pid-and-lqr-controller",
       "tags": [
         "EDM Control",
@@ -1788,11 +2373,11 @@ export const profile: Profile = {
         "Manufacturing Precision",
         "Comparative Study"
       ],
-      "date": "2022-01-01"
+      "date": "2022-07-01"
     },
     {
       "title": "Simulation and Modelling of 3-Floor Elevator System using PLC",
-      "summary": "Published in IRJET Journal (2022). Research on designing and simulating a 3-floor elevator control system using PLC ladder logic programming. The PLC-based approach demonstrated 25% response time improvement and 30% reliability increase over traditional relay-based systems, with full safety interlock implementation.",
+      "summary": "Published in IRJET Vol 9 Issue 6 (June 2022). Design and simulation of a three-floor elevator controller in Siemens TIA Portal with PLCSIM and a WinCC HMI, covering motor travel, floor sensing and door obstacle logic.",
       "url": "https://www.irjet.net/archives/V9/i6/IRJET-V9I6578.pdf",
       "tags": [
         "PLC Programming",
@@ -1802,7 +2387,7 @@ export const profile: Profile = {
         "Safety Systems",
         "Research Paper"
       ],
-      "date": "2022-01-01"
+      "date": "2022-06-01"
     }
   ]
 };

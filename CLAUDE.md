@@ -1,14 +1,26 @@
 # CLAUDE.md
 
 Guidance for Claude Code when working in this repository.
-Last verified against the code: **2026-10-23**.
+Last verified against the code: **2026-12-30**.
 
-## Current status (2026-10-23)
-- One branch: `main`. **34 projects.**
-- PRs #4–#6 merged 2026-10-22 but **not yet deployed**: live site still
-  404s on `/favicon-32.png` and serves a 34-URL sitemap instead of 43.
-- Work from a fresh clone (e.g. `~/Projects/portfolio-work`). The three
-  OneDrive copies have **no `.git`** after the Oct 2026 relocation.
+## Current status (2026-12-30)
+- `main` @ 70abe69 is **not deployed** since Oct 2026: the live bundle still
+  is the October build. Deploy after the PRs below merge.
+- **Open PRs, merge in this order:** #10 UI, accessibility and performance
+  fixes, then the content revamp (stacked on #10; 34 → **44 projects**,
+  53-URL sitemap, hero and SEO lead with "industrial engineer who builds AI
+  tools for operations", figures checked, `/resume` PDF = the 1-page
+  Manufacturing variant), then the privacy cleanup (removes
+  `src/internship/vdrspresentation-ref/` and trims the co-op cards). The
+  two merge without conflicts.
+- **Figures:** Ajith keeps the decided list of figures outside this repo.
+  Don't re-add a figure from `content/`, old PDFs or git history; ask him.
+- Van Dyk (VDRS) work is **method-only** on the site: no figures, customer,
+  vendor or colleague names, part numbers or internal links. Add no new
+  VDRS cards or screenshots without Ajith's explicit go-ahead.
+- Theme colours need `color-mix` (Chrome/Edge 111+, Safari 16.2+, Firefox 113+).
+- Work from a fresh clone. The three OneDrive copies have **no `.git`**
+  after the Oct 2026 relocation.
 - `MLOpsAjith` is a fork of `raminmohammadi/MLOps` — never list it.
 
 ## What this is
@@ -86,12 +98,13 @@ Other hand-maintained data in `src/data/`: `certificates.ts`, `skills.ts`,
 `newsletter.json`.
 
 #### What is actually dead (verified by grep, 2026-09-16)
-- `src/data/timeline.ts` — **no importers**. `About.tsx` instead defines
-  `professionalStatus`, `currentWork` and `technicalEvolution` as inline consts
-  (lines ~39-72) and renders the timeline with
+- `src/data/timeline.ts` — deleted 2026-12-30 (no importers). `About.tsx`
+  defines `professionalStatus`, `currentWork` and `technicalEvolution` as
+  inline consts and renders the timeline with
   `react-vertical-timeline-component`.
 - `content/experience/*.md` — referenced **only** by the stale generator;
-  never rendered. Experience comes from `profile.ts`.
+  never rendered. Experience comes from `profile.ts`. These files are
+  stale; never copy from them.
 - `content/writing/*.md` — **not rendered**. The Writings page reads
   `profile.ts` + `src/data/newsletter.json`. `loadWriting()` in
   `src/utils/content.ts` is an unused export.
@@ -129,8 +142,8 @@ resume PDF and markdown there are still archival source material.
 
 ### `src/internship/`
 - `Presentation.tsx` — the live `/presentation` route (TypeScript).
-- `vdrspresentation-ref/` — a vendored **reference copy of a separate Vite
-  app**, all `.jsx`. Do not refactor it or count it as app code.
+- `vdrspresentation-ref/` — an unused reference copy of the co-op Vite app.
+  The privacy-cleanup PR deletes it; don't restore it.
 
 ## Media / assets
 Everything is served from `public/` at the site root. Formats matter here:

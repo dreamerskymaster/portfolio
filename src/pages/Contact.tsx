@@ -180,7 +180,7 @@ const Contact: React.FC = () => {
                       <MapPin className="w-5 h-5 text-accent-1" />
                       <div>
                         <div className="font-medium text-foreground">Location</div>
-                        <div className="text-muted-foreground">Boston, MA | Open to Relocation</div>
+                        <div className="text-muted-foreground">Norwalk, CT | Open to Relocation</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">

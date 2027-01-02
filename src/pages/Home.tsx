@@ -54,10 +54,10 @@ const Home: React.FC = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Ajith Srikanth | Engineering & AI Innovation Portfolio</title>
-        <meta name="description" content="Portfolio of Ajith Srikanth — bridging Manufacturing Excellence, AI Innovation, and Industrial IoT. Building high-efficiency systems and deploying intelligent automation solutions that deliver measurable business value." />
-        <meta property="og:title" content="Ajith Srikanth | Engineering & AI Innovation Portfolio" />
-        <meta property="og:description" content="Building high-efficiency systems and AI-driven industrial solutions." />
+        <title>Ajith Srikanth | Industrial Engineer Building AI Tools for Operations</title>
+        <meta name="description" content="Industrial engineer who builds AI tools for operations. Inventory Forecast Analyst at Van Dyk Recycling Solutions; previously manufacturing engineering at Hero MotoCorp; M.S. in Advanced and Intelligent Manufacturing, Northeastern University." />
+        <meta property="og:title" content="Ajith Srikanth | Industrial Engineer Building AI Tools for Operations" />
+        <meta property="og:description" content="Industrial engineer who builds AI tools for operations: inventory planning, manufacturing engineering and production AI and data tools." />
         <meta property="og:type" content="website" />
       </Helmet>
       <div className="min-h-screen">
@@ -113,7 +113,7 @@ const Home: React.FC = () => {
                   variants={itemVariants}
                   className="text-xl md:text-3xl text-muted-foreground mb-10 font-light leading-relaxed max-w-4xl"
                 >
-                  "Bridging the physical and digital worlds. I build intelligent systems, optimize complex operations, and deploy AI-driven solutions that solve real-world challenges with measurable impact."
+                  I'm an industrial engineer who builds AI tools for operations: inventory planning, manufacturing engineering, and the data and agent tools behind them.
                 </motion.p>
 
                 {/* CTAs */}
