@@ -128,7 +128,8 @@ const Projects: React.FC = () => {
             </h1>
 
             <p className="text-lg md:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              A curated collection of intelligent systems, automation architectures, and digital transformations.
+              {profile.projects.length} projects from work, study and my own time: inventory analytics, AI agents
+              and automation, computer vision, PLC control and manufacturing systems.
             </p>
           </motion.div>
 
